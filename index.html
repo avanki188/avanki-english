@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avanki English</title>
+<meta name="theme-color" content="#0f2147">
+<meta name="description" content="Học tiếng Anh giao tiếp và công việc mỗi ngày">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Avanki EN">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly daily coach, gọn và có động lực
+   IDEA: a ninja training scroll — each card is one drill, finished drills earn XP
+   PICTURE: the live flashcard itself, large, at the top of the work area
+   COLOUR and TYPE: deep navy band + one sharp orange accent (owner's taste); Be Vietnam Pro
+   LAYOUT: navy header with stats, deck + mode chips, card stage, then progress and backup */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1530);--ink:light-dark(#0e1a33,#eef2fa);--mute:light-dark(#56627c,#9fb0cf);
+--card:light-dark(#ffffff,#12244a);--soft:light-dark(#f3f5f9,#0f1e3f);--line:light-dark(#dfe4ee,#243a63);
+--navy:#0f2147;--navy2:#172f63;--or:#f26b1d;--orS:light-dark(#fff0e6,#3a2312);
+--good:#1d9a68;--goodS:light-dark(#e6f6ef,#11352a);--bad:#d4443b;--badS:light-dark(#fdeceb,#3d1715)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--navy);color:#fff}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:46px;height:46px;flex:none;animation:spin 12s linear infinite}
+@media (prefers-reduced-motion:reduce){.logo{animation:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0;font-weight:800}
+.sub{color:#b9c6e4;margin:2px 0 0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.st{background:var(--navy2);border-radius:14px;padding:12px 14px}
+.st b{display:block;font-size:clamp(20px,3vw,28px);line-height:1.1}
+.st span{font-size:13px;color:#b9c6e4}
+.st.or b{color:var(--or)}
+.goal{height:8px;background:#0b1836;border-radius:9px;margin-top:8px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--or);border-radius:9px;transition:width .4s}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:44px;font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs{display:flex;gap:4px;margin-top:14px;border-bottom:2px solid var(--line);overflow-x:auto}
+.tab{border:0;background:none;padding:12px 14px;min-height:44px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or)}
+.stage{max-width:720px;margin:22px auto 0}
+.fc{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,38px);box-shadow:0 14px 34px -18px rgba(15,33,71,.35);position:relative;min-height:320px;display:flex;flex-direction:column}
+.fc .tag{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.term{font-size:clamp(30px,6vw,46px);font-weight:800;line-height:1.1;margin:22px 0 6px;text-wrap:balance}
+.ipa{color:var(--mute);font-size:17px}
+.spk{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--or);border-color:var(--or);color:#fff}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.back{border-top:1.5px dashed var(--line);margin-top:22px;padding-top:18px}
+.vi{font-size:clamp(20px,3.4vw,26px);font-weight:700;color:var(--or)}
+.ex{margin-top:12px;background:var(--soft);border-radius:14px;padding:14px 16px}
+.ex p{margin:0}.ex .e{font-weight:600}.ex .v{color:var(--mute);font-size:15px;margin-top:4px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:22px}
+.grade button{border:0;border-radius:14px;padding:10px 6px;min-height:56px;font-weight:700;color:#fff;line-height:1.2}
+.grade small{display:block;font-weight:400;font-size:12px;opacity:.9}
+.g0{background:var(--bad)}.g1{background:#c9821c}.g2{background:var(--good)}.g3{background:var(--navy2)}
+.flip{margin-top:auto;padding-top:22px}.flip .btn{width:100%;min-height:52px;font-size:17px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:13px 16px;min-height:52px;font-weight:500}
+.opt.ok{background:var(--goodS);border-color:var(--good)}.opt.no{background:var(--badS);border-color:var(--bad)}
+.fb{margin-top:14px;font-weight:700}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.blank{font-size:clamp(20px,3.6vw,26px);font-weight:600;line-height:1.4;margin:20px 0 6px}
+.blank u{text-decoration:none;border-bottom:3px solid var(--or);padding:0 .6em}
+.row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.row input{flex:1 1 200px;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 14px;min-height:48px;font-size:17px}
+.empty{text-align:center;margin:auto 0;padding:20px 0}
+.empty h2{font-size:26px;margin:0 0 6px}
+.keys{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+h2.s{font-size:22px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.pr{margin-bottom:14px}.pr div:first-child{display:flex;justify-content:space-between;font-size:15px;gap:8px}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:5px;display:flex}
+.bar i{display:block;height:100%}
+.leg{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+textarea{width:100%;min-height:80px;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:10px;font-size:14px}
+.note{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:8px;border-bottom:1.5px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td .i{display:block;color:var(--mute);font-size:13px}
+.pill{font-size:12px;border-radius:99px;padding:3px 9px;white-space:nowrap;font-weight:600}
+.p0{background:var(--soft);color:var(--mute)}.p1{background:var(--orS);color:var(--or)}.p2{background:var(--goodS);color:var(--good)}
+.mini{border:0;background:var(--soft);border-radius:10px;min-width:44px;min-height:44px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.lc{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;min-height:44px;display:flex;flex-direction:column;gap:3px}
+.lc b{font-size:17px;line-height:1.25}.lc span{font-size:14px;color:var(--mute)}
+.lc .n{color:var(--or);font-weight:800;font-size:13px}.lc.dn{border-color:var(--good)}.lc.dn .n{color:var(--good)}
+.lh{font-size:19px;margin:22px 0 0}.lh:first-child{margin-top:0}
+h3.h{font-size:18px;margin:24px 0 8px}
+.fm{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-top:18px}
+.fm div{padding:3px 0}.fm b{color:var(--or);display:block;margin-bottom:4px}
+.mist{background:var(--orS);border-radius:14px;padding:14px 16px;margin-top:18px}.mist b{color:var(--or)}.mist p{margin:4px 0 0}
+ul.u{margin:0;padding-left:20px}ul.u li{margin:4px 0}
+.qz{margin-top:16px}.qz>p{margin:0 0 4px;font-weight:600}.qz .opts{margin-top:6px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.mic{width:100%;min-height:64px;font-size:18px;border-radius:16px}
+.mic.on{background:var(--bad);border-color:var(--bad)}
+.said{font-size:18px;line-height:1.7;margin-top:6px}.said .w{border-radius:6px;padding:1px 4px}
+.said .y{background:var(--goodS);color:var(--good)}.said .x{background:var(--badS);color:var(--bad);text-decoration:underline wavy}
+.score{font-size:clamp(34px,7vw,48px);font-weight:800;line-height:1}
+.lt{font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.1;margin:14px 0 4px;text-wrap:balance}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path fill="#f26b1d" d="M50 2 60 40 98 50 60 60 50 98 40 60 2 50 40 40Z"/><path fill="#c9551a" d="M50 2 60 40 50 50ZM98 50 60 60 50 50ZM50 98 40 60 50 50ZM2 50 40 40 50 50Z"/><circle cx="50" cy="50" r="9" fill="#0f2147"/></svg>
+   <div><h1>Avanki English</h1><p class="sub">Mỗi ngày một chút: giao tiếp và tiếng Anh công việc</p></div>
+   <button class="btn pri" id="bInstall" hidden style="margin-left:auto">Cài vào máy</button>
+  </div>
+  <div class="stats">
+   <div class="st or"><b id="sStreak">0</b><span>ngày liên tiếp</span></div>
+   <div class="st"><b id="sXp">0</b><span>điểm XP</span></div>
+   <div class="st"><b id="sDue">0</b><span>thẻ cần ôn</span></div>
+   <div class="st"><b id="sGoal">0/20</b><span>mục tiêu hôm nay</span><div class="goal"><i id="sBar" style="width:0"></i></div></div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <div class="chips" id="decks" role="group" aria-label="Chọn bộ thẻ"></div>
+  <div class="tabs" role="tablist" id="tabs">
+   <button class="tab" role="tab" data-m="learn">Bài học</button>
+   <button class="tab" role="tab" data-m="srs">Ôn thẻ</button>
+   <button class="tab" role="tab" data-m="quiz">Trắc nghiệm</button>
+   <button class="tab" role="tab" data-m="listen">Nghe chọn từ</button>
+   <button class="tab" role="tab" data-m="fill">Điền từ</button>
+   <button class="tab" role="tab" data-m="speak">Luyện nói</button>
+   <button class="tab" role="tab" data-m="list">Danh sách</button>
+  </div>
+  <div class="stage" id="stage"></div>
+ </div>
+</main>
+
+<section class="band" style="background:var(--soft)">
+ <div class="wrap grid2">
+  <div>
+   <h2 class="s">Tiến độ từng bộ</h2>
+   <div id="prog"></div>
+   <div class="leg"><span><i style="background:var(--good)"></i>Đã thuộc</span><span><i style="background:var(--or)"></i>Đang học</span><span><i style="background:var(--line)"></i>Chưa học</span></div>
+  </div>
+  <div>
+   <h2 class="s">Sao lưu tiến độ</h2>
+   <p class="note">Tiến độ chỉ lưu trên trình duyệt này. Muốn chuyển sang máy khác: bấm Sao chép mã, dán vào ô bên dưới ở máy kia rồi bấm Khôi phục.</p>
+   <textarea id="bk" placeholder="Dán mã sao lưu vào đây"></textarea>
+   <div class="row"><button class="btn navy" id="bCopy">Sao chép mã</button><button class="btn" id="bLoad">Khôi phục</button><button class="btn" id="bReset">Học lại từ đầu</button></div>
+  </div>
+ </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// [en, ipa, vi, example EN, example VI]
+const DECKS={
+base:{name:"Nền tảng",cards:[
+["get","/ɡet/","nhận, lấy, trở nên","I got your email this morning.","Sáng nay tôi nhận được email của bạn."],
+["make","/meɪk/","làm, tạo ra","Let's make a list of missing documents.","Mình lập danh sách hồ sơ thiếu nhé."],
+["take","/teɪk/","lấy; mất (thời gian)","It takes ten minutes to get there.","Đi tới đó mất mười phút."],
+["have","/hæv/","có","I have a question about the policy.","Tôi có câu hỏi về hợp đồng."],
+["need","/niːd/","cần","We need more time.","Bọn tôi cần thêm thời gian."],
+["want","/wɑːnt/","muốn","Do you want some coffee?","Bạn uống cà phê không?"],
+["know","/noʊ/","biết","I don't know the answer.","Tôi không biết câu trả lời."],
+["think","/θɪŋk/","nghĩ","I think it's a good idea.","Tôi nghĩ đó là ý hay."],
+["ask","/æsk/","hỏi; nhờ","Can I ask you something?","Tôi hỏi bạn chút được không?"],
+["tell","/tel/","nói cho biết, kể","Please tell me when you're free.","Khi nào rảnh thì nói tôi nhé."],
+["say","/seɪ/","nói","What did he say?","Anh ấy nói gì vậy?"],
+["send","/send/","gửi","Please send me the file.","Gửi tôi file nhé."],
+["pay","/peɪ/","trả tiền","Who will pay for the treatment?","Ai sẽ trả tiền điều trị?"],
+["help","/help/","giúp","Can you help me?","Bạn giúp tôi được không?"],
+["try","/traɪ/","thử, cố gắng","I'll try my best.","Tôi sẽ cố hết sức."],
+["start","/stɑːrt/","bắt đầu","We start work at 8.","Bọn tôi bắt đầu làm lúc 8 giờ."],
+["finish","/ˈfɪnɪʃ/","hoàn thành","I finished the report.","Tôi làm xong báo cáo rồi."],
+["wait","/weɪt/","đợi","Please wait a moment.","Vui lòng đợi một chút."],
+["understand","/ˌʌndərˈstænd/","hiểu","I don't understand this part.","Tôi không hiểu phần này."],
+["remember","/rɪˈmembər/","nhớ","Do you remember his name?","Bạn còn nhớ tên anh ấy không?"],
+["forget","/fərˈɡet/","quên","Don't forget the meeting.","Đừng quên cuộc họp nhé."],
+["explain","/ɪkˈspleɪn/","giải thích","Could you explain it again?","Bạn giải thích lại được không?"],
+["call","/kɔːl/","gọi điện","I'll call you later.","Lát tôi gọi lại cho bạn."],
+["meet","/miːt/","gặp","Let's meet at the coffee shop.","Mình gặp ở quán cà phê nhé."],
+["check","/tʃek/","kiểm tra","Please check the amount again.","Vui lòng kiểm tra lại số tiền."]]},
+daily:{name:"Giao tiếp",cards:[
+["How's it going?","","Dạo này sao rồi?","Hey Minh, how's it going?","Chào Minh, dạo này sao rồi?"],
+["Long time no see","","Lâu rồi không gặp","Long time no see! You look great.","Lâu rồi không gặp! Trông bạn khỏe ghê."],
+["Nice to meet you","","Rất vui được gặp bạn","Hi, I'm Duc. Nice to meet you.","Chào, tôi là Đức. Rất vui được gặp bạn."],
+["What do you do?","","Bạn làm nghề gì?","So, what do you do?","Vậy bạn làm nghề gì?"],
+["I work in insurance","","Tôi làm ngành bảo hiểm","I work in insurance, mostly handling claims.","Tôi làm ngành bảo hiểm, chủ yếu xử lý bồi thường."],
+["I'm on my way","","Tôi đang tới","Sorry, I'm on my way. Ten more minutes.","Xin lỗi, tôi đang tới. Mười phút nữa."],
+["I'm running late","","Tôi bị trễ","I'm running late because of the traffic.","Tôi bị trễ vì kẹt xe."],
+["Could you say that again?","","Bạn nói lại được không?","Sorry, could you say that again? It's noisy here.","Xin lỗi, bạn nói lại được không? Ở đây ồn quá."],
+["What do you mean?","","Ý bạn là sao?","What do you mean by \"next round\"?","\"Vòng tiếp theo\" ý bạn là sao?"],
+["That makes sense","","Hợp lý / Hiểu rồi","Oh, that makes sense now. Thanks.","À, giờ thì hiểu rồi. Cảm ơn nha."],
+["I'm not sure","","Tôi không chắc","I'm not sure. Let me ask my manager.","Tôi không chắc. Để tôi hỏi quản lý."],
+["Let me check","","Để tôi kiểm tra","Let me check my calendar.","Để tôi xem lịch đã."],
+["get back to you","","phản hồi lại bạn sau","I'll get back to you this afternoon.","Chiều nay tôi sẽ phản hồi lại bạn."],
+["No worries","","Không sao đâu","No worries, it happens to everyone.","Không sao đâu, ai cũng bị vậy mà."],
+["It's up to you","","Tùy bạn","Pho or bun cha? It's up to you.","Phở hay bún chả? Tùy bạn."],
+["Sounds good","","Nghe ổn đó","Lunch at 12? Sounds good.","Ăn trưa lúc 12 giờ hả? Ổn đó."],
+["I really appreciate it","","Tôi rất cảm kích","Thanks for your help. I really appreciate it.","Cảm ơn bạn đã giúp. Tôi rất cảm kích."],
+["Never mind","","Thôi, không có gì","Never mind, I found it.","Thôi khỏi, tôi tìm thấy rồi."],
+["Excuse me","","Xin lỗi (cho hỏi / cho qua)","Excuse me, where is the meeting room?","Xin lỗi, phòng họp ở đâu vậy?"],
+["How much is this?","","Cái này bao nhiêu tiền?","Excuse me, how much is this?","Cho hỏi cái này bao nhiêu tiền?"],
+["Can I get the bill, please?","","Cho tôi tính tiền nhé","Can I get the bill, please?","Cho tôi tính tiền nhé."],
+["Good luck","","Chúc may mắn","Good luck with your presentation!","Chúc thuyết trình suôn sẻ nha!"],
+["I'm looking forward to it","","Tôi rất mong chờ","The team trip? I'm looking forward to it.","Chuyến đi của team hả? Tôi mong lắm."],
+["Have a good weekend","","Cuối tuần vui vẻ","See you Monday. Have a good weekend!","Hẹn thứ Hai. Cuối tuần vui vẻ nha!"],
+["Take care","","Giữ gìn sức khỏe nhé","See you next week. Take care!","Hẹn tuần sau. Giữ sức khỏe nha!"]]},
+office:{name:"Văn phòng",cards:[
+["deadline","/ˈdedˌlaɪn/","hạn chót","The deadline for this report is Friday.","Hạn chót của báo cáo này là thứ Sáu."],
+["task","/tæsk/","nhiệm vụ, đầu việc","I have three tasks to finish today.","Hôm nay tôi có ba việc phải xong."],
+["colleague","/ˈkɑːliːɡ/","đồng nghiệp","My colleague will help you with the documents.","Đồng nghiệp tôi sẽ giúp bạn phần hồ sơ."],
+["department","/dɪˈpɑːrtmənt/","phòng ban","She works in the claims department.","Chị ấy làm ở phòng bồi thường."],
+["in charge of","/ɪn tʃɑːrdʒ əv/","phụ trách","Who is in charge of this account?","Ai phụ trách khách hàng này?"],
+["report","/rɪˈpɔːrt/","báo cáo","Please send me the monthly report.","Gửi tôi báo cáo tháng nhé."],
+["approve","/əˈpruːv/","phê duyệt","The manager needs to approve this payment.","Quản lý cần duyệt khoản thanh toán này."],
+["submit","/səbˈmɪt/","nộp, gửi","Please submit the documents by email.","Vui lòng nộp hồ sơ qua email."],
+["follow up","/ˈfɑːloʊ ʌp/","theo dõi, nhắc lại","I'll follow up with the hospital tomorrow.","Mai tôi sẽ liên hệ lại bệnh viện."],
+["urgent","/ˈɝːdʒənt/","khẩn cấp","This case is urgent, please handle it first.","Hồ sơ này gấp, xử lý trước nhé."],
+["priority","/praɪˈɔːrəti/","ưu tiên","Our top priority this week is the backlog.","Ưu tiên số một tuần này là xử lý tồn."],
+["backlog","/ˈbækˌlɔːɡ/","việc tồn đọng","We have a backlog of 200 files.","Mình đang tồn 200 hồ sơ."],
+["workload","/ˈwɝːkˌloʊd/","khối lượng công việc","My workload is heavy at the end of the month.","Cuối tháng việc của tôi rất nhiều."],
+["handle","/ˈhændl/","xử lý, giải quyết","Don't worry, I can handle this case.","Đừng lo, ca này tôi xử lý được."],
+["update","/ʌpˈdeɪt/","cập nhật","Can you update the status in the system?","Bạn cập nhật trạng thái trên hệ thống giúp nhé?"],
+["confirm","/kənˈfɝːm/","xác nhận","Please confirm that you received the file.","Vui lòng xác nhận đã nhận file."],
+["attach","/əˈtætʃ/","đính kèm","I attach the invoice for your reference.","Tôi đính kèm hóa đơn để bạn tham khảo."],
+["spreadsheet","/ˈspredˌʃiːt/","bảng tính","All the data is in this spreadsheet.","Toàn bộ dữ liệu nằm trong bảng tính này."],
+["process","/ˈprɑːses/","quy trình; xử lý","It takes five days to process a claim.","Xử lý một hồ sơ mất năm ngày."],
+["available","/əˈveɪləbl/","rảnh, có sẵn","Are you available at 3 p.m.?","3 giờ chiều bạn rảnh không?"],
+["on leave","/ɑːn liːv/","đang nghỉ phép","Lan is on leave until Thursday.","Lan nghỉ phép tới thứ Năm."],
+["overtime","/ˈoʊvərˌtaɪm/","làm thêm giờ","We worked overtime to clear the files.","Bọn tôi làm thêm giờ để giải quyết hồ sơ."],
+["feedback","/ˈfiːdˌbæk/","góp ý, phản hồi","Thanks for the feedback on my report.","Cảm ơn góp ý cho báo cáo của tôi."],
+["reminder","/rɪˈmaɪndər/","lời nhắc","This is a friendly reminder about the deadline.","Nhắc nhẹ về hạn chót nhé."],
+["manager","/ˈmænɪdʒər/","quản lý","I need to ask my manager first.","Tôi cần hỏi quản lý trước."]]},
+meet:{name:"Họp & Email",cards:[
+["agenda","/əˈdʒendə/","chương trình họp","Let's go through the agenda.","Mình đi qua chương trình họp nhé."],
+["Let's get started","","Chúng ta bắt đầu nhé","Okay everyone, let's get started.","Được rồi mọi người, bắt đầu nhé."],
+["I'd like to add something","","Tôi muốn bổ sung một ý","Sorry, I'd like to add something here.","Xin lỗi, tôi muốn bổ sung một ý."],
+["I agree with you","","Tôi đồng ý với bạn","I agree with you on the new process.","Tôi đồng ý với bạn về quy trình mới."],
+["I see your point, but","","Tôi hiểu ý bạn, nhưng","I see your point, but the deadline is too tight.","Tôi hiểu ý bạn, nhưng hạn gấp quá."],
+["Could you clarify","","Bạn làm rõ giúp","Could you clarify the next step?","Bạn làm rõ giúp bước tiếp theo nhé?"],
+["Let's move on","","Chuyển sang ý tiếp theo","Let's move on to the next item.","Mình chuyển sang mục tiếp theo."],
+["action items","/ˈækʃn ˈaɪtəmz/","việc cần làm sau họp","Let me summarize the action items.","Để tôi tóm tắt các việc cần làm."],
+["minutes","/ˈmɪnɪts/","biên bản họp","I'll send the minutes after the meeting.","Họp xong tôi sẽ gửi biên bản."],
+["reschedule","/ˌriːˈskedʒuːl/","dời lịch","Can we reschedule the meeting to Thursday?","Mình dời cuộc họp sang thứ Năm được không?"],
+["I hope this email finds you well","","Mong anh/chị vẫn khỏe (mở đầu email)","Dear Ms. Lee, I hope this email finds you well.","Chào chị Lee, mong chị vẫn khỏe."],
+["I'm writing to","","Tôi viết email này để","I'm writing to ask about the claim status.","Tôi viết email này để hỏi tình trạng hồ sơ."],
+["Please find attached","","Vui lòng xem file đính kèm","Please find attached the medical invoice.","Vui lòng xem hóa đơn y tế đính kèm."],
+["As discussed","","Như đã trao đổi","As discussed, I'll send the report on Monday.","Như đã trao đổi, thứ Hai tôi sẽ gửi báo cáo."],
+["at your earliest convenience","","sớm nhất khi anh/chị có thể","Please reply at your earliest convenience.","Vui lòng phản hồi sớm nhất khi có thể."],
+["Kindly","/ˈkaɪndli/","vui lòng (lịch sự)","Kindly check and confirm.","Vui lòng kiểm tra và xác nhận."],
+["Sorry for the delay","","Xin lỗi vì phản hồi trễ","Sorry for the delay in getting back to you.","Xin lỗi vì phản hồi trễ."],
+["Thank you for your prompt reply","","Cảm ơn đã phản hồi nhanh","Thank you for your prompt reply.","Cảm ơn anh/chị đã phản hồi nhanh."],
+["Please let me know if you have any questions","","Có thắc mắc gì cứ báo tôi","Please let me know if you have any questions.","Có thắc mắc gì anh/chị cứ báo tôi."],
+["cc","/ˌsiːˈsiː/","gửi đồng thời (CC)","Please cc my manager on the email.","Nhớ CC quản lý tôi vào email nhé."],
+["Best regards","","Trân trọng (cuối email)","Best regards, Duc","Trân trọng, Đức"]]},
+claim:{name:"Bồi thường",cards:[
+["claim","/kleɪm/","yêu cầu / hồ sơ bồi thường","The customer submitted a claim last week.","Khách hàng đã nộp hồ sơ bồi thường tuần trước."],
+["claim status","/kleɪm ˈsteɪtəs/","tình trạng hồ sơ","Can you check the claim status for me?","Bạn kiểm tra giúp tình trạng hồ sơ nhé?"],
+["policy","/ˈpɑːləsi/","hợp đồng bảo hiểm","Please check the policy number.","Vui lòng kiểm tra số hợp đồng."],
+["policyholder","/ˈpɑːləsiˌhoʊldər/","bên mua bảo hiểm","The policyholder called about the payment.","Bên mua bảo hiểm gọi hỏi về khoản chi trả."],
+["insured person","/ɪnˈʃʊrd ˈpɝːsn/","người được bảo hiểm","The insured person was admitted to hospital.","Người được bảo hiểm đã nhập viện."],
+["insurer","/ɪnˈʃʊrər/","công ty bảo hiểm","The insurer makes the final decision.","Công ty bảo hiểm ra quyết định cuối cùng."],
+["third-party administrator","/ˌθɝːd ˈpɑːrti ədˈmɪnɪstreɪtər/","đơn vị quản lý bồi thường (TPA)","A third-party administrator processes claims for the insurer.","Đơn vị TPA xử lý hồ sơ thay cho công ty bảo hiểm."],
+["coverage","/ˈkʌvərɪdʒ/","phạm vi bảo hiểm","Dental treatment is not included in the coverage.","Điều trị răng không nằm trong phạm vi bảo hiểm."],
+["premium","/ˈpriːmiəm/","phí bảo hiểm","The annual premium is due in January.","Phí bảo hiểm năm đến hạn vào tháng Một."],
+["benefit limit","/ˈbenɪfɪt ˈlɪmɪt/","hạn mức quyền lợi","This claim exceeds the benefit limit.","Hồ sơ này vượt hạn mức quyền lợi."],
+["deductible","/dɪˈdʌktəbl/","mức khấu trừ","There is a deductible of 100,000 VND per visit.","Mỗi lần khám có mức khấu trừ 100.000 đồng."],
+["exclusion","/ɪkˈskluːʒn/","điểm loại trừ","This treatment falls under the exclusion list.","Điều trị này thuộc danh sách loại trừ."],
+["waiting period","/ˈweɪtɪŋ ˈpɪriəd/","thời gian chờ","The waiting period for maternity is 270 days.","Thời gian chờ thai sản là 270 ngày (tùy hợp đồng)."],
+["pre-existing condition","/ˌpriːɪɡˈzɪstɪŋ kənˈdɪʃn/","bệnh có sẵn","A pre-existing condition usually has a longer waiting period.","Bệnh có sẵn thường có thời gian chờ dài hơn."],
+["inpatient","/ˈɪnˌpeɪʃnt/","nội trú","Inpatient claims need a discharge summary.","Hồ sơ nội trú cần giấy ra viện."],
+["outpatient","/ˈaʊtˌpeɪʃnt/","ngoại trú","Outpatient visits are limited to 10 per year.","Khám ngoại trú giới hạn 10 lần mỗi năm."],
+["discharge summary","/ˈdɪstʃɑːrdʒ ˈsʌməri/","giấy ra viện","Please provide the discharge summary.","Vui lòng bổ sung giấy ra viện."],
+["diagnosis","/ˌdaɪəɡˈnoʊsɪs/","chẩn đoán","The diagnosis is acute bronchitis.","Chẩn đoán là viêm phế quản cấp."],
+["prescription","/prɪˈskrɪpʃn/","đơn thuốc","The prescription must have the doctor's signature.","Đơn thuốc phải có chữ ký bác sĩ."],
+["medical invoice","/ˈmedɪkl ˈɪnvɔɪs/","hóa đơn y tế","The medical invoice is missing the hospital stamp.","Hóa đơn y tế thiếu dấu bệnh viện."],
+["missing documents","/ˈmɪsɪŋ ˈdɑːkjəmənts/","hồ sơ thiếu, cần bổ sung","We are still waiting for the missing documents.","Bọn tôi vẫn đang chờ hồ sơ bổ sung."],
+["reimbursement","/ˌriːɪmˈbɝːsmənt/","hoàn trả chi phí","Reimbursement takes about 10 working days.","Hoàn tiền mất khoảng 10 ngày làm việc."],
+["direct billing","/dəˈrekt ˈbɪlɪŋ/","bảo lãnh viện phí","This hospital offers direct billing.","Bệnh viện này có bảo lãnh viện phí."],
+["decline","/dɪˈklaɪn/","từ chối","The claim was declined due to an exclusion.","Hồ sơ bị từ chối do thuộc điểm loại trừ."],
+["payout","/ˈpeɪˌaʊt/","số tiền chi trả","The total payout is 5 million VND.","Tổng số tiền chi trả là 5 triệu đồng."]]}
+};
+const ALL=[];for(const k in DECKS)DECKS[k].cards.forEach((c,i)=>ALL.push({id:k+i,deck:k,en:c[0],ipa:c[1],vi:c[2],ex:c[3],exv:c[4]}));
+const byId=Object.fromEntries(ALL.map(c=>[c.id,c]));
+// Lessons: f=formula lines, u=khi dùng, x=examples [en,vi], m=lỗi hay gặp, q=[câu, [lựa chọn], đáp án, giải thích]
+const LESSONS=[
+{id:"m1",g:"Phương pháp",t:"Học sao cho hiệu quả",s:"Lộ trình và thói quen mỗi ngày",
+ u:["Mỗi ngày 15–20 phút đều đặn hiệu quả hơn học dồn 2 tiếng cuối tuần.","Học cả cụm và câu, đừng học từ đơn lẻ: \"submit a claim\" dễ nhớ và dùng được ngay hơn \"submit\".","Nghe rồi nói theo: bấm Nghe, đọc to theo 3 lần, bắt chước cả ngữ điệu (shadowing).","Mỗi ngày làm phần Ôn thẻ trước, rồi mới học bài mới. App sẽ tự đưa ra những từ ní sắp quên.","Tự đặt câu với từ mới, càng gắn với công việc của mình càng nhớ lâu.","Đừng sợ sai. Giao tiếp cần người nghe hiểu, chưa cần hoàn hảo."],
+ x:[["Practice a little every day.","Luyện mỗi ngày một chút."],["Learn phrases, not single words.","Học cụm từ, đừng học từ đơn lẻ."]],
+ m:"Lộ trình 4 tuần gợi ý. Tuần 1: bài to be, hiện tại đơn, câu hỏi + bộ Nền tảng. Tuần 2: tiếp diễn, quá khứ, tương lai + bộ Giao tiếp. Tuần 3: hoàn thành, danh từ, giới từ, modal + bộ Văn phòng. Tuần 4: so sánh, bị động + bộ Họp & Email và Bồi thường."},
+{id:"m2",g:"Phương pháp",t:"Cách học từ vựng",s:"Cụm từ đi kèm, họ từ, đuôi từ",
+ u:["5 bước cho mỗi từ: nghe phát âm → hiểu nghĩa → đọc câu ví dụ → tự đặt 1 câu → ôn lại theo lịch của app.","Học theo chủ đề (văn phòng, bồi thường…) để các từ liên kết với nhau.","Ghi nhớ cụm từ cố định: make a decision, take a break, do a task, pay attention.","Học cả họ từ: approve (duyệt) → approval (sự phê duyệt) → approved (đã duyệt).","Nhìn đuôi đoán loại từ: -tion, -ment, -ance thường là danh từ; -ly thường là trạng từ; -ful, -able, -ive thường là tính từ."],
+ x:[["We need to make a decision today.","Hôm nay mình cần đưa ra quyết định."],["Let's take a short break.","Nghỉ giải lao chút nhé."],["The payment needs approval.","Khoản chi cần được phê duyệt."]],
+ q:[["We need to ___ a decision today.",["make","do","take"],0,"Đi với decision là make."],["Đuôi nào thường là danh từ?",["-tion","-ly","-ful"],0,"information, reimbursement… là danh từ."],["The manager gave his ___. (approve)",["approval","approve","approved"],0,"Sau his cần danh từ → approval."]]},
+{id:"g1",g:"Ngữ pháp cơ bản",t:"Động từ to be",s:"am / is / are: gốc của mọi câu",
+ f:["I am · He / She / It is · You / We / They are","Phủ định: am not / isn't / aren't","Câu hỏi: Am I…? Is she…? Are you…?"],
+ u:["Giới thiệu tên, nghề nghiệp, quê quán","Mô tả tính chất, cảm xúc, vị trí"],
+ x:[["I am a claims officer.","Tôi là nhân viên bồi thường."],["The file is on your desk.","Hồ sơ ở trên bàn bạn."],["Are you busy now?","Giờ bạn có bận không?"],["They aren't at the office today.","Hôm nay họ không ở văn phòng."]],
+ m:"Người Việt hay bỏ to be: ✗ I busy → ✓ I am busy. Trước tính từ, nơi chốn hay nghề nghiệp đều cần am/is/are.",
+ q:[["She ___ my manager.",["is","are","am"],0,"She → is."],["We ___ ready for the meeting.",["is","are","be"],1,"We → are."],["___ the hospital far from here?",["Are","Is","Do"],1,"Chủ ngữ the hospital số ít → Is, đảo lên đầu câu."]]},
+{id:"g2",g:"Ngữ pháp cơ bản",t:"Hiện tại đơn",s:"Thói quen, sự thật, lịch cố định",
+ f:["I / You / We / They + V","He / She / It + V-s / es","Phủ định: don't / doesn't + V","Câu hỏi: Do / Does + S + V?"],
+ u:["Thói quen, việc lặp lại: always, usually, often, every day","Sự thật, lịch cố định (giờ làm, giờ mở cửa)"],
+ x:[["I check my email every morning.","Sáng nào tôi cũng kiểm tra email."],["She works in the claims department.","Chị ấy làm ở phòng bồi thường."],["The office opens at 8 a.m.","Văn phòng mở cửa lúc 8 giờ."],["He doesn't work on Saturdays.","Anh ấy không làm thứ Bảy."]],
+ m:"Quên -s với he/she/it: ✗ She work → ✓ She works. Sau doesn't, động từ trở về nguyên mẫu: ✗ doesn't works → ✓ doesn't work.",
+ q:[["He ___ to work by bus.",["go","goes","going"],1,"He → goes."],["They ___ like overtime.",["doesn't","don't","isn't"],1,"They → don't."],["___ she speak English?",["Do","Does","Is"],1,"She → Does."]]},
+{id:"g3",g:"Ngữ pháp cơ bản",t:"Hiện tại tiếp diễn",s:"Việc đang diễn ra",
+ f:["S + am / is / are + V-ing","Phủ định: am not / isn't / aren't + V-ing","Câu hỏi: Am / Is / Are + S + V-ing?"],
+ u:["Việc đang xảy ra lúc nói: now, right now, at the moment","Việc tạm thời trong giai đoạn này","Kế hoạch đã hẹn trước trong tương lai gần"],
+ x:[["I'm checking the documents now.","Tôi đang kiểm tra hồ sơ."],["We are processing 50 claims this week.","Tuần này bọn tôi đang xử lý 50 hồ sơ."],["She is meeting the client tomorrow.","Mai chị ấy gặp khách (đã hẹn)."],["What are you doing?","Bạn đang làm gì vậy?"]],
+ m:"Động từ chỉ trạng thái (know, like, want, need, understand) thường không chia tiếp diễn: ✗ I am knowing → ✓ I know.",
+ q:[["Listen! The manager ___ about the new policy.",["talks","is talking","talk"],1,"Đang diễn ra → is talking."],["I ___ the answer.",["know","am knowing","knowing"],0,"know là động từ trạng thái."],["They ___ lunch right now.",["have","are having","has"],1,"right now → tiếp diễn."]]},
+{id:"g4",g:"Ngữ pháp cơ bản",t:"Quá khứ đơn",s:"Việc đã xảy ra và kết thúc",
+ f:["S + V2 / V-ed","Phủ định: didn't + V","Câu hỏi: Did + S + V?","To be: was (I / he / she / it) · were (you / we / they)"],
+ u:["Việc đã xong trong quá khứ, thường có mốc thời gian: yesterday, last week, in 2023, two days ago"],
+ x:[["I sent the report yesterday.","Hôm qua tôi đã gửi báo cáo."],["The customer called two hours ago.","Khách gọi cách đây hai tiếng."],["We didn't receive the invoice.","Bọn tôi không nhận được hóa đơn."],["Was he at the meeting?","Anh ấy có dự họp không?"]],
+ m:"Sau did / didn't dùng nguyên mẫu: ✗ didn't sent → ✓ didn't send. Học dần các động từ bất quy tắc hay gặp: go–went, send–sent, get–got, make–made, take–took, pay–paid.",
+ q:[["She ___ the claim last Monday.",["approves","approved","approve"],1,"last Monday → quá khứ."],["Did you ___ the file?",["sent","send","sending"],1,"Sau Did → nguyên mẫu."],["We ___ in the office yesterday.",["was","were","are"],1,"We → were."]]},
+{id:"g5",g:"Ngữ pháp cơ bản",t:"Tương lai: will và going to",s:"Hứa hẹn, quyết định, kế hoạch",
+ f:["will + V: quyết định ngay lúc nói, lời hứa, dự đoán","be going to + V: dự định có từ trước, có dấu hiệu rõ","Phủ định: won't + V · am / is / are not going to + V"],
+ u:["will: I'll call you back.","going to: kế hoạch đã sắp xếp"],
+ x:[["I'll call you back in five minutes.","Năm phút nữa tôi gọi lại."],["Don't worry, I'll handle it.","Đừng lo, để tôi xử lý."],["We're going to update the system next month.","Tháng sau bọn tôi sẽ nâng cấp hệ thống."],["It won't take long.","Không lâu đâu."]],
+ m:"Trong email, \"I will\" dùng để cam kết: I will send it by Friday. Sau will luôn là nguyên mẫu: ✗ will sends.",
+ q:[["The phone is ringing. I ___ get it.",["will","am going to","going"],0,"Quyết định ngay lúc nói → will."],["She has bought a ticket. She ___ visit Da Nang.",["will","is going to","goes"],1,"Đã có kế hoạch, có dấu hiệu → going to."],["I promise I ___ be late.",["won't","don't","am not"],0,"Lời hứa → will / won't."]]},
+{id:"g6",g:"Ngữ pháp cơ bản",t:"Hiện tại hoàn thành",s:"Vừa xong, đã từng, kéo dài tới nay",
+ f:["S + have / has + V3","Phủ định: haven't / hasn't + V3","Câu hỏi: Have / Has + S + V3?"],
+ u:["Vừa xong, kết quả còn liên quan tới bây giờ: just, already, yet","Trải nghiệm: ever, never","Kéo dài từ quá khứ tới nay: for (khoảng), since (mốc)"],
+ x:[["I have just sent the email.","Tôi vừa gửi email xong."],["Have you received the documents yet?","Bạn nhận được hồ sơ chưa?"],["We haven't finished the report yet.","Bọn tôi chưa xong báo cáo."],["She has worked here for five years.","Chị ấy làm ở đây được năm năm rồi."]],
+ m:"Có mốc quá khứ cụ thể thì dùng quá khứ đơn: ✗ I have sent it yesterday → ✓ I sent it yesterday. for + khoảng (for 2 years), since + mốc (since 2020).",
+ q:[["I have ___ the claim.",["approve","approved","approving"],1,"have + V3."],["He has lived here ___ 2019.",["for","since","from"],1,"2019 là mốc → since."],["We ___ the invoice last week.",["have received","received","receive"],1,"last week là mốc quá khứ → quá khứ đơn."]]},
+{id:"g7",g:"Ngữ pháp cơ bản",t:"Đặt câu hỏi",s:"Yes/No và Wh-",
+ f:["Yes/No: đưa trợ động từ lên đầu → Are you…? Do you…? Did you…? Can you…?","Wh-: Từ để hỏi + trợ động từ + S + V?","What · Where · When · Who · Why · How · How much · How many · How long"],
+ u:["Hỏi thông tin trong công việc và đời sống"],
+ x:[["When did the patient leave the hospital?","Bệnh nhân ra viện khi nào?"],["How long does it take to process a claim?","Xử lý một hồ sơ mất bao lâu?"],["Why was the claim declined?","Sao hồ sơ bị từ chối?"],["Who is in charge of this case?","Ai phụ trách hồ sơ này?"]],
+ m:"Đừng quên trợ động từ: ✗ Where you work? → ✓ Where do you work? Khi Who / What làm chủ ngữ thì không cần do: Who called you?",
+ q:[["___ do you live?",["Where","Who","Whose"],0,"Hỏi nơi chốn → Where."],["How ___ is this medicine?",["many","much","long"],1,"Hỏi giá → How much."],["Where ___ she work?",["do","does","is"],1,"She → does."]]},
+{id:"g8",g:"Ngữ pháp cơ bản",t:"Danh từ và a / an / the",s:"Đếm được, không đếm được",
+ f:["a + âm phụ âm (a claim) · an + âm nguyên âm (an invoice, an hour)","the: thứ đã xác định, hai bên đều biết","Đếm được: a document → two documents","Không đếm được: information, advice, money, equipment (không a/an, không -s)"],
+ u:["How many + danh từ đếm được","How much + danh từ không đếm được"],
+ x:[["I need a copy of the invoice.","Tôi cần một bản sao hóa đơn."],["Can you give me some information?","Cho tôi ít thông tin được không?"],["It takes an hour.","Mất một tiếng."],["How many documents do you need?","Bạn cần bao nhiêu giấy tờ?"]],
+ m:"✗ informations, advices → ✓ information, advice. \"an hour\" vì chữ h câm, \"a university\" vì đọc là /juː/.",
+ q:[["She is ___ doctor.",["a","an","the"],0,"doctor bắt đầu bằng phụ âm → a."],["Please send me more ___.",["informations","information","an information"],1,"information không đếm được."],["How ___ claims did we receive today?",["much","many","long"],1,"claims đếm được → many."]]},
+{id:"g9",g:"Ngữ pháp cơ bản",t:"Giới từ in / on / at",s:"Thời gian và nơi chốn",
+ f:["Thời gian: at + giờ (at 9 a.m.) · on + thứ, ngày (on Monday, on 5 May) · in + tháng, năm, buổi (in June, in 2025, in the morning)","Nơi chốn: at + điểm cụ thể (at the office) · in + bên trong (in the room, in Hanoi) · on + bề mặt, tầng (on the desk, on the 2nd floor)"],
+ u:["Cụm cố định: at night, on time (đúng giờ), in time (kịp giờ)"],
+ x:[["The meeting is at 2 p.m. on Friday.","Họp lúc 2 giờ chiều thứ Sáu."],["I was born in 1995.","Tôi sinh năm 1995."],["The file is on your desk.","Hồ sơ ở trên bàn bạn."],["She works in Ho Chi Minh City.","Chị ấy làm ở TP.HCM."]],
+ m:"Mẹo nhớ: at nhỏ nhất (giờ, điểm), on vừa (ngày, bề mặt), in lớn nhất (tháng, năm, thành phố).",
+ q:[["See you ___ Monday.",["in","on","at"],1,"Thứ → on."],["The office closes ___ 5 p.m.",["at","on","in"],0,"Giờ → at."],["He started working here ___ 2021.",["on","at","in"],2,"Năm → in."]]},
+{id:"g10",g:"Ngữ pháp cơ bản",t:"Can, could, should, must",s:"Khả năng, lời nhờ, lời khuyên, bắt buộc",
+ f:["Modal + V nguyên mẫu (không to, không chia)","can: có thể, biết · could: nhờ lịch sự hơn · should: nên · must: phải · may: xin phép trang trọng, có lẽ"],
+ u:["Nhờ người khác: Could you…?","Khuyên: You should…","Quy định: must"],
+ x:[["Could you send me the policy number?","Bạn gửi giúp tôi số hợp đồng được không?"],["You should check the exclusions first.","Bạn nên xem điểm loại trừ trước."],["All invoices must have a stamp.","Mọi hóa đơn đều phải có dấu."],["May I ask a question?","Tôi xin hỏi một câu được không?"]],
+ m:"✗ He can to speak / He cans speak → ✓ He can speak. Nhờ khách hay sếp thì dùng Could you…? nghe lịch sự hơn Can you…?",
+ q:[["You ___ wear a helmet. It's the law.",["must","may","could"],0,"Luật bắt buộc → must."],["___ you help me with this form?",["Could","Must","Should"],0,"Lời nhờ lịch sự → Could."],["She can ___ English well.",["speaks","speak","to speak"],1,"Sau can → nguyên mẫu."]]},
+{id:"g11",g:"Ngữ pháp cơ bản",t:"So sánh hơn và nhất",s:"cheaper, more expensive, the best",
+ f:["Tính từ ngắn: -er / the -est (fast → faster → the fastest)","Tính từ dài: more / the most (expensive → more expensive → the most expensive)","Bất quy tắc: good → better → the best · bad → worse → the worst","Bằng nhau: as + tính từ + as"],
+ u:["So sánh hơn luôn đi với than"],
+ x:[["This hospital is cheaper than that one.","Bệnh viện này rẻ hơn bệnh viện kia."],["Online claims are faster than paper claims.","Nộp hồ sơ online nhanh hơn nộp giấy."],["This is the most expensive treatment.","Đây là cách điều trị đắt nhất."],["Your English is as good as mine.","Tiếng Anh của bạn giỏi ngang tôi."]],
+ m:"Không dùng cả hai cách: ✗ more cheaper → ✓ cheaper. Tính từ tận cùng -y đổi thành -ier: busy → busier, easy → easier.",
+ q:[["Today is ___ than yesterday.",["busy","busier","more busy"],1,"busy → busier."],["This is the ___ day of the year.",["good","better","best"],2,"the + nhất → best."],["The new form is ___ than the old one.",["easier","more easy","easiest"],0,"easy → easier."]]},
+{id:"g12",g:"Ngữ pháp cơ bản",t:"Câu bị động",s:"Rất hay gặp trong email bồi thường",
+ f:["S + be + V3 (+ by …)","Hiện tại: is / are + V3 · Quá khứ: was / were + V3","Hiện tại hoàn thành: has / have been + V3 · Tương lai: will be + V3"],
+ u:["Khi hành động quan trọng hơn người làm: thông báo, email công việc"],
+ x:[["The claim was approved yesterday.","Hồ sơ đã được duyệt hôm qua."],["Payment will be made within 10 days.","Khoản chi sẽ được thực hiện trong 10 ngày."],["The documents have been received.","Hồ sơ đã được tiếp nhận."],["This treatment is not covered.","Điều trị này không được bảo hiểm chi trả."]],
+ m:"Đừng quên to be: ✗ The claim approved → ✓ The claim was approved. Động từ phải ở dạng V3: was sent, was paid, was declined.",
+ q:[["The invoice ___ last week.",["sent","was sent","is send"],1,"Bị động quá khứ → was sent."],["Your claim has ___ approved.",["be","been","being"],1,"has been + V3."],["All documents ___ by the TPA every day.",["are checked","checks","is checking"],0,"Hồ sơ được kiểm tra → are checked."]]}
+];
+const GOAL=20,NEW_PER_DAY=15,IV=[0,1,3,7,16,35,80],DAY=864e5;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date()),yest=()=>ymd(new Date(Date.now()-DAY));
+const fresh=()=>({p:{},xp:0,streak:0,last:"",day:{d:today(),n:0,nw:0},deck:"all",mode:"learn",done:{}});
+let S=fresh();
+try{const r=localStorage.getItem("avanki-en");if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>S.deck==="all"?ALL:ALL.filter(c=>c.deck===S.deck);
+function touch(){if(S.day.d!==today())S.day={d:today(),n:0,nw:0}}
+function act(xp){touch();S.day.n++;S.xp+=xp;const t=today();if(S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t}
+ if(S.day.n===GOAL)toast("Đạt mục tiêu hôm nay rồi, giỏi lắm!");save();stats()}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2200)}
+
+// speech
+let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?.7:.95;
+ const v=voices.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Samantha|Aria|Jenny|Natural/i.test(v.name))||voices.find(v=>/en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
+ if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast("Trình duyệt này chưa hỗ trợ đọc")}}
+const spk=(t,lbl)=>`<button class="btn" data-say="${esc(t)}">${lbl||"Nghe"}</button><button class="btn" data-say="${esc(t)}" data-slow="1">Chậm</button>`;
+
+// SRS
+function queue(){const now=Date.now(),P=pool();
+ const due=P.filter(c=>S.p[c.id]&&S.p[c.id].due<=now+9e5).sort((a,b)=>S.p[a.id].due-S.p[b.id].due);
+ touch();const left=Math.max(0,NEW_PER_DAY-S.day.nw);
+ return due.concat(P.filter(c=>!S.p[c.id]).slice(0,left))}
+function nextOf(id,g){const b=(S.p[id]||{b:0}).b;
+ if(g===0)return{b:0,ms:6e5};if(g===1){const nb=Math.max(b,1);return{b:nb,ms:Math.max(.5,IV[nb]/2)*DAY}}
+ const nb=Math.min(b+(g===3?2:1),6);return{b:nb,ms:IV[nb]*DAY}}
+const lbl=ms=>ms<DAY/2+1?(ms<36e5?Math.round(ms/6e4)+" phút":"12 giờ"):Math.round(ms/DAY)+" ngày";
+function grade(id,g){const n=nextOf(id,g);touch();if(!S.p[id])S.p[id]={b:0,due:0},S.day.nw++;
+ S.p[id]={b:n.b,due:Date.now()+n.ms};act([1,3,5,6][g]);flipped=false;render()}
+const status=id=>{const p=S.p[id];return!p?0:p.b>=4?2:1};
+
+let flipped=false,cur=null,answered=false;
+function vSrs(){const q=queue();cur=q[0];
+ if(!cur)return`<div class="fc"><div class="empty"><h2>Xong hết thẻ hôm nay rồi!</h2><p class="note">Ní có thể qua Trắc nghiệm hoặc Điền từ để luyện thêm, hay mở thêm thẻ mới.</p><button class="btn pri" id="more">Học thêm 10 thẻ mới</button></div></div>`;
+ const isNew=!S.p[cur.id],d=DECKS[cur.deck].name;
+ let h=`<div class="fc"><div class="tag"><span>${esc(d)} · ${isNew?"Thẻ mới":"Ôn lại"}</span><span>Còn ${q.length} thẻ</span></div>
+ <div class="term">${esc(cur.en)}</div>${cur.ipa?`<div class="ipa">${esc(cur.ipa)}</div>`:""}<div class="spk">${spk(cur.en)}</div>`;
+ if(!flipped)h+=`<div class="flip"><button class="btn navy" id="flip">Lật thẻ xem nghĩa</button></div>`;
+ else{h+=`<div class="back"><div class="vi">${esc(cur.vi)}</div><div class="ex"><p class="e">${esc(cur.ex)}</p><p class="v">${esc(cur.exv)}</p><div class="spk">${spk(cur.ex,"Nghe câu")}</div></div></div>
+ <div class="grade">${["Quên","Khó","Nhớ","Dễ"].map((t,g)=>`<button class="g${g}" data-g="${g}">${t}<small>${lbl(nextOf(cur.id,g).ms)}</small></button>`).join("")}</div>`}
+ return h+`</div><p class="keys">Phím tắt: Space lật thẻ · 1 2 3 4 để chấm</p>`}
+
+function pick(P,n,ex,key){return shuffle(P.filter(c=>c.id!==ex.id&&c[key]!==ex[key])).slice(0,n)}
+function vQuiz(listen){const P=pool();cur=P[Math.floor(Math.random()*P.length)];answered=false;
+ const key=listen?"en":"vi",opts=shuffle([cur,...pick(P,3,cur,key)]);
+ const head=listen?`<div class="term" style="font-size:24px">Nghe và chọn đúng từ</div><div class="spk">${spk(cur.en,"Nghe lại")}</div>`
+  :`<div class="term">${esc(cur.en)}</div>${cur.ipa?`<div class="ipa">${esc(cur.ipa)}</div>`:""}<div class="spk">${spk(cur.en)}</div>`;
+ return`<div class="fc"><div class="tag"><span>${esc(DECKS[cur.deck].name)} · ${listen?"Nghe":"Chọn nghĩa đúng"}</span></div>${head}
+ <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o.id}">${esc(o[key])}</button>`).join("")}</div><div id="fb"></div></div>`}
+function answer(btn){if(answered)return;answered=true;const ok=btn.dataset.o===cur.id;
+ document.querySelectorAll(".opt").forEach(b=>{if(b.dataset.o===cur.id)b.classList.add("ok")});if(!ok){btn.classList.add("no");if(S.p[cur.id])S.p[cur.id].due=Date.now()}
+ act(ok?5:1);say(cur.en);
+ $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chính xác! +5 XP":"Chưa đúng. Đáp án: "+esc(S.mode==="listen"?cur.en+" — "+cur.vi:cur.vi)}</p>
+ <div class="ex"><p class="e">${esc(cur.ex)}</p><p class="v">${esc(cur.exv)}</p></div><div class="row"><button class="btn pri" id="next">Câu tiếp</button></div>`}
+
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
+function vFill(){const P=pool().filter(c=>c.ex.toLowerCase().includes(c.en.toLowerCase().replace(/[.?!,]$/,""))&&norm(c.ex)!==norm(c.en));
+ if(!P.length)return`<div class="fc"><div class="empty"><h2>Bộ này chưa có câu điền từ</h2></div></div>`;
+ cur=P[Math.floor(Math.random()*P.length)];answered=false;const t=cur.en.replace(/[.?!,]$/,"");
+ const s=esc(cur.ex).replace(new RegExp(reEsc(esc(t)),"i"),"<u>&nbsp;"+"_".repeat(Math.min(t.length,14))+"&nbsp;</u>");
+ return`<div class="fc"><div class="tag"><span>${esc(DECKS[cur.deck].name)} · Điền từ còn thiếu</span></div><div class="blank">${s}</div><p class="note">${esc(cur.exv)}</p>
+ <form class="row" id="ff"><input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ / cụm từ tiếng Anh"><button class="btn pri">Kiểm tra</button><button type="button" class="btn" id="hint">Gợi ý</button></form><div id="fb"></div></div>`}
+function checkFill(){if(answered)return;const t=cur.en.replace(/[.?!,]$/,""),v=$("#fi").value;if(!v.trim())return;
+ answered=true;const ok=norm(v)===norm(t);act(ok?8:1);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
+ $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(t)}</p><p class="note">${esc(cur.en)} = ${esc(cur.vi)}</p><div class="row"><button class="btn pri" id="next">Câu tiếp</button></div>`}
+
+let les=null,qa={};
+function vLearn(){
+ if(!les){let g="";return LESSONS.map((l,i)=>{const h=l.g!==g?(g=l.g,`${i?"</div>":""}<h2 class="lh">${esc(g)}</h2><div class="ls">`):"";const d=S.done[l.id]!=null;
+  return h+`<button class="lc${d?" dn":""}" data-les="${l.id}"><span class="n">${d?"Đã xong":"Bài "+(i+1)}</span><b>${esc(l.t)}</b><span>${esc(l.s)}</span></button>`}).join("")+"</div>"}
+ const i=LESSONS.findIndex(l=>l.id===les),l=LESSONS[i];
+ let h=`<button class="btn" data-back="1">← Tất cả bài học</button><div class="fc" style="margin-top:12px"><div class="tag"><span>${esc(l.g)}</span><span>Bài ${i+1}/${LESSONS.length}</span></div>
+ <div class="lt">${esc(l.t)}</div><p class="note" style="margin:0">${esc(l.s)}</p>`;
+ if(l.f)h+=`<div class="fm"><b>Công thức</b>${l.f.map(x=>`<div>${esc(x)}</div>`).join("")}</div>`;
+ h+=`<h3 class="h">${l.f?"Khi nào dùng":"Nguyên tắc"}</h3><ul class="u">${l.u.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ h+=`<h3 class="h">Ví dụ</h3>`+l.x.map(([e,v])=>`<div class="ex"><p class="e">${esc(e)}</p><p class="v">${esc(v)}</p><div class="spk">${spk(e)}</div></div>`).join("");
+ if(l.m)h+=`<div class="mist"><b>${l.f?"Lỗi hay gặp":"Gợi ý"}</b><p>${esc(l.m)}</p></div>`;
+ if(l.q){h+=`<h3 class="h">Luyện tập</h3>`+l.q.map((x,qi)=>{const a=qa[qi];return`<div class="qz"><p>${qi+1}. ${esc(x[0])}</p><div class="opts">${x[1].map((o,oi)=>
+  `<button class="opt${a!=null&&oi===x[2]?" ok":""}${a===oi&&oi!==x[2]?" no":""}" data-qi="${qi}" data-oi="${oi}">${esc(o)}</button>`).join("")}</div>${a!=null?`<p class="fb ${a===x[2]?"ok":"no"}">${a===x[2]?"Đúng!":"Chưa đúng."} ${esc(x[3])}</p>`:""}</div>`}).join("")}
+ const d=S.done[l.id]!=null;
+ h+=`<div class="row" style="margin-top:24px">${!l.q&&!d?`<button class="btn pri" data-mark="1">Đánh dấu đã đọc</button>`:""}${d?`<span class="fb ok" style="margin:auto 0">Đã hoàn thành bài này</span>`:""}</div>
+ <div class="row">${i>0?`<button class="btn" data-nav="${i-1}">← Bài trước</button>`:""}${i<LESSONS.length-1?`<button class="btn navy" data-nav="${i+1}" style="margin-left:auto">Bài tiếp →</button>`:""}</div></div>`;
+ return h}
+function answerQ(qi,oi){const l=LESSONS.find(x=>x.id===les);if(qa[qi]!=null)return;qa[qi]=oi;const ok=oi===l.q[qi][2];act(ok?3:1);
+ if(Object.keys(qa).length===l.q.length&&S.done[l.id]==null){const sc=l.q.filter((x,j)=>qa[j]===x[2]).length;S.done[l.id]=sc;S.xp+=10;save();toast(`Xong bài! ${sc}/${l.q.length} câu đúng, +10 XP`)}
+ const y=scrollY;render();scrollTo(0,y)}
+function openLes(id){les=id;qa={};render();$("#stage").scrollIntoView({block:"start",behavior:"smooth"})}
+
+// Speaking practice (Web Speech API)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+const NUM={"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven","8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve"};
+const CON={"i'm":"i am","i'll":"i will","i'd":"i would","i've":"i have","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","what's":"what is","how's":"how is","let's":"let us","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","haven't":"have not","hasn't":"has not","we'll":"we will","you'll":"you will","she's":"she is","he's":"he is","there's":"there is"};
+const toks=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean).flatMap(w=>(CON[w]||NUM[w]||w).split(" "));
+function match(target,said){const bag={};toks(said).forEach(w=>bag[w]=(bag[w]||0)+1);
+ const ws=cur.ex.split(/\s+/).map(w=>{const t=toks(w);const ok=t.length>0&&t.every(x=>bag[x]>0&&bag[x]--);return{w,ok,skip:!t.length}});
+ const tot=ws.filter(x=>!x.skip).length;return{ws,score:tot?Math.round(ws.filter(x=>x.ok).length/tot*100):0}}
+function vSpeak(){const P=pool();cur=P[Math.floor(Math.random()*P.length)];
+ if(!SR)return`<div class="fc"><div class="empty"><h2>Trình duyệt chưa hỗ trợ nhận giọng nói</h2><p class="note">Ní mở app bằng Chrome (Android, máy tính) hoặc Safari mới (iPhone) để dùng phần này nhé. Trong lúc chờ, ní cứ bấm Nghe rồi đọc theo.</p></div></div>`;
+ return`<div class="fc"><div class="tag"><span>${esc(DECKS[cur.deck].name)} · Đọc to câu này</span></div>
+ <div class="blank" style="margin-top:16px">${esc(cur.ex)}</div><p class="note" style="margin:0">${esc(cur.exv)}</p>
+ <div class="spk">${spk(cur.ex,"Nghe mẫu")}</div>
+ <div style="margin-top:20px"><button class="btn pri mic" id="mic">Bấm rồi nói</button></div>
+ <div id="spRes" style="margin-top:14px"></div>
+ <div class="row"><button class="btn" id="next">Câu khác</button></div></div>
+ <p class="keys">Mẹo: nghe mẫu 1–2 lần, rồi đọc cả câu liền mạch, không cần quá chậm.</p>`}
+function startMic(){const btn=$("#mic"),res=$("#spRes");
+ if(listening){try{rec.stop()}catch(e){}return}
+ try{speechSynthesis.cancel()}catch(e){}
+ rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=3;let done=false;
+ rec.onstart=()=>{listening=true;btn.classList.add("on");btn.textContent="Đang nghe… bấm để dừng";res.innerHTML=`<p class="note">Ní đọc đi…</p>`};
+ rec.onresult=e=>{const r=e.results[e.results.length-1];
+  if(!r.isFinal){res.innerHTML=`<p class="note">${esc(Array.from(e.results).map(x=>x[0].transcript).join(" "))}</p>`;return}
+  done=true;let best=null;for(let i=0;i<r.length;i++){const m=match(cur.ex,r[i].transcript);if(!best||m.score>best.m.score)best={m,t:r[i].transcript}}
+  const {ws,score}=best.m,ok=score>=80;act(ok?6:score>=50?3:1);
+  res.innerHTML=`<div class="ex"><div class="score" style="color:${ok?"var(--good)":score>=50?"var(--or)":"var(--bad)"}">${score}%</div>
+  <p class="fb ${ok?"ok":"no"}" style="margin-top:6px">${ok?"Tuyệt, phát âm rõ lắm! +6 XP":score>=50?"Gần được rồi, chú ý mấy từ gạch đỏ.":"Thử lại nhé: nghe mẫu rồi đọc chậm rõ từng từ."}</p>
+  <div class="said">${ws.map(x=>`<span class="w ${x.skip?"":x.ok?"y":"x"}">${esc(x.w)}</span>`).join(" ")}</div>
+  <p class="note" style="margin-top:8px">App nghe được: “${esc(best.t)}”</p></div>`};
+ rec.onerror=e=>{done=true;res.innerHTML=`<p class="fb no">${e.error==="not-allowed"||e.error==="service-not-allowed"?"Ní cần cho phép micro trong cài đặt trình duyệt nhé.":e.error==="no-speech"?"Chưa nghe thấy gì, ní bấm lại rồi nói to hơn nha.":e.error==="network"?"Nhận giọng nói cần có mạng, ní kiểm tra kết nối nhé.":"Có lỗi micro ("+esc(e.error)+"), ní thử lại."}</p>`};
+ rec.onend=()=>{listening=false;btn.classList.remove("on");btn.textContent="Bấm rồi nói lại";if(!done)res.innerHTML=`<p class="note">Chưa nghe rõ, ní bấm lại nhé.</p>`};
+ try{rec.start()}catch(e){res.innerHTML=`<p class="fb no">Không mở được micro.</p>`}}
+
+let q="";
+function vList(){const P=pool().filter(c=>!q||norm(c.en+" "+c.vi).includes(norm(q)));const nm=["Chưa học","Đang học","Đã thuộc"];
+ return`<div class="row" style="margin-top:0"><input id="srch" value="${esc(q)}" placeholder="Tìm từ tiếng Anh hoặc tiếng Việt"></div>
+ <table class="stack"><thead><tr><th>Tiếng Anh</th><th>Nghĩa</th><th>Trạng thái</th><th>Nghe</th></tr></thead><tbody>
+ ${P.map(c=>{const s=status(c.id);return`<tr><td><b>${esc(c.en)}</b>${c.ipa?`<span class="i">${esc(c.ipa)}</span>`:""}</td><td>${esc(c.vi)}<span class="i">${esc(c.ex)}</span></td><td><span class="pill p${s}">${nm[s]}</span></td><td><button class="mini" data-say="${esc(c.en)}" aria-label="Nghe">▶</button></td></tr>`}).join("")}
+ </tbody></table>${P.length?"":`<p class="note">Không tìm thấy từ nào.</p>`}`}
+
+function render(){
+ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===S.mode));
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.deck));
+ const m=S.mode;$("#decks").hidden=m==="learn";$("#stage").innerHTML=m==="learn"?vLearn():m==="srs"?vSrs():m==="quiz"?vQuiz(false):m==="listen"?vQuiz(true):m==="fill"?vFill():m==="speak"?vSpeak():vList();
+ if(listening&&rec){try{rec.abort()}catch(e){}listening=false}
+ if(m==="listen")setTimeout(()=>say(cur.en),250);
+ if(m==="fill")$("#fi")?.focus({preventScroll:true});
+ stats();prog()}
+function stats(){touch();const now=Date.now();
+ $("#sStreak").textContent=(S.last===today()||S.last===yest())?S.streak:0;$("#sXp").textContent=S.xp;
+ $("#sDue").textContent=ALL.filter(c=>S.p[c.id]&&S.p[c.id].due<=now).length;
+ $("#sGoal").textContent=Math.min(S.day.n,GOAL)+"/"+GOAL;$("#sBar").style.width=Math.min(100,S.day.n/GOAL*100)+"%"}
+function prog(){const ld=LESSONS.filter(l=>S.done[l.id]!=null).length;
+ $("#prog").innerHTML=`<div class="pr"><div><span><b>Bài học</b></span><span>${ld}/${LESSONS.length} bài xong</span></div><div class="bar"><i style="width:${ld/LESSONS.length*100}%;background:var(--navy2)"></i></div></div>`+Object.entries(DECKS).map(([k,d])=>{const cs=ALL.filter(c=>c.deck===k),n=cs.length;
+ const m=cs.filter(c=>status(c.id)===2).length,l=cs.filter(c=>status(c.id)===1).length;
+ return`<div class="pr"><div><span>${esc(d.name)}</span><span>${m}/${n} thuộc</span></div><div class="bar"><i style="width:${m/n*100}%;background:var(--good)"></i><i style="width:${l/n*100}%;background:var(--or)"></i></div></div>`}).join("")}
+
+$("#decks").innerHTML=[["all","Tất cả ("+ALL.length+")"],...Object.entries(DECKS).map(([k,d])=>[k,d.name+" ("+d.cards.length+")"])]
+ .map(([k,n])=>`<button class="chip" data-d="${k}">${esc(n)}</button>`).join("");
+$("#decks").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;S.deck=b.dataset.d;flipped=false;save();render()});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;S.mode=b.dataset.m;flipped=false;save();render()});
+$("#stage").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.say!==undefined)return say(t.dataset.say,!!t.dataset.slow);
+ if(t.dataset.les)return openLes(t.dataset.les);
+ if(t.dataset.back){les=null;return render()}
+ if(t.dataset.nav)return openLes(LESSONS[+t.dataset.nav].id);
+ if(t.dataset.qi)return answerQ(+t.dataset.qi,+t.dataset.oi);
+ if(t.dataset.mark){S.done[les]=0;act(10);toast("Đã đánh dấu, +10 XP");return render()}
+ if(t.id==="mic")return startMic();
+ if(t.id==="flip"){flipped=true;render();say(cur.en)}
+ else if(t.dataset.g)grade(cur.id,+t.dataset.g);
+ else if(t.dataset.o)answer(t);
+ else if(t.id==="next")render();
+ else if(t.id==="hint"){const a=cur.en.replace(/[.?!,]$/,"");$("#fi").placeholder=a[0]+"… ("+a.split(" ").length+" từ) — "+cur.vi}
+ else if(t.id==="more"){touch();S.day.nw=Math.max(0,S.day.nw-10);save();render()}});
+$("#stage").addEventListener("submit",e=>{e.preventDefault();checkFill()});
+$("#stage").addEventListener("input",e=>{if(e.target.id==="srch"){q=e.target.value;const pos=e.target.selectionStart;render();const i=$("#srch");i.focus();i.setSelectionRange(pos,pos)}});
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||S.mode!=="srs"||!cur)return;
+ if((e.key===" "||e.key==="Enter")&&!flipped){e.preventDefault();flipped=true;render();say(cur.en)}
+ else if(flipped&&"1234".includes(e.key)&&e.key.length===1)grade(cur.id,+e.key-1)});
+$("#bCopy").addEventListener("click",()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#bk").value=code;
+ try{navigator.clipboard.writeText(code).then(()=>toast("Đã sao chép mã sao lưu"),()=>toast("Mã đã hiện trong ô, ní tự copy nhé"))}catch(e){toast("Mã đã hiện trong ô, ní tự copy nhé")}});
+$("#bLoad").addEventListener("click",()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk").value.trim()))));if(!o.p)throw 0;S=Object.assign(fresh(),o);save();render();toast("Khôi phục xong")}catch(e){toast("Mã không hợp lệ")}});
+let armed=false;$("#bReset").addEventListener("click",e=>{if(!armed){armed=true;e.target.textContent="Bấm lần nữa để xóa";setTimeout(()=>{armed=false;e.target.textContent="Học lại từ đầu"},3000);return}
+ S=fresh();save();armed=false;e.target.textContent="Học lại từ đầu";render();toast("Đã xóa tiến độ")});
+render();
+// PWA: offline cache + install button
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("#bInstall").hidden=false});
+$("#bInstall").addEventListener("click",async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$("#bInstall").hidden=true});
+addEventListener("appinstalled",()=>{$("#bInstall").hidden=true;toast("Đã cài Avanki English vào máy")});
+}
+</script>
+</body>
