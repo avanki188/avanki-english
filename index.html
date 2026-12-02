@@ -234,6 +234,7 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 @keyframes toastIn{from{transform:translate(-50%,30px) scale(.7)}}
 .score{animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
+.code{font:700 clamp(18px,4vw,24px)/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;padding:12px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--gb);margin:8px 0 10px;text-align:center;user-select:all}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -483,7 +484,8 @@ const fresh=()=>({p:{},xp:0,streak:0,last:"",day:{d:today(),n:0,nw:0},deck:"all"
 let S=fresh();
 try{const r=localStorage.getItem("avanki-en");if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 if(!MODES.some(m=>m[0]===S.mode)){if(S.mode==="learn")S.page="learn";if(S.mode==="list")S.page="vocab";S.mode="srs"}
-const save=()=>{try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}};
+var SY=null;
+const save=()=>{try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}schedPush()};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pool=()=>S.deck==="all"?ALL:ALL.filter(c=>c.deck===S.deck);
 const streakNow=()=>(S.last===today()||S.last===yest())?S.streak:0;
@@ -519,7 +521,7 @@ function nextOf(id,g){const b=(S.p[id]||{b:0}).b;
  const nb=Math.min(b+(g===3?2:1),6);return{b:nb,ms:IV[nb]*DAY}}
 const lbl=ms=>ms<DAY/2+1?(ms<36e5?Math.round(ms/6e4)+" phút":"12 giờ"):Math.round(ms/DAY)+" ngày";
 function grade(id,g){const n=nextOf(id,g);touch();if(!S.p[id])S.p[id]={b:0,due:0},S.day.nw++;
- S.p[id]={b:n.b,due:Date.now()+n.ms};act([1,3,5,6][g]);flipped=false;render()}
+ S.p[id]={b:n.b,due:Date.now()+n.ms,t:Date.now()};act([1,3,5,6][g]);flipped=false;render()}
 const status=id=>{const p=S.p[id];return!p?0:p.b>=4?2:1};
 
 let flipped=false,cur=null,answered=false;
@@ -655,6 +657,48 @@ function fxQ(qi,oi,ok,jd){const b=document.querySelector(`[data-qi="${qi}"][data
  if(jd)setTimeout(()=>confetti(innerWidth/2,innerHeight*.45,180),250)}
 addEventListener("resize",()=>moveInd(false));
 
+// ===== Đồng bộ tiến độ qua Supabase (project TPA 2.0, bảng riêng avanki_english_sync) =====
+const SB="https://jsrxziqqydiywstecmic.supabase.co",SBK="sb_publishable_iwFWSOgL9szKCyRecelG2w_Gu5KgeNM";
+const CODE_RE=/^AVK-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
+SY={code:null,at:0,st:"",busy:false,again:false};
+try{const r=JSON.parse(localStorage.getItem("avanki-en-sync")||"null");if(r&&CODE_RE.test(r.code)){SY.code=r.code;SY.at=r.at||0}}catch(e){}
+const saveSY=()=>{try{localStorage.setItem("avanki-en-sync",JSON.stringify({code:SY.code,at:SY.at}))}catch(e){}};
+const payload=()=>({v:1,p:S.p,xp:S.xp,streak:S.streak,last:S.last,day:S.day,done:S.done,hist:S.hist||{}});
+async function rpc(fn,body){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
+function mergeIn(R){if(!R||typeof R!=="object")return false;const before=JSON.stringify(payload());
+ const P={...S.p};for(const id in R.p||{}){const a=P[id],b=R.p[id];if(!b)continue;P[id]=!a?b:((b.t||0)>(a.t||0)?b:a)}S.p=P;
+ const D={...S.done};for(const k in R.done||{}){D[k]=D[k]==null?R.done[k]:Math.max(D[k],R.done[k])}S.done=D;
+ const H={...(S.hist||{})};for(const k in R.hist||{})H[k]=Math.max(H[k]||0,R.hist[k]||0);S.hist=H;
+ S.xp=Math.max(S.xp||0,R.xp||0);
+ if(R.last&&R.last>S.last){S.last=R.last;S.streak=R.streak||0}else if(R.last===S.last)S.streak=Math.max(S.streak||0,R.streak||0);
+ if(R.day&&R.day.d){if(R.day.d>S.day.d)S.day=R.day;else if(R.day.d===S.day.d)S.day={d:S.day.d,n:Math.max(S.day.n,R.day.n||0),nw:Math.max(S.day.nw,R.day.nw||0)}}
+ try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}
+ return before!==JSON.stringify(payload())}
+const stText=()=>SY.st==="busy"?"Đang đồng bộ…":SY.st==="err"?"Chưa đồng bộ được, có mạng lại app sẽ tự thử tiếp.":SY.at?"Đã đồng bộ lúc "+new Date(SY.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+new Date(SY.at).toLocaleDateString("vi-VN"):"Chưa đồng bộ lần nào.";
+function setSt(s){SY.st=s;const el=document.getElementById("syncSt");if(el)el.textContent=stText()}
+async function syncNow(){if(!SY.code)return;if(SY.busy){SY.again=true;return}SY.busy=true;setSt("busy");let changed=false;
+ try{const r=await rpc("aes_pull",{p_code:SY.code});if(r&&r.data)changed=mergeIn(r.data);await rpc("aes_push",{p_code:SY.code,p_data:payload()});SY.at=Date.now();saveSY();setSt("ok")}
+ catch(e){setSt("err")}finally{SY.busy=false;if(changed&&["today","vocab","learn","settings"].includes(S.page)&&!les){const y=scrollY;render();scrollTo(0,y)}if(SY.again){SY.again=false;schedPush()}}}
+let pushT;function schedPush(){if(!SY||!SY.code)return;clearTimeout(pushT);pushT=setTimeout(syncNow,2500)}
+function genCode(){const A="23456789ABCDEFGHJKMNPQRSTUVWXYZ",b=new Uint32Array(12);crypto.getRandomValues(b);const s=[...b].map(x=>A[x%A.length]).join("");return`AVK-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`}
+function normCode(v){const s=String(v).toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/^AVK/,"");return s.length===12?`AVK-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`:""}
+async function syncCreate(){SY.code=genCode();SY.at=0;saveSY();render();await syncNow();toast(SY.st==="ok"?"Đã bật đồng bộ. Nhập mã này ở máy kia nhé":"Đã tạo mã, sẽ đồng bộ khi có mạng")}
+async function syncJoin(){const c=normCode(($("#sCode")||{}).value||"");if(!CODE_RE.test(c))return toast("Mã chưa đúng dạng AVK-XXXX-XXXX-XXXX");
+ try{const r=await rpc("aes_pull",{p_code:c});if(!r||!r.data)return toast("Không tìm thấy mã này");SY.code=c;saveSY();mergeIn(r.data);await rpc("aes_push",{p_code:c,p_data:payload()});SY.at=Date.now();saveSY();SY.st="ok";render();toast("Đã kết nối, tiến độ hai máy đã gộp lại")}
+ catch(e){toast("Không kết nối được, ní kiểm tra mạng nhé")}}
+function vSync(){if(!SY.code)return`<section class="card"><div class="ch"><h2>Đồng bộ giữa các máy</h2></div><div class="pad">
+ <p class="note" style="margin-top:0">Bật để điện thoại và máy tính dùng chung tiến độ, không cần đăng nhập. Máy đầu tiên bấm Tạo mã, máy còn lại nhập mã đó.</p>
+ <button class="btn acc" id="sCreate">Tạo mã đồng bộ</button>
+ <div class="row"><input class="inp" id="sCode" placeholder="Nhập mã từ máy khác, VD: AVK-7F3K-92QD-X4MP" autocomplete="off" autocapitalize="characters" style="flex:1 1 220px"><button class="btn" id="sJoin">Kết nối</button></div></div></section>`;
+ return`<section class="card"><div class="ch"><h2>Đồng bộ giữa các máy</h2><span class="bd k-daily">Đang bật</span></div><div class="pad">
+ <p class="note" style="margin:0">Mã đồng bộ của ní, nhập mã này ở máy khác:</p><div class="code">${esc(SY.code)}</div>
+ <p class="note" id="syncSt" style="margin:0 0 6px">${esc(stText())}</p>
+ <div class="row"><button class="btn acc" id="sNow">Đồng bộ ngay</button><button class="btn" id="sCopy">Sao chép mã</button><button class="btn" id="sOff">Tắt trên máy này</button></div>
+ <p class="note" style="margin:12px 0 0">Giữ mã này cho riêng mình: ai có mã đều xem và sửa được tiến độ học.</p></div></section>`}
+addEventListener("online",syncNow);
+document.addEventListener("visibilitychange",()=>{if(SY.code&&(document.visibilityState==="visible"||pushT))syncNow()});
+
 // pages
 const head=(sm,t,sub,acts)=>`<div class="hd"><div>${sm?`<small>${sm}</small>`:""}<h1>${t}</h1><p>${sub}</p></div>${acts?`<div class="acts">${acts}</div>`:""}</div>`;
 const deckChips=()=>`<div class="chips">${[["all","Tất cả"],...Object.entries(DECKS).map(([k,d])=>[k,d.name])].map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${S.deck===k}">${esc(n)}</button>`).join("")}</div>`;
@@ -729,11 +773,11 @@ function vSettings(){return head("","Cài đặt","Tùy chỉnh giao diện, vi�
  <div class="set"><b>Tốc độ đọc</b>${seg("rate",[[.8,"Chậm"],[.95,"Vừa"],[1.1,"Nhanh"]])}<div class="row" style="margin-top:10px"><button class="btn" data-say="Hello, nice to meet you.">Nghe thử</button></div></div>
  <div class="set"><b>Hiệu ứng chuyển động</b>${seg("anim",[[1,"Bật"],[0,"Tắt"]])}</div></section>
  <section class="card"><div class="ch"><h2>Sao lưu tiến độ</h2></div><div class="pad">
- <p class="note" style="margin-top:0">Tiến độ lưu riêng trên máy này. Muốn chuyển máy: bấm Sao chép mã, dán vào ô này ở máy kia rồi bấm Khôi phục.</p>
+ <p class="note" style="margin-top:0">Sao lưu thủ công để cất dự phòng: bấm Sao chép mã rồi lưu lại. Khi cần thì dán vào ô này và bấm Khôi phục.</p>
  <textarea id="bk" placeholder="Dán mã sao lưu vào đây"></textarea>
  <div class="row"><button class="btn acc" id="bCopy">Sao chép mã</button><button class="btn" id="bLoad">Khôi phục</button><button class="btn" id="bReset">Học lại từ đầu</button></div></div>
  <div class="set" style="border-top:1px solid var(--line)"><b>Cài app vào máy</b><p class="note" style="margin:0 0 10px">iPhone: mở bằng Safari, bấm Chia sẻ rồi chọn Thêm vào MH chính. Android và máy tính: bấm nút bên dưới hoặc vào menu trình duyệt.</p>
- <button class="btn" id="bInstall" ${deferred?"":"disabled"}>${deferred?"Cài Avanki English":"Đã cài hoặc chưa sẵn sàng"}</button></div></section></div>`}
+ <button class="btn" id="bInstall" ${deferred?"":"disabled"}>${deferred?"Cài Avanki English":"Đã cài hoặc chưa sẵn sàng"}</button></div></section>${vSync()}</div>`}
 
 function render(){
  const entering=S.page!==lastPage;
@@ -771,6 +815,11 @@ $("#main").addEventListener("click",e=>{const t=e.target.closest("button");if(!t
  if(ds.g)return animGrade(+ds.g,t);
  if(ds.o)return answer(t);
  switch(t.id){
+  case"sCreate":return syncCreate();
+  case"sJoin":return syncJoin();
+  case"sNow":return syncNow();
+  case"sCopy":try{navigator.clipboard.writeText(SY.code).then(()=>toast("Đã sao chép mã"),()=>toast(SY.code))}catch(e){toast(SY.code)}return;
+  case"sOff":if(t.dataset.armed){SY.code=null;SY.at=0;saveSY();render();toast("Đã tắt đồng bộ trên máy này")}else{t.dataset.armed="1";t.textContent="Bấm lần nữa để tắt";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="Tắt trên máy này"}},3000)}return;
   case"mic":return startMic();
   case"flip":return animFlip();
   case"next":render();return cardIn();
@@ -787,7 +836,7 @@ document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagNam
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(S.page==="settings")render()});
 addEventListener("appinstalled",()=>{deferred=null;toast("Đã cài Avanki English vào máy")});
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-applyTheme();render();
+applyTheme();render();syncNow();
 }
 </script>
 </body>
