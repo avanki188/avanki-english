@@ -108,10 +108,10 @@ main{max-width:1240px;margin:0 auto;padding:0 max(2.5vw,12px) 120px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--warn)}.dot.l{background:#c28a2c}.dot.s{background:#2bb5bf}.dot.n{background:var(--acc)}
 .bd{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .k-base{background:light-dark(rgba(70,95,170,.14),rgba(150,175,245,.16));color:light-dark(#34488a,#b4c5f5)}
-.k-daily{background:light-dark(rgba(30,140,90,.14),rgba(100,215,165,.15));color:light-dark(#11704a,#7fdcb0)}
-.k-office{background:light-dark(rgba(30,100,170,.14),rgba(130,185,240,.15));color:light-dark(#1b5894,#95c2f0)}
-.k-meet{background:light-dark(rgba(190,130,20,.16),rgba(240,195,110,.15));color:light-dark(#87580a,#f2ca7c)}
-.k-claim{background:light-dark(rgba(190,70,40,.14),rgba(245,150,125,.15));color:light-dark(#a33f24,#f7a68e)}
+.k-daily,.k-routine,.k-family,.k-feel,.k-weather,.k-time{background:light-dark(rgba(30,140,90,.14),rgba(100,215,165,.15));color:light-dark(#11704a,#7fdcb0)}
+.k-office,.k-work,.k-jobs{background:light-dark(rgba(30,100,170,.14),rgba(130,185,240,.15));color:light-dark(#1b5894,#95c2f0)}
+.k-meet,.k-shop,.k-food,.k-trans,.k-travel{background:light-dark(rgba(190,130,20,.16),rgba(240,195,110,.15));color:light-dark(#87580a,#f2ca7c)}
+.k-claim,.k-hosp,.k-health,.k-bank{background:light-dark(rgba(190,70,40,.14),rgba(245,150,125,.15));color:light-dark(#a33f24,#f7a68e)}
 .k-lesson{background:light-dark(rgba(160,115,30,.15),rgba(242,207,134,.15));color:light-dark(#77561a,#f2cf86)}
 .k-speak{background:light-dark(rgba(20,130,140,.14),rgba(110,210,215,.15));color:light-dark(#126b72,#7fd6dc)}
 .tx b{display:block;font-weight:700}.tx span{font-size:14px;color:var(--mute)}
@@ -240,6 +240,8 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 .frm span{background:var(--glass2);border:1px solid var(--gb);border-radius:16px;padding:10px 12px;font-weight:800;font-size:clamp(18px,3.4vw,24px);line-height:1.2;overflow-wrap:anywhere}
 .frm small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:2px}
 .cj{margin:18px 0 0;font-size:17px}.cj .v1{font-size:20px;color:var(--acc)}
+.gchip[aria-pressed=true]{background:var(--accG);color:#fff;border-color:transparent}
+@media(max-width:760px){main .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding:2px 12px}main .chips::-webkit-scrollbar{display:none}main .chips .chip{flex:none}.ch .chips{margin-inline:0;padding:2px 0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -514,6 +516,449 @@ const IRR=[
 ["withdraw","withdrew","withdrawn","rút (tiền, đơn)",3,"The claim was withdrawn by the customer.","Hồ sơ đã được khách hàng rút lại."]];
 const grp=r=>{const f=s=>s.split("/")[0],a=f(r[0]),b=f(r[1]),c=f(r[2]);return a===b&&b===c?"A-A-A":b===c?"A-B-B":a===c?"A-B-A":"A-B-C"};
 DECKS.irr={name:"Bất quy tắc",cards:IRR.map(r=>[`${r[0]} – ${r[1]} – ${r[2]}`,"Nhóm "+grp(r),r[3],r[5],r[6]])};
+// Chủ đề đời sống — Avanki tự soạn. [en, phiên âm · loại từ, nghĩa, ví dụ, dịch]
+Object.assign(DECKS,{
+routine:{name:"Hằng ngày",cards:[
+["wake up","/weɪk ʌp/ · v","thức dậy","I usually wake up at 6 a.m.","Tôi thường thức dậy lúc 6 giờ sáng."],
+["get up","/ɡet ʌp/ · v","ra khỏi giường","I get up right after the alarm rings.","Chuông báo thức reo là tôi dậy liền."],
+["get dressed","/ɡet drest/ · v","mặc quần áo","I get dressed quickly in the morning.","Buổi sáng tôi mặc đồ rất nhanh."],
+["brush","/brʌʃ/ · v","chải, đánh (răng)","I brush my teeth twice a day.","Tôi đánh răng hai lần mỗi ngày."],
+["take a shower","/teɪk ə ˈʃaʊər/ · v","tắm vòi sen","I take a shower after work.","Tôi tắm sau khi đi làm về."],
+["have breakfast","/hæv ˈbrekfəst/ · v","ăn sáng","We have breakfast together on Sundays.","Chủ nhật cả nhà ăn sáng cùng nhau."],
+["commute","/kəˈmjuːt/ · v","đi lại giữa nhà và chỗ làm","I commute to work by motorbike.","Tôi đi làm bằng xe máy."],
+["go to work","/ɡoʊ tə wɜːrk/ · v","đi làm","I go to work at 7:30.","Tôi đi làm lúc 7 giờ 30."],
+["take a break","/teɪk ə breɪk/ · v","nghỉ giải lao","Let's take a break for ten minutes.","Mình nghỉ giải lao mười phút nhé."],
+["have lunch","/hæv lʌntʃ/ · v","ăn trưa","We usually have lunch at noon.","Bọn tôi thường ăn trưa lúc 12 giờ."],
+["check email","/tʃek ˈiːmeɪl/ · v","kiểm tra email","I check email first thing in the morning.","Việc đầu tiên mỗi sáng là tôi kiểm tra email."],
+["go home","/ɡoʊ hoʊm/ · v","về nhà","I go home at 5:30 p.m.","Tôi về nhà lúc 5 giờ 30 chiều."],
+["cook dinner","/kʊk ˈdɪnər/ · v","nấu bữa tối","We cook dinner together every evening.","Tối nào bọn tôi cũng cùng nấu cơm."],
+["do the dishes","/duː ðə ˈdɪʃɪz/ · v","rửa chén","I do the dishes after dinner.","Ăn tối xong tôi rửa chén."],
+["do the laundry","/duː ðə ˈlɔːndri/ · v","giặt đồ","I do the laundry on Saturdays.","Tôi giặt đồ vào thứ Bảy."],
+["clean the house","/kliːn ðə haʊs/ · v","dọn nhà","We clean the house every weekend.","Cuối tuần nào bọn tôi cũng dọn nhà."],
+["go for a walk","/ɡoʊ fər ə wɔːk/ · v","đi dạo","We go for a walk after dinner.","Ăn tối xong bọn tôi đi dạo."],
+["exercise","/ˈeksərsaɪz/ · v","tập thể dục","I try to exercise three times a week.","Tôi cố tập thể dục ba lần một tuần."],
+["watch TV","/wɑːtʃ ˌtiː ˈviː/ · v","xem ti vi","The kids watch TV in the evening.","Bọn trẻ xem ti vi buổi tối."],
+["read the news","/riːd ðə nuːz/ · v","đọc tin tức","I read the news on my phone.","Tôi đọc tin tức trên điện thoại."],
+["take a nap","/teɪk ə næp/ · v","chợp mắt, ngủ trưa","I take a nap after lunch.","Ăn trưa xong tôi chợp mắt một chút."],
+["go to bed","/ɡoʊ tə bed/ · v","đi ngủ","I usually go to bed at 11 p.m.","Tôi thường đi ngủ lúc 11 giờ tối."],
+["fall asleep","/fɔːl əˈsliːp/ · v","ngủ thiếp đi","I fall asleep quickly when I'm tired.","Mệt là tôi ngủ thiếp đi rất nhanh."],
+["set an alarm","/set ən əˈlɑːrm/ · v","đặt báo thức","I set an alarm for 6 a.m.","Tôi đặt báo thức lúc 6 giờ sáng."],
+["pick up","/pɪk ʌp/ · v","đón (ai đó)","I pick up my son from school at 5.","Tôi đón con trai ở trường lúc 5 giờ."],
+["drop off","/drɑːp ɔːf/ · v","đưa (ai đó) tới","I drop off my daughter at school every morning.","Sáng nào tôi cũng đưa con gái tới trường."],
+["water the plants","/ˈwɔːtər ðə plænts/ · v","tưới cây","I water the plants every morning.","Sáng nào tôi cũng tưới cây."],
+["make the bed","/meɪk ðə bed/ · v","dọn giường","I make the bed after I get up.","Dậy xong tôi dọn giường."],
+["iron","/ˈaɪərn/ · v","ủi (đồ)","I iron my shirts on Sunday evening.","Tối chủ nhật tôi ủi áo sơ mi."],
+["take out the trash","/teɪk aʊt ðə træʃ/ · v","đổ rác","Can you take out the trash tonight?","Tối nay bạn đổ rác giúp nhé?"]]},
+family:{name:"Gia đình",cards:[
+["family","/ˈfæməli/ · n","gia đình","My family lives in Ho Chi Minh City.","Gia đình tôi sống ở TP.HCM."],
+["parents","/ˈperənts/ · n","bố mẹ","My parents are retired now.","Bố mẹ tôi giờ đã nghỉ hưu."],
+["father","/ˈfɑːðər/ · n","bố","My father loves fishing.","Bố tôi rất thích câu cá."],
+["mother","/ˈmʌðər/ · n","mẹ","My mother cooks the best pho.","Mẹ tôi nấu phở ngon nhất."],
+["husband","/ˈhʌzbənd/ · n","chồng","Her husband works at a bank.","Chồng chị ấy làm ở ngân hàng."],
+["wife","/waɪf/ · n","vợ","His wife is a teacher.","Vợ anh ấy là giáo viên."],
+["son","/sʌn/ · n","con trai","Their son is five years old.","Con trai họ năm tuổi."],
+["daughter","/ˈdɔːtər/ · n","con gái","My daughter starts school next year.","Năm sau con gái tôi đi học."],
+["brother","/ˈbrʌðər/ · n","anh / em trai","My brother lives in Da Nang.","Anh trai tôi sống ở Đà Nẵng."],
+["sister","/ˈsɪstər/ · n","chị / em gái","My sister is two years older than me.","Chị gái tôi lớn hơn tôi hai tuổi."],
+["grandparents","/ˈɡrænperənts/ · n","ông bà","We visit our grandparents every Tet.","Tết nào bọn tôi cũng về thăm ông bà."],
+["grandchild","/ˈɡræntʃaɪld/ · n","cháu (của ông bà)","Their first grandchild was born last month.","Đứa cháu đầu tiên của họ chào đời tháng trước."],
+["uncle","/ˈʌŋkl/ · n","chú, bác, cậu","My uncle runs a small restaurant.","Chú tôi mở một nhà hàng nhỏ."],
+["aunt","/ænt/ · n","cô, dì, bác gái","My aunt lives in Hanoi.","Dì tôi sống ở Hà Nội."],
+["cousin","/ˈkʌzn/ · n","anh chị em họ","My cousin works in the same company.","Em họ tôi làm cùng công ty."],
+["nephew","/ˈnefjuː/ · n","cháu trai (con anh chị em)","My nephew is learning English too.","Cháu trai tôi cũng đang học tiếng Anh."],
+["niece","/niːs/ · n","cháu gái (con anh chị em)","I bought a gift for my niece.","Tôi mua quà cho cháu gái."],
+["relative","/ˈrelətɪv/ · n","họ hàng","A relative came to visit us at Tet.","Một người họ hàng đến thăm nhà dịp Tết."],
+["married","/ˈmærid/ · adj","đã kết hôn","Are you married?","Bạn đã lập gia đình chưa?"],
+["single","/ˈsɪŋɡl/ · adj","độc thân","My brother is still single.","Anh tôi vẫn còn độc thân."],
+["divorced","/dɪˈvɔːrst/ · adj","đã ly hôn","Her parents are divorced.","Bố mẹ cô ấy đã ly hôn."],
+["get married","/ɡet ˈmærid/ · v","kết hôn","They plan to get married next spring.","Họ định kết hôn vào mùa xuân tới."],
+["twins","/twɪnz/ · n","cặp song sinh","My sister has twins.","Chị tôi có cặp song sinh."],
+["only child","/ˈoʊnli tʃaɪld/ · n","con một","I'm an only child.","Tôi là con một."],
+["spouse","/spaʊs/ · n","vợ / chồng (trang trọng)","The policy also covers your spouse.","Hợp đồng cũng bảo hiểm cho vợ/chồng của bạn."],
+["dependent","/dɪˈpendənt/ · n","người phụ thuộc","Each dependent needs a separate card.","Mỗi người phụ thuộc cần một thẻ riêng."],
+["in-laws","/ˈɪn lɔːz/ · n","gia đình bên vợ / chồng","We spend Tet with my in-laws.","Bọn tôi ăn Tết bên nội/ngoại."],
+["raise","/reɪz/ · v","nuôi dạy","They raise three children.","Họ nuôi ba đứa con."],
+["look after","/lʊk ˈæftər/ · v","chăm sóc","My mother helps us look after the baby.","Mẹ tôi phụ chăm em bé."],
+["household","/ˈhaʊshoʊld/ · n","hộ gia đình","There are four people in my household.","Nhà tôi có bốn người."]]},
+feel:{name:"Cảm xúc",cards:[
+["happy","/ˈhæpi/ · adj","vui","I'm happy with the result.","Tôi vui với kết quả này."],
+["sad","/sæd/ · adj","buồn","She was sad to leave the team.","Cô ấy buồn khi rời nhóm."],
+["angry","/ˈæŋɡri/ · adj","tức giận","The customer was angry about the delay.","Khách hàng tức giận vì bị chậm trễ."],
+["worried","/ˈwɜːrid/ · adj","lo lắng","I'm worried about the deadline.","Tôi lo về hạn chót."],
+["nervous","/ˈnɜːrvəs/ · adj","hồi hộp","I feel nervous before presentations.","Tôi hồi hộp trước khi thuyết trình."],
+["excited","/ɪkˈsaɪtɪd/ · adj","háo hức","We're excited about the trip.","Bọn tôi háo hức về chuyến đi."],
+["tired","/ˈtaɪərd/ · adj","mệt","I'm tired after a long day.","Tôi mệt sau một ngày dài."],
+["bored","/bɔːrd/ · adj","chán","I get bored in long meetings.","Tôi thấy chán trong các cuộc họp dài."],
+["stressed","/strest/ · adj","căng thẳng","Everyone is stressed at the end of the month.","Cuối tháng ai cũng căng thẳng."],
+["relaxed","/rɪˈlækst/ · adj","thư giãn","I feel relaxed on weekends.","Cuối tuần tôi thấy thư thái."],
+["proud","/praʊd/ · adj","tự hào","I'm proud of my team.","Tôi tự hào về nhóm của mình."],
+["grateful","/ˈɡreɪtfl/ · adj","biết ơn","I'm grateful for your help.","Tôi biết ơn sự giúp đỡ của bạn."],
+["disappointed","/ˌdɪsəˈpɔɪntɪd/ · adj","thất vọng","He was disappointed with the decision.","Anh ấy thất vọng về quyết định đó."],
+["surprised","/sərˈpraɪzd/ · adj","ngạc nhiên","I was surprised by the news.","Tôi ngạc nhiên vì tin đó."],
+["confused","/kənˈfjuːzd/ · adj","bối rối","I'm confused about the new process.","Tôi đang rối với quy trình mới."],
+["embarrassed","/ɪmˈbærəst/ · adj","ngại, xấu hổ","I was embarrassed when I forgot his name.","Tôi ngại quá khi quên tên anh ấy."],
+["annoyed","/əˈnɔɪd/ · adj","bực mình","I get annoyed when people are late.","Tôi bực khi người ta đến trễ."],
+["scared","/skerd/ · adj","sợ","My son is scared of the dark.","Con trai tôi sợ bóng tối."],
+["lonely","/ˈloʊnli/ · adj","cô đơn","She felt lonely in the new city.","Cô ấy thấy cô đơn ở thành phố mới."],
+["calm","/kɑːm/ · adj","bình tĩnh","Please stay calm.","Vui lòng giữ bình tĩnh."],
+["confident","/ˈkɑːnfɪdənt/ · adj","tự tin","I feel more confident speaking English now.","Giờ tôi tự tin nói tiếng Anh hơn."],
+["jealous","/ˈdʒeləs/ · adj","ghen tị","Don't be jealous of others.","Đừng ghen tị với người khác."],
+["satisfied","/ˈsætɪsfaɪd/ · adj","hài lòng","The customer is satisfied with our service.","Khách hàng hài lòng với dịch vụ của mình."],
+["frustrated","/ˈfrʌstreɪtɪd/ · adj","bực bội, nản","I'm frustrated because the system is slow.","Tôi bực vì hệ thống chạy chậm."],
+["cheerful","/ˈtʃɪrfl/ · adj","vui vẻ","She is always cheerful in the morning.","Buổi sáng cô ấy lúc nào cũng vui vẻ."],
+["homesick","/ˈhoʊmsɪk/ · adj","nhớ nhà","I felt homesick during my first year away.","Năm đầu xa nhà tôi rất nhớ nhà."],
+["hopeful","/ˈhoʊpfl/ · adj","đầy hy vọng","We are hopeful about the results.","Bọn tôi rất hy vọng vào kết quả."],
+["shocked","/ʃɑːkt/ · adj","sốc","We were shocked by the accident.","Bọn tôi bị sốc vì vụ tai nạn."],
+["moved","/muːvd/ · adj","cảm động","I was moved by her story.","Tôi cảm động vì câu chuyện của cô ấy."],
+["in a good mood","/ɪn ə ɡʊd muːd/ · phr","đang vui, tâm trạng tốt","The boss is in a good mood today.","Hôm nay sếp đang vui."]]},
+weather:{name:"Thời tiết",cards:[
+["weather","/ˈweðər/ · n","thời tiết","What's the weather like today?","Hôm nay thời tiết thế nào?"],
+["sunny","/ˈsʌni/ · adj","nắng","It's sunny and hot today.","Hôm nay trời nắng và nóng."],
+["cloudy","/ˈklaʊdi/ · adj","nhiều mây","It's cloudy this morning.","Sáng nay trời nhiều mây."],
+["rainy","/ˈreɪni/ · adj","có mưa","The rainy season starts in May.","Mùa mưa bắt đầu vào tháng Năm."],
+["windy","/ˈwɪndi/ · adj","có gió","It's very windy near the sea.","Gần biển gió rất to."],
+["storm","/stɔːrm/ · n","cơn bão, giông","A storm is coming tonight.","Tối nay sẽ có giông bão."],
+["typhoon","/taɪˈfuːn/ · n","bão lớn","The typhoon damaged many houses.","Cơn bão làm hư hại nhiều nhà cửa."],
+["flood","/flʌd/ · n","lũ, ngập lụt","The flood closed many roads.","Lũ làm nhiều tuyến đường bị chặn."],
+["thunder","/ˈθʌndər/ · n","sấm","The thunder woke me up last night.","Tối qua tiếng sấm làm tôi thức giấc."],
+["lightning","/ˈlaɪtnɪŋ/ · n","tia chớp, sét","Lightning hit a tree near my house.","Sét đánh vào cái cây gần nhà tôi."],
+["humid","/ˈhjuːmɪd/ · adj","ẩm","Saigon is hot and humid.","Sài Gòn nóng và ẩm."],
+["temperature","/ˈtemprətʃər/ · n","nhiệt độ","The temperature is 35 degrees today.","Hôm nay nhiệt độ 35 độ."],
+["degree","/dɪˈɡriː/ · n","độ","It drops to one degree in Sa Pa at night.","Ban đêm ở Sa Pa xuống còn một độ."],
+["weather forecast","/ˈweðər ˈfɔːrkæst/ · n","dự báo thời tiết","Did you check the weather forecast?","Bạn đã xem dự báo thời tiết chưa?"],
+["umbrella","/ʌmˈbrelə/ · n","cái ô, dù","Don't forget your umbrella.","Đừng quên mang dù."],
+["raincoat","/ˈreɪnkoʊt/ · n","áo mưa","I always keep a raincoat on my motorbike.","Tôi luôn để áo mưa trên xe máy."],
+["heat wave","/ˈhiːt weɪv/ · n","đợt nắng nóng","The heat wave lasted a week.","Đợt nắng nóng kéo dài một tuần."],
+["drizzle","/ˈdrɪzl/ · n","mưa phùn","There's a light drizzle outside.","Ngoài trời đang mưa phùn nhẹ."],
+["pour","/pɔːr/ · v","mưa như trút","It's going to pour this afternoon.","Chiều nay trời sẽ mưa như trút."],
+["fog","/fɔːɡ/ · n","sương mù","The fog is thick this morning.","Sáng nay sương mù dày đặc."],
+["cool","/kuːl/ · adj","mát mẻ","It's cool in Da Lat all year.","Đà Lạt mát quanh năm."],
+["cold","/koʊld/ · adj","lạnh","It's cold in Hanoi in January.","Tháng Một Hà Nội lạnh."],
+["hot","/hɑːt/ · adj","nóng","It's too hot to go outside.","Trời nóng quá không ra ngoài được."],
+["warm","/wɔːrm/ · adj","ấm áp","It's warm in the afternoon.","Buổi chiều trời ấm."],
+["dry season","/draɪ ˈsiːzn/ · n","mùa khô","The dry season is good for traveling.","Mùa khô thích hợp để đi du lịch."],
+["rainbow","/ˈreɪnboʊ/ · n","cầu vồng","We saw a rainbow after the rain.","Sau cơn mưa bọn tôi thấy cầu vồng."],
+["climate","/ˈklaɪmət/ · n","khí hậu","The climate here is tropical.","Khí hậu ở đây là nhiệt đới."],
+["sunshine","/ˈsʌnʃaɪn/ · n","ánh nắng","Enjoy the sunshine!","Tận hưởng nắng đi nào!"],
+["wet","/wet/ · adj","ướt","My shoes got wet in the rain.","Giày tôi bị ướt vì mưa."],
+["freezing","/ˈfriːzɪŋ/ · adj","lạnh cóng","It's freezing in the office because of the air conditioner.","Văn phòng lạnh cóng vì máy lạnh."]]},
+time:{name:"Số & thời gian",cards:[
+["hundred","/ˈhʌndrəd/ · num","trăm","The room can hold a hundred people.","Phòng chứa được một trăm người."],
+["thousand","/ˈθaʊznd/ · num","nghìn","The ticket costs two hundred thousand dong.","Vé giá hai trăm nghìn đồng."],
+["million","/ˈmɪljən/ · num","triệu","The total payout is ten million dong.","Tổng tiền chi trả là mười triệu đồng."],
+["billion","/ˈbɪljən/ · num","tỷ","The project costs one billion dong.","Dự án tốn một tỷ đồng."],
+["half","/hæf/ · n","một nửa","Half of the claims were approved.","Một nửa số hồ sơ đã được duyệt."],
+["quarter","/ˈkwɔːrtər/ · n","một phần tư; 15 phút; quý","The meeting starts at a quarter past nine.","Cuộc họp bắt đầu lúc 9 giờ 15."],
+["percent","/pərˈsent/ · n","phần trăm","The premium increased by five percent.","Phí bảo hiểm tăng năm phần trăm."],
+["first","/fɜːrst/ · adj","thứ nhất, đầu tiên","This is my first time in Hanoi.","Đây là lần đầu tôi tới Hà Nội."],
+["second","/ˈsekənd/ · n","giây; thứ hai","Wait a second, please.","Đợi một giây nhé."],
+["twice","/twaɪs/ · adv","hai lần","I go to the gym twice a week.","Tôi đi tập gym hai lần một tuần."],
+["dozen","/ˈdʌzn/ · n","một tá (12)","We bought a dozen eggs.","Bọn tôi mua một tá trứng."],
+["o'clock","/əˈklɑːk/ · adv","giờ đúng","The office opens at eight o'clock.","Văn phòng mở cửa lúc tám giờ đúng."],
+["noon","/nuːn/ · n","buổi trưa (12 giờ)","Let's meet at noon.","Mình gặp nhau lúc 12 giờ trưa nhé."],
+["midnight","/ˈmɪdnaɪt/ · n","nửa đêm","The system updates at midnight.","Hệ thống cập nhật lúc nửa đêm."],
+["weekday","/ˈwiːkdeɪ/ · n","ngày thường (thứ 2–6)","The office is open on weekdays.","Văn phòng mở cửa các ngày trong tuần."],
+["weekend","/ˈwiːkend/ · n","cuối tuần","What did you do last weekend?","Cuối tuần rồi bạn làm gì?"],
+["calendar","/ˈkælɪndər/ · n","lịch","Let me check my calendar.","Để tôi xem lịch."],
+["date","/deɪt/ · n","ngày tháng","What's the date today?","Hôm nay là ngày mấy?"],
+["month","/mʌnθ/ · n","tháng","The report is due at the end of the month.","Báo cáo phải nộp vào cuối tháng."],
+["year","/jɪr/ · n","năm","I have worked here for three years.","Tôi đã làm ở đây ba năm."],
+["decade","/ˈdekeɪd/ · n","thập kỷ","The company was founded a decade ago.","Công ty được thành lập cách đây một thập kỷ."],
+["early","/ˈɜːrli/ · adj","sớm","I arrived early for the meeting.","Tôi đến họp sớm."],
+["late","/leɪt/ · adj","muộn, trễ","Sorry, I'm late.","Xin lỗi, tôi đến trễ."],
+["on time","/ɑːn taɪm/ · phr","đúng giờ","Please be on time tomorrow.","Mai nhớ đến đúng giờ nhé."],
+["in advance","/ɪn ədˈvæns/ · phr","trước (thời hạn)","Please book the room in advance.","Vui lòng đặt phòng trước."],
+["until","/ənˈtɪl/ · prep","cho đến khi","The shop is open until 10 p.m.","Cửa hàng mở đến 10 giờ tối."],
+["ago","/əˈɡoʊ/ · adv","cách đây","He called ten minutes ago.","Anh ấy gọi cách đây mười phút."],
+["recently","/ˈriːsntli/ · adv","gần đây","Have you seen Nam recently?","Gần đây bạn có gặp Nam không?"],
+["nowadays","/ˈnaʊədeɪz/ · adv","ngày nay","Nowadays, most people pay by phone.","Ngày nay hầu hết mọi người thanh toán bằng điện thoại."],
+["period","/ˈpɪriəd/ · n","khoảng thời gian, thời kỳ","The trial period is 30 days.","Thời gian dùng thử là 30 ngày."]]}
+});
+// Chủ đề ra ngoài — Avanki tự soạn
+Object.assign(DECKS,{
+shop:{name:"Mua sắm",cards:[
+["shop","/ʃɑːp/ · n","cửa hàng","There's a new shop near my office.","Gần văn phòng tôi có cửa hàng mới."],
+["customer","/ˈkʌstəmər/ · n","khách hàng","The shop has many customers on weekends.","Cuối tuần cửa hàng đông khách."],
+["price","/praɪs/ · n","giá","The price is too high.","Giá cao quá."],
+["cheap","/tʃiːp/ · adj","rẻ","This shirt is cheap but good.","Áo này rẻ mà tốt."],
+["expensive","/ɪkˈspensɪv/ · adj","đắt","Phones are getting more expensive.","Điện thoại ngày càng đắt."],
+["discount","/ˈdɪskaʊnt/ · n","giảm giá","Can I get a discount?","Tôi được giảm giá không?"],
+["on sale","/ɑːn seɪl/ · phr","đang giảm giá","These shoes are on sale today.","Hôm nay đôi giày này đang giảm giá."],
+["receipt","/rɪˈsiːt/ · n","biên lai, hóa đơn","Please keep the receipt.","Vui lòng giữ lại biên lai."],
+["cash","/kæʃ/ · n","tiền mặt","Do you accept cash?","Ở đây nhận tiền mặt không?"],
+["credit card","/ˈkredɪt kɑːrd/ · n","thẻ tín dụng","Can I pay by credit card?","Tôi trả bằng thẻ tín dụng được không?"],
+["change","/tʃeɪndʒ/ · n","tiền thối","Here is your change.","Tiền thối của anh/chị đây."],
+["size","/saɪz/ · n","cỡ, kích thước","Do you have this in a larger size?","Có cỡ lớn hơn không?"],
+["try on","/traɪ ɑːn/ · v","mặc thử","Can I try on this jacket?","Tôi mặc thử áo khoác này được không?"],
+["fitting room","/ˈfɪtɪŋ ruːm/ · n","phòng thử đồ","The fitting room is over there.","Phòng thử đồ ở đằng kia."],
+["cashier","/kæˈʃɪr/ · n","thu ngân","Please pay at the cashier.","Vui lòng thanh toán ở quầy thu ngân."],
+["checkout","/ˈtʃekaʊt/ · n","quầy tính tiền","There's a long line at the checkout.","Quầy tính tiền đang xếp hàng dài."],
+["refund","/ˈriːfʌnd/ · n","tiền hoàn lại","I'd like a refund for this item.","Tôi muốn được hoàn tiền món này."],
+["exchange","/ɪksˈtʃeɪndʒ/ · v","đổi (hàng)","Can I exchange this for a different color?","Tôi đổi màu khác được không?"],
+["bargain","/ˈbɑːrɡən/ · n","món hời","This bag was a real bargain.","Cái túi này mua được giá hời."],
+["brand","/brænd/ · n","thương hiệu","Which brand do you like?","Bạn thích thương hiệu nào?"],
+["quality","/ˈkwɑːləti/ · n","chất lượng","The quality is very good.","Chất lượng rất tốt."],
+["in stock","/ɪn stɑːk/ · phr","còn hàng","Is this model in stock?","Mẫu này còn hàng không?"],
+["out of stock","/aʊt əv stɑːk/ · phr","hết hàng","Sorry, it's out of stock.","Xin lỗi, hết hàng rồi."],
+["deliver","/dɪˈlɪvər/ · v","giao hàng","They will deliver it tomorrow.","Mai họ sẽ giao hàng."],
+["order","/ˈɔːrdər/ · n","đơn hàng","I placed an order online yesterday.","Hôm qua tôi đặt một đơn hàng online."],
+["shopping cart","/ˈʃɑːpɪŋ kɑːrt/ · n","giỏ hàng","I added three items to my shopping cart.","Tôi thêm ba món vào giỏ hàng."],
+["supermarket","/ˈsuːpərmɑːrkɪt/ · n","siêu thị","I go to the supermarket on Sunday.","Chủ nhật tôi đi siêu thị."],
+["mall","/mɔːl/ · n","trung tâm thương mại","Let's meet at the mall.","Mình gặp ở trung tâm thương mại nhé."],
+["afford","/əˈfɔːrd/ · v","đủ tiền (mua)","I can't afford a new car right now.","Giờ tôi chưa đủ tiền mua xe mới."],
+["warranty","/ˈwɔːrənti/ · n","bảo hành","The laptop has a two-year warranty.","Laptop được bảo hành hai năm."]]},
+food:{name:"Ăn uống",cards:[
+["menu","/ˈmenjuː/ · n","thực đơn","Can I see the menu, please?","Cho tôi xem thực đơn nhé."],
+["dish","/dɪʃ/ · n","món ăn","This is my favorite dish.","Đây là món tôi thích nhất."],
+["rice","/raɪs/ · n","cơm, gạo","We eat rice every day.","Ngày nào bọn tôi cũng ăn cơm."],
+["noodles","/ˈnuːdlz/ · n","mì, bún, phở","I had noodles for lunch.","Trưa nay tôi ăn mì."],
+["beef","/biːf/ · n","thịt bò","I'd like beef pho, please.","Cho tôi tô phở bò."],
+["pork","/pɔːrk/ · n","thịt heo","Grilled pork with rice is popular in Saigon.","Cơm sườn rất phổ biến ở Sài Gòn."],
+["chicken","/ˈtʃɪkɪn/ · n","thịt gà","The chicken soup is delicious.","Canh gà ngon lắm."],
+["seafood","/ˈsiːfuːd/ · n","hải sản","Nha Trang is famous for seafood.","Nha Trang nổi tiếng về hải sản."],
+["vegetables","/ˈvedʒtəblz/ · n","rau củ","Eat more vegetables.","Ăn nhiều rau vào."],
+["fruit","/fruːt/ · n","trái cây","I have fruit after dinner.","Ăn tối xong tôi ăn trái cây."],
+["spicy","/ˈspaɪsi/ · adj","cay","Is this dish spicy?","Món này có cay không?"],
+["salty","/ˈsɔːlti/ · adj","mặn","The soup is a bit salty.","Canh hơi mặn."],
+["sweet","/swiːt/ · adj","ngọt","This cake is too sweet.","Bánh này ngọt quá."],
+["sour","/ˈsaʊər/ · adj","chua","Green mango is sour.","Xoài xanh chua."],
+["delicious","/dɪˈlɪʃəs/ · adj","ngon","The food here is delicious.","Đồ ăn ở đây ngon."],
+["hungry","/ˈhʌŋɡri/ · adj","đói","I'm hungry. Let's eat.","Tôi đói rồi. Đi ăn thôi."],
+["full","/fʊl/ · adj","no","No more, thanks. I'm full.","Thôi, cảm ơn. Tôi no rồi."],
+["coffee","/ˈkɔːfi/ · n","cà phê","I need a coffee.","Tôi cần một ly cà phê."],
+["tea","/tiː/ · n","trà","Would you like some tea?","Bạn uống trà không?"],
+["juice","/dʒuːs/ · n","nước ép","I'll have an orange juice.","Cho tôi một ly nước cam."],
+["water","/ˈwɔːtər/ · n","nước","Can I have a glass of water?","Cho tôi xin ly nước."],
+["beer","/bɪr/ · n","bia","Let's have a beer after work.","Tan làm làm ly bia nhé."],
+["soft drink","/ˈsɔːft drɪŋk/ · n","nước ngọt","Kids love soft drinks.","Trẻ con mê nước ngọt."],
+["dessert","/dɪˈzɜːrt/ · n","món tráng miệng","What's for dessert?","Tráng miệng có gì?"],
+["snack","/snæk/ · n","đồ ăn vặt","I eat a snack at 3 p.m.","Tôi ăn vặt lúc 3 giờ chiều."],
+["vegetarian","/ˌvedʒəˈteriən/ · adj","chay","Do you have vegetarian dishes?","Có món chay không?"],
+["takeaway","/ˈteɪkəweɪ/ · n","mang đi","Two coffees for takeaway, please.","Cho hai ly cà phê mang đi."],
+["tip","/tɪp/ · n","tiền boa","Do people leave a tip in Vietnam?","Ở Việt Nam người ta có để tiền boa không?"],
+["book a table","/bʊk ə ˈteɪbl/ · v","đặt bàn","I'll book a table for six.","Tôi sẽ đặt bàn cho sáu người."],
+["recipe","/ˈresəpi/ · n","công thức nấu ăn","Can you share the recipe?","Chia sẻ công thức được không?"]]},
+trans:{name:"Giao thông",cards:[
+["traffic","/ˈtræfɪk/ · n","giao thông, xe cộ","The traffic is terrible today.","Hôm nay đường xá kinh khủng."],
+["traffic jam","/ˈtræfɪk dʒæm/ · n","kẹt xe","I was stuck in a traffic jam.","Tôi bị kẹt xe."],
+["motorbike","/ˈmoʊtərbaɪk/ · n","xe máy","Most people here ride a motorbike.","Ở đây hầu hết mọi người đi xe máy."],
+["car","/kɑːr/ · n","ô tô","He drives a small car.","Anh ấy lái một chiếc ô tô nhỏ."],
+["bus","/bʌs/ · n","xe buýt","I take the bus to work.","Tôi đi làm bằng xe buýt."],
+["taxi","/ˈtæksi/ · n","taxi","Let's take a taxi.","Mình đi taxi nhé."],
+["ride-hailing","/ˈraɪd heɪlɪŋ/ · n","gọi xe công nghệ","I use a ride-hailing app every day.","Ngày nào tôi cũng dùng app gọi xe."],
+["metro","/ˈmetroʊ/ · n","tàu điện (metro)","The new metro line is very convenient.","Tuyến metro mới rất tiện."],
+["train","/treɪn/ · n","tàu hỏa","We took the train to Nha Trang.","Bọn tôi đi tàu hỏa ra Nha Trang."],
+["airport","/ˈerpɔːrt/ · n","sân bay","How long does it take to get to the airport?","Ra sân bay mất bao lâu?"],
+["helmet","/ˈhelmɪt/ · n","mũ bảo hiểm","Always wear a helmet.","Luôn đội mũ bảo hiểm."],
+["driver's license","/ˈdraɪvərz ˈlaɪsns/ · n","bằng lái xe","Do you have a driver's license?","Bạn có bằng lái không?"],
+["traffic light","/ˈtræfɪk laɪt/ · n","đèn giao thông","Turn left at the traffic light.","Đến đèn giao thông thì rẽ trái."],
+["intersection","/ˌɪntərˈsekʃn/ · n","giao lộ, ngã tư","The accident happened at the intersection.","Tai nạn xảy ra ở ngã tư."],
+["roundabout","/ˈraʊndəbaʊt/ · n","vòng xoay","Go around the roundabout.","Đi vòng qua vòng xoay."],
+["turn left","/tɜːrn left/ · v","rẽ trái","Turn left at the next corner.","Rẽ trái ở góc đường tới."],
+["turn right","/tɜːrn raɪt/ · v","rẽ phải","Turn right after the bank.","Qua ngân hàng thì rẽ phải."],
+["go straight","/ɡoʊ streɪt/ · v","đi thẳng","Go straight for 200 meters.","Đi thẳng 200 mét."],
+["park","/pɑːrk/ · v","đỗ xe","Where can I park my car?","Tôi đỗ xe ở đâu được?"],
+["parking lot","/ˈpɑːrkɪŋ lɑːt/ · n","bãi đỗ xe","The parking lot is full.","Bãi đỗ xe đã đầy."],
+["gas station","/ɡæs ˈsteɪʃn/ · n","trạm xăng","I need to stop at a gas station.","Tôi cần ghé trạm xăng."],
+["speed limit","/spiːd ˈlɪmɪt/ · n","tốc độ tối đa","The speed limit here is 50 km/h.","Tốc độ tối đa ở đây là 50 km/h."],
+["fine","/faɪn/ · n","tiền phạt","He got a fine for speeding.","Anh ấy bị phạt vì chạy quá tốc độ."],
+["accident","/ˈæksɪdənt/ · n","tai nạn","There was an accident on the highway.","Có tai nạn trên cao tốc."],
+["crash","/kræʃ/ · n","vụ va chạm","Nobody was hurt in the crash.","Không ai bị thương trong vụ va chạm."],
+["highway","/ˈhaɪweɪ/ · n","đường cao tốc","The highway is busy on Fridays.","Thứ Sáu cao tốc đông xe."],
+["pedestrian","/pəˈdestriən/ · n","người đi bộ","Watch out for the pedestrian crossing the street.","Coi chừng người đi bộ đang qua đường."],
+["rush hour","/rʌʃ ˈaʊər/ · n","giờ cao điểm","Avoid driving during rush hour.","Tránh lái xe giờ cao điểm."],
+["passenger","/ˈpæsɪndʒər/ · n","hành khách","The passenger was injured in the accident.","Hành khách bị thương trong vụ tai nạn."],
+["flat tire","/flæt ˈtaɪər/ · n","xẹp lốp","I got a flat tire on the way to work.","Tôi bị xẹp lốp trên đường đi làm."]]},
+travel:{name:"Du lịch",cards:[
+["trip","/trɪp/ · n","chuyến đi","How was your trip?","Chuyến đi thế nào?"],
+["vacation","/veɪˈkeɪʃn/ · n","kỳ nghỉ","We're going on vacation next week.","Tuần sau bọn tôi đi nghỉ."],
+["passport","/ˈpæspɔːrt/ · n","hộ chiếu","Don't forget your passport.","Đừng quên hộ chiếu."],
+["visa","/ˈviːzə/ · n","thị thực","Do I need a visa for Japan?","Đi Nhật có cần visa không?"],
+["flight","/flaɪt/ · n","chuyến bay","My flight leaves at 7 a.m.","Chuyến bay của tôi cất cánh lúc 7 giờ sáng."],
+["boarding pass","/ˈbɔːrdɪŋ pæs/ · n","thẻ lên máy bay","Please show your boarding pass.","Vui lòng xuất trình thẻ lên máy bay."],
+["check in","/tʃek ɪn/ · v","làm thủ tục nhận phòng / lên máy bay","We can check in after 2 p.m.","Sau 2 giờ chiều mình nhận phòng được."],
+["check out","/tʃek aʊt/ · v","trả phòng","What time do we check out?","Mấy giờ mình trả phòng?"],
+["luggage","/ˈlʌɡɪdʒ/ · n","hành lý","My luggage is too heavy.","Hành lý của tôi nặng quá."],
+["suitcase","/ˈsuːtkeɪs/ · n","vali","I packed my suitcase last night.","Tối qua tôi xếp vali rồi."],
+["hotel","/hoʊˈtel/ · n","khách sạn","The hotel is near the beach.","Khách sạn gần biển."],
+["reservation","/ˌrezərˈveɪʃn/ · n","sự đặt chỗ","I have a reservation under the name Duc.","Tôi có đặt chỗ tên Đức."],
+["tour guide","/tʊr ɡaɪd/ · n","hướng dẫn viên","Our tour guide speaks good English.","Hướng dẫn viên của bọn tôi nói tiếng Anh giỏi."],
+["sightseeing","/ˈsaɪtsiːɪŋ/ · n","tham quan","We went sightseeing in Hoi An.","Bọn tôi đi tham quan Hội An."],
+["souvenir","/ˌsuːvəˈnɪr/ · n","quà lưu niệm","I bought a souvenir for each colleague.","Tôi mua quà lưu niệm cho từng đồng nghiệp."],
+["beach","/biːtʃ/ · n","bãi biển","Let's go to the beach.","Đi biển thôi."],
+["mountain","/ˈmaʊntn/ · n","núi","We climbed a mountain in Sa Pa.","Bọn tôi leo núi ở Sa Pa."],
+["island","/ˈaɪlənd/ · n","đảo","Phu Quoc is a beautiful island.","Phú Quốc là hòn đảo đẹp."],
+["map","/mæp/ · n","bản đồ","Can you show me on the map?","Chỉ giúp tôi trên bản đồ được không?"],
+["delay","/dɪˈleɪ/ · n","sự chậm trễ","Our flight has a two-hour delay.","Chuyến bay của bọn tôi trễ hai tiếng."],
+["cancel","/ˈkænsl/ · v","hủy","The airline may cancel flights in bad weather.","Hãng có thể hủy chuyến khi thời tiết xấu."],
+["travel insurance","/ˈtrævl ɪnˈʃʊrəns/ · n","bảo hiểm du lịch","Did you buy travel insurance?","Bạn đã mua bảo hiểm du lịch chưa?"],
+["baggage claim","/ˈbæɡɪdʒ kleɪm/ · n","khu nhận hành lý","Let's wait at baggage claim.","Mình đợi ở khu nhận hành lý."],
+["currency","/ˈkɜːrənsi/ · n","tiền tệ","What currency do they use in Thailand?","Thái Lan dùng tiền gì?"],
+["abroad","/əˈbrɔːd/ · adv","ở nước ngoài","Have you ever traveled abroad?","Bạn từng đi nước ngoài chưa?"],
+["backpack","/ˈbækpæk/ · n","ba lô","I only bring a backpack.","Tôi chỉ mang một cái ba lô."],
+["local","/ˈloʊkl/ · adj","địa phương","Try the local food.","Thử đồ ăn địa phương đi."],
+["round trip","/raʊnd trɪp/ · n","khứ hồi","A round trip ticket is cheaper.","Vé khứ hồi rẻ hơn."],
+["destination","/ˌdestɪˈneɪʃn/ · n","điểm đến","Da Nang is a popular destination.","Đà Nẵng là điểm đến được ưa chuộng."],
+["jet lag","/ˈdʒet læɡ/ · n","mệt vì lệch múi giờ","I had terrible jet lag after the flight.","Sau chuyến bay tôi bị lệch múi giờ rất mệt."]]}
+});
+// Sức khỏe, tài chính, nghề nghiệp, công việc — Avanki tự soạn
+Object.assign(DECKS,{
+hosp:{name:"Bệnh viện",cards:[
+["hospital","/ˈhɑːspɪtl/ · n","bệnh viện","He was taken to the hospital.","Anh ấy được đưa vào bệnh viện."],
+["clinic","/ˈklɪnɪk/ · n","phòng khám","There's a clinic near my house.","Gần nhà tôi có phòng khám."],
+["doctor","/ˈdɑːktər/ · n","bác sĩ","You should see a doctor.","Bạn nên đi khám bác sĩ."],
+["nurse","/nɜːrs/ · n","y tá, điều dưỡng","The nurse checked his blood pressure.","Y tá đo huyết áp cho anh ấy."],
+["patient","/ˈpeɪʃnt/ · n","bệnh nhân","The patient is recovering well.","Bệnh nhân đang hồi phục tốt."],
+["emergency room","/ɪˈmɜːrdʒənsi ruːm/ · n","phòng cấp cứu","We went to the emergency room at midnight.","Nửa đêm bọn tôi vào phòng cấp cứu."],
+["ambulance","/ˈæmbjələns/ · n","xe cứu thương","Call an ambulance!","Gọi xe cứu thương!"],
+["appointment","/əˈpɔɪntmənt/ · n","lịch hẹn","I have a doctor's appointment at 3.","Tôi có hẹn khám lúc 3 giờ."],
+["admit","/ədˈmɪt/ · v","cho nhập viện","The hospital decided to admit him for two days.","Bệnh viện quyết định cho anh ấy nhập viện hai ngày."],
+["discharge","/dɪsˈtʃɑːrdʒ/ · v","cho xuất viện","The doctor will discharge her tomorrow.","Mai bác sĩ sẽ cho cô ấy xuất viện."],
+["ward","/wɔːrd/ · n","khoa, phòng bệnh","He is in the surgical ward.","Anh ấy nằm ở khoa ngoại."],
+["surgery","/ˈsɜːrdʒəri/ · n","phẫu thuật","The surgery took three hours.","Ca phẫu thuật kéo dài ba tiếng."],
+["operating room","/ˈɑːpəreɪtɪŋ ruːm/ · n","phòng mổ","The patient is in the operating room.","Bệnh nhân đang ở trong phòng mổ."],
+["x-ray","/ˈeks reɪ/ · n","phim X-quang","The doctor ordered an x-ray.","Bác sĩ chỉ định chụp X-quang."],
+["blood test","/blʌd test/ · n","xét nghiệm máu","I need a blood test tomorrow morning.","Sáng mai tôi phải xét nghiệm máu."],
+["ultrasound","/ˈʌltrəsaʊnd/ · n","siêu âm","The ultrasound showed nothing serious.","Siêu âm không thấy gì nghiêm trọng."],
+["injection","/ɪnˈdʒekʃn/ · n","mũi tiêm","The nurse gave him an injection.","Y tá tiêm cho anh ấy một mũi."],
+["medicine","/ˈmedsn/ · n","thuốc","Take this medicine after meals.","Uống thuốc này sau bữa ăn."],
+["pharmacy","/ˈfɑːrməsi/ · n","nhà thuốc","You can buy it at the pharmacy.","Bạn mua ở nhà thuốc được."],
+["specialist","/ˈspeʃəlɪst/ · n","bác sĩ chuyên khoa","The doctor referred her to a specialist.","Bác sĩ chuyển cô ấy sang bác sĩ chuyên khoa."],
+["check-up","/ˈtʃek ʌp/ · n","khám tổng quát","I have a check-up every year.","Năm nào tôi cũng khám tổng quát."],
+["medical record","/ˈmedɪkl ˈrekərd/ · n","hồ sơ bệnh án","Please bring your medical record.","Vui lòng mang theo hồ sơ bệnh án."],
+["hospital fee","/ˈhɑːspɪtl fiː/ · n","viện phí","The hospital fee was paid by insurance.","Viện phí đã được bảo hiểm chi trả."],
+["room and board","/ruːm ən bɔːrd/ · n","tiền phòng, giường bệnh","Room and board costs one million dong a day.","Tiền giường một ngày một triệu đồng."],
+["intensive care","/ɪnˈtensɪv ker/ · n","hồi sức tích cực","He spent two days in intensive care.","Anh ấy nằm hồi sức tích cực hai ngày."],
+["stitches","/ˈstɪtʃɪz/ · n","mũi khâu","He needed five stitches on his hand.","Tay anh ấy phải khâu năm mũi."],
+["bandage","/ˈbændɪdʒ/ · n","băng gạc","The nurse changed the bandage.","Y tá thay băng."],
+["wheelchair","/ˈwiːltʃer/ · n","xe lăn","She used a wheelchair after the surgery.","Sau phẫu thuật cô ấy phải ngồi xe lăn."],
+["visiting hours","/ˈvɪzɪtɪŋ ˈaʊərz/ · n","giờ thăm bệnh","Visiting hours are from 5 to 7 p.m.","Giờ thăm bệnh từ 5 đến 7 giờ tối."],
+["referral","/rɪˈfɜːrəl/ · n","giấy chuyển viện / chuyển khám","You need a referral to see the specialist.","Muốn khám chuyên khoa thì cần giấy chuyển."]]},
+health:{name:"Sức khỏe",cards:[
+["health","/helθ/ · n","sức khỏe","Health is more important than money.","Sức khỏe quan trọng hơn tiền bạc."],
+["healthy","/ˈhelθi/ · adj","khỏe mạnh, lành mạnh","Eat healthy food.","Ăn đồ ăn lành mạnh."],
+["sick","/sɪk/ · adj","ốm, bệnh","I'm sick today.","Hôm nay tôi bị ốm."],
+["illness","/ˈɪlnəs/ · n","bệnh tật","He missed work due to illness.","Anh ấy nghỉ làm vì bệnh."],
+["symptom","/ˈsɪmptəm/ · n","triệu chứng","What is your main symptom?","Triệu chứng chính của bạn là gì?"],
+["fever","/ˈfiːvər/ · n","sốt","My son has a high fever.","Con trai tôi bị sốt cao."],
+["cough","/kɔːf/ · n","ho","I have a bad cough.","Tôi bị ho nặng."],
+["headache","/ˈhedeɪk/ · n","đau đầu","I have a headache.","Tôi bị đau đầu."],
+["stomachache","/ˈstʌməkeɪk/ · n","đau bụng","He has a stomachache after eating seafood.","Anh ấy đau bụng sau khi ăn hải sản."],
+["sore throat","/sɔːr θroʊt/ · n","đau họng","I have a sore throat.","Tôi bị đau họng."],
+["runny nose","/ˈrʌni noʊz/ · n","sổ mũi","She has a runny nose.","Cô ấy bị sổ mũi."],
+["flu","/fluː/ · n","cúm","Many people have the flu this month.","Tháng này nhiều người bị cúm."],
+["catch a cold","/kætʃ ə koʊld/ · v","bị cảm","Wear a jacket so you don't catch a cold.","Mặc áo khoác vào kẻo bị cảm."],
+["allergy","/ˈælərdʒi/ · n","dị ứng","I have an allergy to shrimp.","Tôi bị dị ứng tôm."],
+["injury","/ˈɪndʒəri/ · n","chấn thương","He had a knee injury.","Anh ấy bị chấn thương đầu gối."],
+["pain","/peɪn/ · n","cơn đau","Where is the pain?","Đau ở đâu?"],
+["dizzy","/ˈdɪzi/ · adj","chóng mặt","I feel dizzy.","Tôi thấy chóng mặt."],
+["vomit","/ˈvɑːmɪt/ · v","nôn","The child started to vomit after lunch.","Đứa bé bắt đầu nôn sau bữa trưa."],
+["diarrhea","/ˌdaɪəˈriːə/ · n","tiêu chảy","He has diarrhea after the trip.","Sau chuyến đi anh ấy bị tiêu chảy."],
+["blood pressure","/blʌd ˈpreʃər/ · n","huyết áp","My blood pressure is normal.","Huyết áp của tôi bình thường."],
+["diabetes","/ˌdaɪəˈbiːtiːz/ · n","tiểu đường","Diabetes is a chronic disease.","Tiểu đường là bệnh mãn tính."],
+["chronic","/ˈkrɑːnɪk/ · adj","mãn tính","He has a chronic back problem.","Anh ấy bị đau lưng mãn tính."],
+["recover","/rɪˈkʌvər/ · v","hồi phục","She will recover in a few weeks.","Vài tuần nữa cô ấy sẽ hồi phục."],
+["rest","/rest/ · v","nghỉ ngơi","You need to rest for three days.","Bạn cần nghỉ ngơi ba ngày."],
+["diet","/ˈdaɪət/ · n","chế độ ăn","A balanced diet is important.","Chế độ ăn cân bằng rất quan trọng."],
+["vitamin","/ˈvaɪtəmɪn/ · n","vitamin","Fruit is rich in vitamin C.","Trái cây giàu vitamin C."],
+["insomnia","/ɪnˈsɑːmniə/ · n","mất ngủ","Stress can cause insomnia.","Căng thẳng có thể gây mất ngủ."],
+["broken bone","/ˈbroʊkən boʊn/ · n","gãy xương","The x-ray showed a broken bone.","Phim X-quang cho thấy bị gãy xương."],
+["sprain","/spreɪn/ · v","bị bong gân","I sprained my ankle playing football.","Tôi bị bong gân cổ chân khi đá bóng."],
+["get well soon","/ɡet wel suːn/ · phr","mau khỏe nhé","Get well soon!","Mau khỏe nhé!"]]},
+bank:{name:"Ngân hàng",cards:[
+["bank account","/bæŋk əˈkaʊnt/ · n","tài khoản ngân hàng","Please send the money to my bank account.","Vui lòng chuyển tiền vào tài khoản của tôi."],
+["open an account","/ˈoʊpən ən əˈkaʊnt/ · v","mở tài khoản","I want to open an account.","Tôi muốn mở tài khoản."],
+["deposit","/dɪˈpɑːzɪt/ · v","gửi tiền vào","I'd like to deposit five million dong.","Tôi muốn gửi năm triệu đồng."],
+["ATM","/ˌeɪ tiː ˈem/ · n","máy rút tiền","Is there an ATM near here?","Gần đây có cây ATM không?"],
+["transfer","/trænsˈfɜːr/ · v","chuyển khoản","I'll transfer the money tonight.","Tối nay tôi chuyển khoản."],
+["balance","/ˈbæləns/ · n","số dư","Can I check my balance?","Tôi xem số dư được không?"],
+["interest rate","/ˈɪntrəst reɪt/ · n","lãi suất","The interest rate is 5% a year.","Lãi suất là 5% một năm."],
+["loan","/loʊn/ · n","khoản vay","They took a loan to buy a house.","Họ vay tiền để mua nhà."],
+["savings","/ˈseɪvɪŋz/ · n","tiền tiết kiệm","She keeps her savings in the bank.","Cô ấy gửi tiền tiết kiệm ở ngân hàng."],
+["debit card","/ˈdebɪt kɑːrd/ · n","thẻ ghi nợ","I lost my debit card.","Tôi bị mất thẻ ghi nợ."],
+["PIN","/pɪn/ · n","mã PIN","Never share your PIN.","Đừng bao giờ tiết lộ mã PIN."],
+["statement","/ˈsteɪtmənt/ · n","bản sao kê","Please send me last month's statement.","Gửi tôi sao kê tháng trước nhé."],
+["fee","/fiː/ · n","phí","Is there a fee for this transfer?","Chuyển khoản này có mất phí không?"],
+["exchange rate","/ɪksˈtʃeɪndʒ reɪt/ · n","tỷ giá","What's the exchange rate today?","Tỷ giá hôm nay bao nhiêu?"],
+["QR code","/ˌkjuː ˈɑːr koʊd/ · n","mã QR","You can pay by scanning the QR code.","Bạn có thể quét mã QR để thanh toán."],
+["online banking","/ˈɑːnlaɪn ˈbæŋkɪŋ/ · n","ngân hàng trực tuyến","I use online banking every day.","Ngày nào tôi cũng dùng ngân hàng trực tuyến."],
+["OTP","/ˌoʊ tiː ˈpiː/ · n","mã xác thực một lần","Enter the OTP sent to your phone.","Nhập mã OTP gửi về điện thoại."],
+["beneficiary","/ˌbenɪˈfɪʃieri/ · n","người thụ hưởng","Please check the beneficiary name.","Vui lòng kiểm tra tên người thụ hưởng."],
+["account number","/əˈkaʊnt ˈnʌmbər/ · n","số tài khoản","Please double-check the account number.","Vui lòng kiểm tra kỹ số tài khoản."],
+["branch","/bræntʃ/ · n","chi nhánh","Which branch do you usually go to?","Bạn thường giao dịch ở chi nhánh nào?"],
+["teller","/ˈtelər/ · n","giao dịch viên","The teller helped me open an account.","Giao dịch viên giúp tôi mở tài khoản."],
+["mortgage","/ˈmɔːrɡɪdʒ/ · n","khoản vay thế chấp (mua nhà)","They pay their mortgage every month.","Tháng nào họ cũng trả tiền vay mua nhà."],
+["installment","/ɪnˈstɔːlmənt/ · n","kỳ trả góp","The first installment is due next week.","Kỳ trả góp đầu tiên đến hạn tuần sau."],
+["budget","/ˈbʌdʒɪt/ · n","ngân sách","We need to plan our budget.","Mình cần lên kế hoạch ngân sách."],
+["invest","/ɪnˈvest/ · v","đầu tư","He wants to invest in gold.","Anh ấy muốn đầu tư vàng."],
+["salary","/ˈsæləri/ · n","tiền lương","My salary is paid on the 5th.","Lương tôi được trả vào ngày 5."],
+["tax","/tæks/ · n","thuế","The price includes tax.","Giá đã gồm thuế."],
+["payment","/ˈpeɪmənt/ · n","khoản thanh toán","The payment was successful.","Thanh toán thành công."],
+["due date","/duː deɪt/ · n","hạn thanh toán","The due date is next Friday.","Hạn thanh toán là thứ Sáu tới."],
+["overdue","/ˌoʊvərˈduː/ · adj","quá hạn","This bill is overdue.","Hóa đơn này đã quá hạn."]]},
+jobs:{name:"Nghề nghiệp",cards:[
+["accountant","/əˈkaʊntənt/ · n","kế toán","She works as an accountant.","Chị ấy làm kế toán."],
+["lawyer","/ˈlɔɪər/ · n","luật sư","You should talk to a lawyer.","Bạn nên hỏi luật sư."],
+["engineer","/ˌendʒɪˈnɪr/ · n","kỹ sư","My brother is an engineer.","Anh tôi là kỹ sư."],
+["teacher","/ˈtiːtʃər/ · n","giáo viên","My mother was a teacher.","Mẹ tôi từng là giáo viên."],
+["dentist","/ˈdentɪst/ · n","nha sĩ","I need to see a dentist.","Tôi cần đi nha sĩ."],
+["pharmacist","/ˈfɑːrməsɪst/ · n","dược sĩ","Ask the pharmacist about side effects.","Hỏi dược sĩ về tác dụng phụ."],
+["salesperson","/ˈseɪlzpɜːrsn/ · n","nhân viên bán hàng","The salesperson was very helpful.","Nhân viên bán hàng rất nhiệt tình."],
+["receptionist","/rɪˈsepʃənɪst/ · n","lễ tân","The receptionist will show you the way.","Lễ tân sẽ chỉ đường cho bạn."],
+["driver","/ˈdraɪvər/ · n","tài xế","The driver is waiting outside.","Tài xế đang đợi bên ngoài."],
+["mechanic","/məˈkænɪk/ · n","thợ sửa xe","Take your car to a mechanic.","Đem xe tới thợ sửa đi."],
+["chef","/ʃef/ · n","đầu bếp","The chef cooked a special dish for us.","Đầu bếp nấu món đặc biệt cho bọn tôi."],
+["waiter","/ˈweɪtər/ · n","phục vụ bàn","The waiter brought the menu.","Phục vụ mang thực đơn ra."],
+["police officer","/pəˈliːs ˈɔːfɪsər/ · n","cảnh sát","A police officer helped us after the accident.","Một anh cảnh sát giúp bọn tôi sau vụ tai nạn."],
+["firefighter","/ˈfaɪərfaɪtər/ · n","lính cứu hỏa","The firefighter arrived in five minutes.","Lính cứu hỏa đến trong năm phút."],
+["farmer","/ˈfɑːrmər/ · n","nông dân","My grandfather was a farmer.","Ông tôi từng là nông dân."],
+["architect","/ˈɑːrkɪtekt/ · n","kiến trúc sư","The architect designed our new office.","Kiến trúc sư thiết kế văn phòng mới của bọn tôi."],
+["programmer","/ˈproʊɡræmər/ · n","lập trình viên","He works as a programmer.","Anh ấy làm lập trình viên."],
+["designer","/dɪˈzaɪnər/ · n","nhà thiết kế","We hired a designer for the website.","Bọn tôi thuê người thiết kế website."],
+["journalist","/ˈdʒɜːrnəlɪst/ · n","nhà báo","A journalist called to ask about the case.","Một nhà báo gọi hỏi về vụ việc."],
+["secretary","/ˈsekrəteri/ · n","thư ký","The secretary scheduled the meeting.","Thư ký đã xếp lịch họp."],
+["insurance agent","/ɪnˈʃʊrəns ˈeɪdʒənt/ · n","đại lý bảo hiểm","The insurance agent explained the policy.","Đại lý bảo hiểm giải thích hợp đồng."],
+["claims adjuster","/kleɪmz əˈdʒʌstər/ · n","chuyên viên giám định bồi thường","The claims adjuster checked the damage.","Chuyên viên giám định kiểm tra thiệt hại."],
+["underwriter","/ˈʌndərraɪtər/ · n","chuyên viên thẩm định bảo hiểm","The underwriter reviewed the application.","Chuyên viên thẩm định đã xem hồ sơ yêu cầu bảo hiểm."],
+["consultant","/kənˈsʌltənt/ · n","chuyên viên tư vấn","We hired a consultant for the project.","Bọn tôi thuê tư vấn cho dự án."],
+["electrician","/ɪˌlekˈtrɪʃn/ · n","thợ điện","Call an electrician to fix the light.","Gọi thợ điện sửa đèn đi."],
+["plumber","/ˈplʌmər/ · n","thợ sửa ống nước","The plumber is coming tomorrow.","Mai thợ sửa ống nước tới."],
+["security guard","/sɪˈkjʊrəti ɡɑːrd/ · n","bảo vệ","Ask the security guard at the gate.","Hỏi bảo vệ ở cổng."],
+["freelancer","/ˈfriːlænsər/ · n","người làm tự do","She works as a freelancer.","Cô ấy làm tự do."],
+["intern","/ˈɪntɜːrn/ · n","thực tập sinh","We have a new intern this month.","Tháng này có một bạn thực tập mới."],
+["retired","/rɪˈtaɪərd/ · adj","đã nghỉ hưu","My father is retired.","Bố tôi đã nghỉ hưu."]]},
+work:{name:"Công việc",cards:[
+["job","/dʒɑːb/ · n","công việc, việc làm","I love my job.","Tôi yêu công việc của mình."],
+["career","/kəˈrɪr/ · n","sự nghiệp","She wants a career in finance.","Cô ấy muốn theo nghề tài chính."],
+["company","/ˈkʌmpəni/ · n","công ty","Our company has 200 employees.","Công ty tôi có 200 nhân viên."],
+["employee","/ɪmˈplɔɪiː/ · n","nhân viên","Every employee has health insurance.","Nhân viên nào cũng có bảo hiểm sức khỏe."],
+["employer","/ɪmˈplɔɪər/ · n","người sử dụng lao động","My employer pays for the training.","Công ty trả tiền khóa đào tạo cho tôi."],
+["boss","/bɔːs/ · n","sếp","My boss is very kind.","Sếp tôi rất tốt."],
+["team","/tiːm/ · n","nhóm, đội","Our team has eight people.","Nhóm tôi có tám người."],
+["interview","/ˈɪntərvjuː/ · n","buổi phỏng vấn","I have a job interview tomorrow.","Mai tôi đi phỏng vấn xin việc."],
+["apply","/əˈplaɪ/ · v","ứng tuyển","I want to apply for this position.","Tôi muốn ứng tuyển vị trí này."],
+["resume","/ˈrezəmeɪ/ · n","hồ sơ xin việc (CV)","Please send your resume by email.","Vui lòng gửi CV qua email."],
+["hire","/haɪər/ · v","tuyển dụng","We plan to hire two new staff.","Bọn tôi định tuyển thêm hai người."],
+["promote","/prəˈmoʊt/ · v","thăng chức","They want to promote her to team leader.","Họ muốn thăng chức cô ấy lên trưởng nhóm."],
+["pay raise","/peɪ reɪz/ · n","tăng lương","I asked my boss for a pay raise.","Tôi xin sếp tăng lương."],
+["contract","/ˈkɑːntrækt/ · n","hợp đồng","I signed a one-year contract.","Tôi ký hợp đồng một năm."],
+["probation","/proʊˈbeɪʃn/ · n","thời gian thử việc","The probation period is two months.","Thời gian thử việc là hai tháng."],
+["full-time","/ˌfʊl ˈtaɪm/ · adj","toàn thời gian","I work full-time.","Tôi làm toàn thời gian."],
+["part-time","/ˌpɑːrt ˈtaɪm/ · adj","bán thời gian","She has a part-time job.","Cô ấy làm bán thời gian."],
+["shift","/ʃɪft/ · n","ca làm","I work the night shift.","Tôi làm ca đêm."],
+["annual leave","/ˈænjuəl liːv/ · n","nghỉ phép năm","I have twelve days of annual leave.","Tôi có mười hai ngày phép năm."],
+["sick leave","/sɪk liːv/ · n","nghỉ ốm","He's on sick leave today.","Hôm nay anh ấy nghỉ ốm."],
+["bonus","/ˈboʊnəs/ · n","tiền thưởng","We get a bonus at Tet.","Tết bọn tôi được thưởng."],
+["target","/ˈtɑːrɡɪt/ · n","chỉ tiêu","We reached our target this month.","Tháng này bọn tôi đạt chỉ tiêu."],
+["training","/ˈtreɪnɪŋ/ · n","đào tạo","New staff need two weeks of training.","Nhân viên mới cần hai tuần đào tạo."],
+["skill","/skɪl/ · n","kỹ năng","Communication is an important skill.","Giao tiếp là một kỹ năng quan trọng."],
+["experience","/ɪkˈspɪriəns/ · n","kinh nghiệm","Do you have experience in insurance?","Bạn có kinh nghiệm trong ngành bảo hiểm không?"],
+["resign","/rɪˈzaɪn/ · v","nghỉ việc, từ chức","He decided to resign.","Anh ấy quyết định nghỉ việc."],
+["teamwork","/ˈtiːmwɜːrk/ · n","làm việc nhóm","Good teamwork makes the job easier.","Phối hợp tốt thì việc nhẹ hơn."],
+["headquarters","/ˈhedkwɔːrtərz/ · n","trụ sở chính","Our headquarters is in Hanoi.","Trụ sở chính của bọn tôi ở Hà Nội."],
+["work from home","/wɜːrk frəm hoʊm/ · v","làm việc tại nhà","I work from home on Fridays.","Thứ Sáu tôi làm ở nhà."],
+["business trip","/ˈbɪznəs trɪp/ · n","chuyến công tác","I'm on a business trip to Da Nang.","Tôi đang đi công tác Đà Nẵng."]]}
+});
 const ALL=[];for(const k in DECKS)DECKS[k].cards.forEach((c,i)=>ALL.push({id:k+i,deck:k,en:c[0],ipa:c[1],vi:c[2],ex:c[3],exv:c[4]}));
 ALL.forEach(c=>{if(c.deck==="irr"){const r=IRR[+c.id.slice(3)];c.v1=r[0];c.v2=r[1];c.v3=r[2];c.f=r[4]}});
 const byId=Object.fromEntries(ALL.map(c=>[c.id,c]));
@@ -863,7 +1308,12 @@ document.addEventListener("visibilitychange",()=>{if(SY.code&&(document.visibili
 
 // pages
 const head=(sm,t,sub,acts)=>`<div class="hd"><div>${sm?`<small>${sm}</small>`:""}<h1>${t}</h1><p>${sub}</p></div>${acts?`<div class="acts">${acts}</div>`:""}</div>`;
-const deckChips=()=>`<div class="chips">${[["all","Tất cả"],...Object.entries(DECKS).map(([k,d])=>[k,d.name])].map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${S.deck===k}">${esc(n)}</button>`).join("")}</div>`;
+const GROUPS=[["work","Công việc",["base","daily","office","meet","claim","irr","work","jobs"]],["life","Đời sống",["routine","family","feel","weather","time"]],["out","Ra ngoài",["shop","food","trans","travel"]],["hf","Sức khỏe & tài chính",["hosp","health","bank"]]];
+const grpOf=k=>(GROUPS.find(g=>g[2].includes(k))||GROUPS[0])[0];
+const curGrp=()=>S.grp||(S.deck!=="all"?grpOf(S.deck):"work");
+const grpDecks=()=>GROUPS.find(g=>g[0]===curGrp())[2];
+const deckChips=()=>`<div class="chips gr">${GROUPS.map(([k,n])=>`<button class="chip gchip" data-gr="${k}" aria-pressed="${k===curGrp()}">${n}</button>`).join("")}</div>
+ <div class="chips" style="margin-top:8px">${[["all","Tất cả"],...grpDecks().map(k=>[k,DECKS[k].name])].map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${S.deck===k}">${esc(n)}</button>`).join("")}</div>`;
 let tf="all";
 function tasks(){const T=[],now=Date.now();
  for(const k in DECKS){const cs=ALL.filter(c=>c.deck===k),due=cs.filter(isDue).length;
@@ -893,7 +1343,7 @@ function vToday(){const d=new Date(),T=tasks(),due=ALL.filter(isDue).length,cnt=
  <section class="card hero"><div class="lab">Thẻ cần ôn hôm nay ${ic('<path d="M4 7h16M4 12h10M4 17h7"/>')}</div>
   <div class="big"><span data-count="${due}">${due}</span><small> thẻ</small></div><div class="sub"><span class="up">+${nLeft} mới</span>mục tiêu hôm nay ${gn}/${S.goal} lượt</div>
   <div class="acts"><button class="btn acc" data-go="practice:srs:all">Ôn ngay</button><button class="btn" data-go="learn">+ Học bài mới</button></div>
-  <div class="wal">${Object.entries(DECKS).map(([k,dk])=>{const cs=ALL.filter(c=>c.deck===k);return`<button class="wl" data-go="practice:srs:${k}"><span class="bd k-${k}" style="align-self:flex-start">${esc(dk.name)}</span><b>${cs.filter(isDue).length}</b><span>cần ôn / ${cs.length}</span></button>`}).join("")}</div></section>
+  <div class="wal">${Object.entries(DECKS).map(([k,dk])=>[k,dk,ALL.filter(c=>c.deck===k&&isDue(c)).length]).sort((a,b)=>b[2]-a[2]).slice(0,6).map(([k,dk])=>{const cs=ALL.filter(c=>c.deck===k);return`<button class="wl" data-go="practice:srs:${k}"><span class="bd k-${k}" style="align-self:flex-start">${esc(dk.name)}</span><b>${cs.filter(isDue).length}</b><span>cần ôn / ${cs.length}</span></button>`}).join("")}</div></section>
  <section class="card tealc st"><div class="lab">Chuỗi ngày học ${ic('<path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.6.7-2.7 1.5-3.5.3 1.4 1 2 1.8 2.2C11 8 11 5.5 12 3z"/>')}</div><div class="mid"><span data-count="${streakNow()}">${streakNow()}</span> <small style="font-size:15px;font-weight:600">ngày</small></div>
   <div class="sub">Hôm nay ${gn}/${S.goal} lượt</div><div class="bar2"><i style="width:${gn/S.goal*100}%;background:#fff"></i></div></section>
  <section class="card st"><div class="lab">Tổng XP ${ic('<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>')}</div><div class="mid"><span data-count="${S.xp}">${S.xp.toLocaleString("vi-VN")}</span></div><div class="sub"><span class="up">+${xpT}</span>hôm nay</div></section>
@@ -903,7 +1353,7 @@ function vToday(){const d=new Date(),T=tasks(),due=ALL.filter(isDue).length,cnt=
   <div class="bars">${days.map(x=>`<div class="bc"><b>${x.v||""}</b><div class="bv${x.k===tdy?" t":""}" style="height:${x.v/mx*100}%"></div><span>${x.k===tdy?"Nay":x.l}</span></div>`).join("")}</div></section>
  <section class="card span2"><div class="lab">Tiến độ từ vựng <button class="btn" data-go="vocab" style="min-height:34px;padding:5px 14px">Mở Từ vựng</button></div>
   <div class="dn">${donut([{v:mast,c:"#22a383"},{v:lrn,c:"#e0a92e"},{v:ALL.length-mast-lrn,c:"rgba(128,110,95,.35)"}])}
-  <div class="dl">${Object.entries(DECKS).map(([k,dk])=>{const cs=ALL.filter(c=>c.deck===k),m=cs.filter(c=>status(c.id)===2).length;return`<div><span><span class="bd k-${k}">${esc(dk.name)}</span></span><b>${m}/${cs.length}</b></div>`}).join("")}
+  <div class="dl">${GROUPS.map(([gk,gn,ks])=>{const cs=ALL.filter(c=>ks.includes(c.deck)),m=cs.filter(c=>status(c.id)===2).length;return`<div><span>${esc(gn)}</span><b>${m}/${cs.length}</b></div>`}).join("")}
   <p class="sub lg"><i style="background:#22a383"></i>Thuộc <i style="background:#e0a92e;margin-left:10px"></i>Đang học <i style="background:rgba(128,110,95,.35);margin-left:10px"></i>Chưa học</p></div></div></section>
  <section class="card span4"><div class="ch"><h2>Việc hôm nay</h2><div class="chips">${[["all","Tất cả"],["card","Ôn thẻ"],["lesson","Bài học"],["speak","Luyện nói"]].map(([k,n])=>
   `<button class="chip" data-f="${k}" aria-pressed="${tf===k}">${n}<span>${cnt(k)}</span></button>`).join("")}</div></div>
@@ -922,7 +1372,7 @@ function vTable(){const P=pool().filter(c=>!q||norm(c.en+" "+c.vi+" "+c.ex).incl
  ${P.map(c=>{const s=status(c.id);return`<tr><td><b>${esc(c.en)}</b>${c.ipa?`<span class="i">${esc(c.ipa)}</span>`:""}</td><td>${esc(c.vi)}<span class="i">${esc(c.ex)}</span></td><td><span class="pill p${s}">${nm[s]}</span></td><td><button class="mini" data-say="${esc(c.en)}" aria-label="Nghe">▶</button></td></tr>`}).join("")}</tbody></table>`}
 function vVocab(){const mast=ALL.filter(c=>status(c.id)===2).length;
  return head("","Từ vựng",`${ALL.length} thẻ trong ${Object.keys(DECKS).length} bộ · <b>${mast}</b> đã thuộc`)+
- `<div class="dg">${Object.entries(DECKS).map(([k,d])=>{const cs=ALL.filter(c=>c.deck===k),n=cs.length,m=cs.filter(c=>status(c.id)===2).length,l=cs.filter(c=>status(c.id)===1).length;
+ `<div class="dg">${grpDecks().map(k=>[k,DECKS[k]]).map(([k,d])=>{const cs=ALL.filter(c=>c.deck===k),n=cs.length,m=cs.filter(c=>status(c.id)===2).length,l=cs.filter(c=>status(c.id)===1).length;
   return`<div class="card dc"><div><b>${esc(d.name)}</b><span class="note">${m}/${n}</span></div><div class="bar2"><i style="width:${m/n*100}%;background:var(--good)"></i><i style="width:${l/n*100}%;background:var(--warn)"></i></div></div>`}).join("")}</div>
  <section class="card"><div class="ch" style="display:grid;gap:12px"><input class="inp" id="vq" value="${esc(q)}" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt hoặc câu ví dụ" autocomplete="off">${deckChips()}</div><div id="vt">${vTable()}</div></section>`}
 const seg=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>`<button class="chip" data-set="${k}:${v}" aria-pressed="${S[k]==v}">${l}</button>`).join("")}</div>`;
@@ -966,6 +1416,7 @@ $("#main").addEventListener("click",e=>{const t=e.target.closest("button");if(!t
  if(ds.say!==undefined)return say(ds.say,!!ds.slow);
  if(ds.go)return go(ds.go);
  if(ds.d){S.deck=ds.d;flipped=false;save();if(S.page==="vocab"){document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.deck));$("#vt").innerHTML=vTable();return}return render()}
+ if(ds.gr){S.grp=ds.gr;const ks=GROUPS.find(g=>g[0]===ds.gr)[2];if(S.deck!=="all"&&!ks.includes(S.deck))S.deck=ks[0];flipped=false;save();return render()}
  if(ds.m){S.mode=ds.m;flipped=false;save();return render()}
  if(ds.f){tf=ds.f;return render()}
  if(ds.set){const[k,v]=ds.set.split(":");S[k]=isNaN(+v)?v:+v;save();if(k==="theme")applyTheme();return render()}
