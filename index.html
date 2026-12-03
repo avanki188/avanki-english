@@ -622,6 +622,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const pool=()=>S.deck==="all"?ALL:ALL.filter(c=>c.deck===S.deck);
 const streakNow=()=>(S.last===today()||S.last===yest())?S.streak:0;
 const isDue=c=>S.p[c.id]&&S.p[c.id].due<=Date.now();
+const newLeft=()=>{touch();return S.newPer+(S.day.extra||0)-S.day.nw};
 function touch(){if(S.day.d!==today())S.day={d:today(),n:0,nw:0}}
 function act(xp){touch();S.day.n++;S.xp+=xp;S.hist=S.hist||{};S.hist[today()]=(S.hist[today()]||0)+xp;const t=today();if(S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t}
  if(S.day.n===S.goal){toast("Đạt mục tiêu hôm nay rồi, giỏi lắm!");setTimeout(()=>confetti(innerWidth/2,innerHeight*.35,170),300)}save()}
@@ -646,7 +647,7 @@ const spk=(t,lbl)=>`<button class="btn" data-say="${esc(t)}">${lbl||"Nghe"}</but
 // SRS
 function queue(){const now=Date.now(),P=pool();
  const due=P.filter(c=>S.p[c.id]&&S.p[c.id].due<=now+9e5).sort((a,b)=>S.p[a.id].due-S.p[b.id].due);
- touch();const left=Math.max(0,S.newPer-S.day.nw);
+ touch();const left=Math.max(0,newLeft());
  return due.concat(P.filter(c=>!S.p[c.id]).slice(0,left))}
 function nextOf(id,g){const b=(S.p[id]||{b:0}).b;
  if(g===0)return{b:0,ms:6e5};if(g===1){const nb=Math.max(b,1);return{b:nb,ms:Math.max(.5,IV[nb]/2)*DAY}}
@@ -658,7 +659,10 @@ const status=id=>{const p=S.p[id];return!p?0:p.b>=4?2:1};
 
 let flipped=false,cur=null,answered=false;
 function vSrs(){const q=queue();cur=q[0];
- if(!cur)return`<div class="fc"><div class="empty"><h2>Xong hết thẻ của bộ này rồi!</h2><p class="note">Qua Trắc nghiệm, Điền từ hoặc Luyện nói để luyện thêm, hay mở thêm thẻ mới.</p><button class="btn acc" id="more">Học thêm 10 thẻ mới</button></div></div>`;
+ if(!cur){const un=pool().filter(c=>!S.p[c.id]).length,alt=S.deck==="irr"?"conj":"quiz",lim=S.newPer+(S.day.extra||0);
+  if(!un)return`<div class="fc"><div class="empty"><h2>Đã ôn hết thẻ đến hạn!</h2><p class="note">Bộ này không còn thẻ mới, các thẻ đã học sẽ tự quay lại khi đến hạn ôn.</p><button class="btn acc" data-m="${alt}">Luyện bộ này kiểu khác</button></div></div>`;
+  return`<div class="fc"><div class="empty"><h2>Hôm nay ní đã học ${S.day.nw} thẻ mới</h2><p class="note">Đã chạm giới hạn ${lim} thẻ mới mỗi ngày. Bộ này còn <b>${un}</b> thẻ chưa học. Giới hạn tính chung cho mọi bộ, để việc ôn tập mấy ngày tới không bị dồn. Nghỉ cho nhớ lâu, hoặc học thêm:</p>
+  <div class="row" style="justify-content:center"><button class="btn acc" id="more">Học thêm 10 thẻ mới</button><button class="btn" data-m="${alt}">Luyện bộ này kiểu khác</button></div></div></div>`}
  const isNew=!S.p[cur.id];
  let h=`<div class="fc"><div class="tag"><span><span class="bd k-${cur.deck}">${esc(DECKS[cur.deck].name)}</span> ${isNew?"Thẻ mới":"Ôn lại"}</span><span>Còn ${q.length} thẻ</span></div>
  <div class="term">${esc(cur.v1||cur.en)}</div>${cur.ipa?`<div class="ipa">${esc(cur.ipa)}${cur.v1&&!flipped?" · lật thẻ để xem V2, V3":""}</div>`:""}<div class="spk">${spk(cur.v1&&!flipped?cur.v1:cur.en)}</div>`;
@@ -830,7 +834,7 @@ function mergeIn(R){if(!R||typeof R!=="object")return false;const before=JSON.st
  const H={...(S.hist||{})};for(const k in R.hist||{})H[k]=Math.max(H[k]||0,R.hist[k]||0);S.hist=H;
  S.xp=Math.max(S.xp||0,R.xp||0);
  if(R.last&&R.last>S.last){S.last=R.last;S.streak=R.streak||0}else if(R.last===S.last)S.streak=Math.max(S.streak||0,R.streak||0);
- if(R.day&&R.day.d){if(R.day.d>S.day.d)S.day=R.day;else if(R.day.d===S.day.d)S.day={d:S.day.d,n:Math.max(S.day.n,R.day.n||0),nw:Math.max(S.day.nw,R.day.nw||0)}}
+ if(R.day&&R.day.d){if(R.day.d>S.day.d)S.day=R.day;else if(R.day.d===S.day.d)S.day={d:S.day.d,n:Math.max(S.day.n,R.day.n||0),nw:Math.max(S.day.nw,R.day.nw||0),extra:Math.max(S.day.extra||0,R.day.extra||0)}}
  try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}
  return before!==JSON.stringify(payload())}
 const stText=()=>SY.st==="busy"?"Đang đồng bộ…":SY.st==="err"?"Chưa đồng bộ được, có mạng lại app sẽ tự thử tiếp.":SY.at?"Đã đồng bộ lúc "+new Date(SY.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+new Date(SY.at).toLocaleDateString("vi-VN"):"Chưa đồng bộ lần nào.";
@@ -864,7 +868,7 @@ let tf="all";
 function tasks(){const T=[],now=Date.now();
  for(const k in DECKS){const cs=ALL.filter(c=>c.deck===k),due=cs.filter(isDue).length;
   if(due)T.push({f:"card",dc:"",bc:"k-"+k,badge:DECKS[k].name,title:`Ôn ${due} thẻ đến hạn`,sub:`${DECKS[k].name} · ${cs.length} thẻ`,min:Math.max(1,Math.round(due*.4)),go:"practice:srs:"+k})}
- touch();const left=S.newPer-S.day.nw;
+ touch();const left=newLeft();
  if(left>0){const k=Object.keys(DECKS).find(k=>ALL.some(c=>c.deck===k&&!S.p[c.id]));
   if(k){const un=ALL.filter(c=>c.deck===k&&!S.p[c.id]).length,n=Math.min(left,un);
    T.push({f:"card",dc:"n",bc:"k-"+k,badge:DECKS[k].name,title:`Học ${n} thẻ mới`,sub:`${DECKS[k].name} · còn ${un} thẻ chưa học`,min:Math.max(1,Math.round(n*.6)),go:"practice:srs:"+k})}}
@@ -879,15 +883,15 @@ function donut(parts){const r=42,C=2*Math.PI*r,tot=parts.reduce((s,p)=>s+p.v,0)|
 function vToday(){const d=new Date(),T=tasks(),due=ALL.filter(isDue).length,cnt=f=>f==="all"?T.length:T.filter(x=>x.f===f).length;
  const rows=T.filter(x=>tf==="all"||x.f===tf),gn=Math.min(S.day.n,S.goal);
  const mast=ALL.filter(c=>status(c.id)===2).length,lrn=ALL.filter(c=>status(c.id)===1).length,ld=LESSONS.filter(l=>S.done[l.id]!=null).length;
- touch();const newLeft=Math.max(0,S.newPer-S.day.nw),H=S.hist||{},tdy=today(),xpT=H[tdy]||0;
+ touch();const nLeft=Math.max(0,newLeft()),H=S.hist||{},tdy=today(),xpT=H[tdy]||0;
  const date=String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
  const days=[...Array(7)].map((_,i)=>{const x=new Date(Date.now()-(6-i)*DAY),k=ymd(x);return{k,l:["CN","T2","T3","T4","T5","T6","T7"][x.getDay()],v:H[k]||0}});
  const mx=Math.max(10,...days.map(x=>x.v)),wk=days.reduce((s,x)=>s+x.v,0);
  const ic=p=>`<span class="ico"><svg class="i" viewBox="0 0 24 24">${p}</svg></span>`;
- return head(date,greet(d.getHours()),`Có <b>${due}</b> thẻ cần ôn và <b>${newLeft}</b> thẻ mới đang chờ ní`)+
+ return head(date,greet(d.getHours()),`Có <b>${due}</b> thẻ cần ôn và <b>${nLeft}</b> thẻ mới đang chờ ní`)+
  `<div class="bento">
  <section class="card hero"><div class="lab">Thẻ cần ôn hôm nay ${ic('<path d="M4 7h16M4 12h10M4 17h7"/>')}</div>
-  <div class="big"><span data-count="${due}">${due}</span><small> thẻ</small></div><div class="sub"><span class="up">+${newLeft} mới</span>mục tiêu hôm nay ${gn}/${S.goal} lượt</div>
+  <div class="big"><span data-count="${due}">${due}</span><small> thẻ</small></div><div class="sub"><span class="up">+${nLeft} mới</span>mục tiêu hôm nay ${gn}/${S.goal} lượt</div>
   <div class="acts"><button class="btn acc" data-go="practice:srs:all">Ôn ngay</button><button class="btn" data-go="learn">+ Học bài mới</button></div>
   <div class="wal">${Object.entries(DECKS).map(([k,dk])=>{const cs=ALL.filter(c=>c.deck===k);return`<button class="wl" data-go="practice:srs:${k}"><span class="bd k-${k}" style="align-self:flex-start">${esc(dk.name)}</span><b>${cs.filter(isDue).length}</b><span>cần ôn / ${cs.length}</span></button>`}).join("")}</div></section>
  <section class="card tealc st"><div class="lab">Chuỗi ngày học ${ic('<path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-1.6.7-2.7 1.5-3.5.3 1.4 1 2 1.8 2.2C11 8 11 5.5 12 3z"/>')}</div><div class="mid"><span data-count="${streakNow()}">${streakNow()}</span> <small style="font-size:15px;font-weight:600">ngày</small></div>
@@ -983,7 +987,7 @@ $("#main").addEventListener("click",e=>{const t=e.target.closest("button");if(!t
   case"next":render();return cardIn();
   case"chint":{const a=(cur.f===2?cur.v2:cur.v3).split("/")[0];$("#fi").placeholder=a[0]+"… ("+a.length+" chữ cái)";return}
   case"hint":{const a=cur.en.replace(/[.?!,]$/,"");$("#fi").placeholder=a[0]+"… ("+a.split(" ").length+" từ) — "+cur.vi;return}
-  case"more":touch();S.day.nw=Math.max(0,S.day.nw-10);save();return render();
+  case"more":{const l=newLeft();S.day.extra=(S.day.extra||0)+10+Math.max(0,-l);save();render();return cardIn()}return render();
   case"bCopy":{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#bk").value=code;
    try{navigator.clipboard.writeText(code).then(()=>toast("Đã sao chép mã sao lưu"),()=>toast("Mã đã hiện trong ô, ní tự copy nhé"))}catch(e){toast("Mã đã hiện trong ô, ní tự copy nhé")}return}
   case"bLoad":try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk").value.trim()))));if(!o.p)throw 0;S=Object.assign(fresh(),o);S.page="settings";save();applyTheme();render();toast("Khôi phục xong")}catch(e){toast("Mã không hợp lệ")}return;
