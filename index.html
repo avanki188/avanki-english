@@ -235,6 +235,11 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 .score{animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 .code{font:700 clamp(18px,4vw,24px)/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;padding:12px 16px;border-radius:16px;background:var(--glass2);border:1px solid var(--gb);margin:8px 0 10px;text-align:center;user-select:all}
+.k-irr{background:light-dark(rgba(190,60,110,.12),rgba(245,140,180,.15));color:light-dark(#9c2f5c,#f5a3c4)}
+.frm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.frm span{background:var(--glass2);border:1px solid var(--gb);border-radius:16px;padding:10px 12px;font-weight:800;font-size:clamp(18px,3.4vw,24px);line-height:1.2;overflow-wrap:anywhere}
+.frm small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.cj{margin:18px 0 0;font-size:17px}.cj .v1{font-size:20px;color:var(--acc)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -389,7 +394,128 @@ claim:{name:"Bồi thường",cards:[
 ["decline","/dɪˈklaɪn/","từ chối","The claim was declined due to an exclusion.","Hồ sơ bị từ chối do thuộc điểm loại trừ."],
 ["payout","/ˈpeɪˌaʊt/","số tiền chi trả","The total payout is 5 million VND.","Tổng số tiền chi trả là 5 triệu đồng."]]}
 };
+// Động từ bất quy tắc: [V1, V2, V3, nghĩa, dạng trong câu ví dụ (2=V2, 3=V3), ví dụ, dịch]
+const IRR=[
+["be","was/were","been","thì, là, ở",3,"I have been busy all week.","Cả tuần nay tôi bận."],
+["become","became","become","trở thành",2,"She became a team leader last year.","Năm ngoái chị ấy trở thành trưởng nhóm."],
+["begin","began","begun","bắt đầu",2,"The meeting began at 9 a.m.","Cuộc họp bắt đầu lúc 9 giờ sáng."],
+["break","broke","broken","làm vỡ, làm hỏng",3,"The printer is broken again.","Máy in lại hỏng rồi."],
+["bring","brought","brought","mang đến",2,"He brought the original invoices.","Anh ấy đã mang hóa đơn gốc tới."],
+["build","built","built","xây dựng",3,"The new system was built in three months.","Hệ thống mới được xây trong ba tháng."],
+["buy","bought","bought","mua",2,"I bought a new laptop for work.","Tôi đã mua laptop mới để làm việc."],
+["catch","caught","caught","bắt, bắt kịp",2,"We caught the last bus home.","Bọn tôi bắt kịp chuyến xe buýt cuối về nhà."],
+["choose","chose","chosen","chọn",3,"Have you chosen a hospital yet?","Bạn đã chọn bệnh viện chưa?"],
+["come","came","come","đến",2,"The customer came to the office this morning.","Sáng nay khách hàng đã đến văn phòng."],
+["cost","cost","cost","có giá, tốn",2,"The treatment cost 12 million VND.","Đợt điều trị tốn 12 triệu đồng."],
+["cut","cut","cut","cắt, cắt giảm",3,"The budget has been cut by 10%.","Ngân sách đã bị cắt giảm 10%."],
+["deal","dealt","dealt","xử lý, giải quyết",3,"We have dealt with all urgent cases.","Bọn tôi đã xử lý hết các hồ sơ gấp."],
+["do","did","done","làm",3,"Have you done the report?","Bạn làm xong báo cáo chưa?"],
+["draw","drew","drawn","vẽ; rút ra",2,"She drew a simple chart for the meeting.","Chị ấy vẽ một biểu đồ đơn giản cho cuộc họp."],
+["drink","drank","drunk","uống",2,"I drank too much coffee today.","Hôm nay tôi uống quá nhiều cà phê."],
+["drive","drove","driven","lái xe",2,"He drove the client to the airport.","Anh ấy chở khách ra sân bay."],
+["eat","ate","eaten","ăn",3,"Have you eaten lunch yet?","Bạn ăn trưa chưa?"],
+["fall","fell","fallen","rơi, ngã",2,"The patient fell in the bathroom.","Bệnh nhân bị ngã trong nhà tắm."],
+["feel","felt","felt","cảm thấy",2,"I felt tired after the long meeting.","Tôi thấy mệt sau cuộc họp dài."],
+["find","found","found","tìm thấy",2,"We found two errors in the claim form.","Bọn tôi phát hiện hai lỗi trong đơn yêu cầu bồi thường."],
+["forget","forgot","forgotten","quên",3,"I have forgotten my password.","Tôi quên mất mật khẩu rồi."],
+["forgive","forgave","forgiven","tha thứ",2,"She forgave him for the mistake.","Cô ấy đã bỏ qua lỗi đó cho anh ta."],
+["get","got","got/gotten","nhận, có được",2,"We got the documents yesterday.","Hôm qua bọn tôi đã nhận được hồ sơ."],
+["give","gave","given","đưa, cho",3,"The customer has given us a copy of the ID card.","Khách hàng đã đưa bọn tôi bản sao căn cước."],
+["go","went","gone","đi",2,"She went to the hospital last night.","Tối qua chị ấy đi bệnh viện."],
+["grow","grew","grown","lớn lên, tăng lên",3,"Our team has grown to 15 people.","Đội của bọn tôi đã tăng lên 15 người."],
+["hang","hung","hung","treo",2,"He hung the calendar on the wall.","Anh ấy treo lịch lên tường."],
+["have","had","had","có",2,"We had a meeting with the insurer yesterday.","Hôm qua bọn tôi họp với công ty bảo hiểm."],
+["hear","heard","heard","nghe",2,"I heard about the new policy.","Tôi có nghe về chính sách mới."],
+["hide","hid","hidden","giấu, che",3,"Some fees were hidden in the contract.","Một số khoản phí bị giấu trong hợp đồng."],
+["hit","hit","hit","đánh, va vào",2,"A motorbike hit his car on the way home.","Một chiếc xe máy tông vào xe anh ấy trên đường về."],
+["hold","held","held","cầm; tổ chức",3,"The training will be held on Friday.","Buổi đào tạo sẽ được tổ chức vào thứ Sáu."],
+["hurt","hurt","hurt","làm đau, bị đau",2,"He hurt his back at work.","Anh ấy bị đau lưng khi làm việc."],
+["keep","kept","kept","giữ",3,"All documents are kept for five years.","Mọi hồ sơ được lưu giữ năm năm."],
+["know","knew","known","biết",2,"She knew the policy number by heart.","Chị ấy thuộc lòng số hợp đồng."],
+["lay","laid","laid","đặt, để",2,"He laid the files on my desk.","Anh ấy để hồ sơ lên bàn tôi."],
+["lead","led","led","dẫn dắt",2,"Lan led the meeting this morning.","Sáng nay Lan chủ trì cuộc họp."],
+["leave","left","left","rời đi; để lại",2,"The patient left the hospital on Monday.","Bệnh nhân ra viện hôm thứ Hai."],
+["lend","lent","lent","cho mượn",2,"My colleague lent me her charger.","Đồng nghiệp cho tôi mượn sạc."],
+["let","let","let","để, cho phép",2,"The manager let us leave early yesterday.","Hôm qua quản lý cho bọn tôi về sớm."],
+["lie","lay","lain","nằm",2,"He lay in bed for a week after the surgery.","Sau phẫu thuật anh ấy nằm giường một tuần."],
+["lose","lost","lost","mất, thua",3,"The original receipt was lost.","Hóa đơn gốc đã bị mất."],
+["make","made","made","làm, tạo ra",3,"A decision has been made.","Quyết định đã được đưa ra."],
+["mean","meant","meant","có nghĩa là, ý muốn nói",2,"Sorry, I meant next Monday.","Xin lỗi, ý tôi là thứ Hai tuần sau."],
+["meet","met","met","gặp",2,"We met the new client last week.","Tuần trước bọn tôi gặp khách hàng mới."],
+["pay","paid","paid","trả tiền",3,"The claim was paid on Tuesday.","Hồ sơ đã được chi trả hôm thứ Ba."],
+["put","put","put","đặt, để",3,"I have put the file in the shared folder.","Tôi đã để file vào thư mục chung."],
+["quit","quit","quit","nghỉ, bỏ",2,"He quit his job last month.","Tháng trước anh ấy nghỉ việc."],
+["read","read","read","đọc (V2, V3 đọc là /red/)",3,"Have you read the new guidelines?","Bạn đã đọc hướng dẫn mới chưa?"],
+["ride","rode","ridden","cưỡi, đi (xe)",2,"I rode my motorbike to work.","Tôi đi xe máy đi làm."],
+["ring","rang","rung","reo, gọi điện",2,"The phone rang during the meeting.","Điện thoại reo trong lúc họp."],
+["rise","rose","risen","tăng, mọc",3,"Medical costs have risen this year.","Chi phí y tế năm nay đã tăng."],
+["run","ran","run","chạy; vận hành",2,"The system ran slowly this morning.","Sáng nay hệ thống chạy chậm."],
+["say","said","said","nói",2,"She said the payment was approved.","Chị ấy nói khoản chi đã được duyệt."],
+["see","saw","seen","nhìn thấy",3,"Have you seen my email?","Bạn đã xem email của tôi chưa?"],
+["sell","sold","sold","bán",2,"They sold their old car.","Họ đã bán chiếc xe cũ."],
+["send","sent","sent","gửi",2,"I sent the report yesterday.","Hôm qua tôi đã gửi báo cáo."],
+["set","set","set","đặt, thiết lập",3,"The deadline has been set for Friday.","Hạn chót đã được đặt vào thứ Sáu."],
+["shake","shook","shaken","lắc, bắt (tay)",2,"We shook hands after the meeting.","Bọn tôi bắt tay sau cuộc họp."],
+["shine","shone","shone","chiếu sáng",2,"The sun shone all day.","Nắng chiếu cả ngày."],
+["shoot","shot","shot","bắn; quay (phim)",2,"They shot a short video for the training.","Họ quay một video ngắn cho buổi đào tạo."],
+["show","showed","shown","cho xem, chỉ ra",3,"The results are shown in the table.","Kết quả được thể hiện trong bảng."],
+["shut","shut","shut","đóng",2,"She shut the door quietly.","Cô ấy đóng cửa nhẹ nhàng."],
+["sing","sang","sung","hát",2,"We sang karaoke after the year-end party.","Bọn tôi hát karaoke sau tiệc tất niên."],
+["sink","sank","sunk","chìm",2,"The boat sank near the coast.","Chiếc thuyền chìm gần bờ."],
+["sit","sat","sat","ngồi",2,"He sat next to me in the meeting.","Anh ấy ngồi cạnh tôi trong cuộc họp."],
+["sleep","slept","slept","ngủ",2,"I slept badly last night.","Tối qua tôi ngủ không ngon."],
+["speak","spoke","spoken","nói, phát biểu",3,"Have you spoken to the doctor?","Bạn đã nói chuyện với bác sĩ chưa?"],
+["spend","spent","spent","tiêu, dành (thời gian)",2,"We spent two hours on this case.","Bọn tôi mất hai tiếng cho hồ sơ này."],
+["split","split","split","chia, tách",3,"The bill was split between two insurers.","Hóa đơn được chia cho hai công ty bảo hiểm."],
+["spread","spread","spread","lan rộng",2,"The news spread quickly in the office.","Tin tức lan nhanh trong văn phòng."],
+["stand","stood","stood","đứng",2,"We stood in line for 30 minutes.","Bọn tôi xếp hàng 30 phút."],
+["steal","stole","stolen","lấy trộm",3,"His phone was stolen at the hospital.","Điện thoại của anh ấy bị trộm ở bệnh viện."],
+["stick","stuck","stuck","dán; mắc kẹt",3,"I was stuck in traffic for an hour.","Tôi bị kẹt xe một tiếng."],
+["strike","struck","struck","đánh, ập đến",2,"The storm struck the city last night.","Cơn bão ập vào thành phố tối qua."],
+["swim","swam","swum","bơi",2,"We swam in the hotel pool.","Bọn tôi bơi ở hồ bơi khách sạn."],
+["take","took","taken","lấy; mất (thời gian)",2,"It took ten days to process the claim.","Xử lý hồ sơ mất mười ngày."],
+["teach","taught","taught","dạy",2,"She taught me how to use the system.","Chị ấy chỉ tôi cách dùng hệ thống."],
+["tear","tore","torn","xé, làm rách",3,"The receipt is torn, so we need a copy.","Hóa đơn bị rách nên cần bản sao."],
+["tell","told","told","kể, bảo",2,"He told me the claim was declined.","Anh ấy bảo tôi hồ sơ bị từ chối."],
+["think","thought","thought","nghĩ",2,"I thought the meeting was at 3 p.m.","Tôi tưởng cuộc họp lúc 3 giờ chiều."],
+["throw","threw","thrown","ném",2,"She threw the old papers away.","Cô ấy vứt giấy tờ cũ đi."],
+["understand","understood","understood","hiểu",2,"I understood the new process after the training.","Sau buổi đào tạo tôi đã hiểu quy trình mới."],
+["wake","woke","woken","thức dậy",2,"I woke up late this morning.","Sáng nay tôi dậy muộn."],
+["wear","wore","worn","mặc, đeo",2,"He wore a suit to the meeting.","Anh ấy mặc vest đi họp."],
+["win","won","won","thắng",2,"Our team won the award last year.","Năm ngoái đội tôi đã thắng giải."],
+["write","wrote","written","viết",3,"The report was written in English.","Báo cáo được viết bằng tiếng Anh."],
+["arise","arose","arisen","phát sinh",3,"A new problem has arisen with the payment.","Một vấn đề mới đã phát sinh với khoản chi trả."],
+["bear","bore","borne/born","chịu đựng; sinh ra",3,"She was born in 1990.","Cô ấy sinh năm 1990."],
+["bend","bent","bent","cúi, bẻ cong",2,"He bent down to pick up the file.","Anh ấy cúi xuống nhặt tập hồ sơ."],
+["bite","bit","bitten","cắn",3,"He was bitten by a dog.","Anh ấy bị chó cắn."],
+["bleed","bled","bled","chảy máu",2,"His knee bled a lot after the fall.","Đầu gối anh ấy chảy nhiều máu sau cú ngã."],
+["blow","blew","blown","thổi",2,"The wind blew the papers off my desk.","Gió thổi bay giấy trên bàn tôi."],
+["burn","burned/burnt","burned/burnt","đốt; làm bỏng",3,"She was burned while cooking.","Cô ấy bị bỏng khi nấu ăn."],
+["dig","dug","dug","đào",2,"They dug a hole for the new pipe.","Họ đào một cái hố để đặt ống mới."],
+["dream","dreamed/dreamt","dreamed/dreamt","mơ",2,"I dreamed about my holiday.","Tôi mơ về kỳ nghỉ của mình."],
+["feed","fed","fed","cho ăn",2,"She fed the cat before work.","Cô ấy cho mèo ăn trước khi đi làm."],
+["fight","fought","fought","chiến đấu",2,"He fought the illness for two years.","Anh ấy chiến đấu với bệnh tật suốt hai năm."],
+["fly","flew","flown","bay",2,"We flew to Da Nang for the conference.","Bọn tôi bay ra Đà Nẵng dự hội nghị."],
+["forbid","forbade","forbidden","cấm",3,"Smoking is forbidden in the hospital.","Hút thuốc bị cấm trong bệnh viện."],
+["forecast","forecast","forecast","dự báo",3,"Heavy rain is forecast for tomorrow.","Ngày mai được dự báo mưa lớn."],
+["freeze","froze","frozen","đóng băng; treo (máy)",2,"My computer froze during the meeting.","Máy tính của tôi bị treo trong lúc họp."],
+["learn","learned/learnt","learned/learnt","học",3,"I have learned a lot of new words.","Tôi đã học được rất nhiều từ mới."],
+["light","lit","lit","thắp, chiếu sáng",3,"The room was lit by a small lamp.","Căn phòng được chiếu sáng bằng một cây đèn nhỏ."],
+["mistake","mistook","mistaken","nhầm lẫn",2,"I mistook him for a new colleague.","Tôi nhầm anh ấy là đồng nghiệp mới."],
+["misunderstand","misunderstood","misunderstood","hiểu lầm",2,"Sorry, I misunderstood your email.","Xin lỗi, tôi đã hiểu lầm email của bạn."],
+["oversleep","overslept","overslept","ngủ quên",2,"I overslept and missed the bus.","Tôi ngủ quên và lỡ xe buýt."],
+["seek","sought","sought","tìm kiếm",2,"He sought advice from a lawyer.","Anh ấy đã tìm lời khuyên từ luật sư."],
+["shrink","shrank","shrunk","co lại",2,"My shirt shrank in the wash.","Áo của tôi bị co sau khi giặt."],
+["slide","slid","slid","trượt",2,"The patient slid on the wet floor.","Bệnh nhân bị trượt trên sàn ướt."],
+["spill","spilled/spilt","spilled/spilt","làm đổ",2,"I spilled coffee on the contract.","Tôi làm đổ cà phê lên hợp đồng."],
+["sting","stung","stung","chích, đốt",3,"He was stung by a bee.","Anh ấy bị ong đốt."],
+["sweep","swept","swept","quét",2,"She swept the floor before the guests arrived.","Cô ấy quét nhà trước khi khách đến."],
+["upset","upset","upset","làm buồn, làm bực",3,"The customer was upset about the delay.","Khách hàng bực vì bị chậm trễ."],
+["withdraw","withdrew","withdrawn","rút (tiền, đơn)",3,"The claim was withdrawn by the customer.","Hồ sơ đã được khách hàng rút lại."]];
+const grp=r=>{const f=s=>s.split("/")[0],a=f(r[0]),b=f(r[1]),c=f(r[2]);return a===b&&b===c?"A-A-A":b===c?"A-B-B":a===c?"A-B-A":"A-B-C"};
+DECKS.irr={name:"Bất quy tắc",cards:IRR.map(r=>[`${r[0]} – ${r[1]} – ${r[2]}`,"Nhóm "+grp(r),r[3],r[5],r[6]])};
 const ALL=[];for(const k in DECKS)DECKS[k].cards.forEach((c,i)=>ALL.push({id:k+i,deck:k,en:c[0],ipa:c[1],vi:c[2],ex:c[3],exv:c[4]}));
+ALL.forEach(c=>{if(c.deck==="irr"){const r=IRR[+c.id.slice(3)];c.v1=r[0];c.v2=r[1];c.v3=r[2];c.f=r[4]}});
 const byId=Object.fromEntries(ALL.map(c=>[c.id,c]));
 // Lessons: f=formula lines, u=khi dùng, x=examples [en,vi], m=lỗi hay gặp, q=[câu, [lựa chọn], đáp án, giải thích]
 const LESSONS=[
@@ -472,10 +598,16 @@ const LESSONS=[
  u:["Khi hành động quan trọng hơn người làm: thông báo, email công việc"],
  x:[["The claim was approved yesterday.","Hồ sơ đã được duyệt hôm qua."],["Payment will be made within 10 days.","Khoản chi sẽ được thực hiện trong 10 ngày."],["The documents have been received.","Hồ sơ đã được tiếp nhận."],["This treatment is not covered.","Điều trị này không được bảo hiểm chi trả."]],
  m:"Đừng quên to be: ✗ The claim approved → ✓ The claim was approved. Động từ phải ở dạng V3: was sent, was paid, was declined.",
- q:[["The invoice ___ last week.",["sent","was sent","is send"],1,"Bị động quá khứ → was sent."],["Your claim has ___ approved.",["be","been","being"],1,"has been + V3."],["All documents ___ by the TPA every day.",["are checked","checks","is checking"],0,"Hồ sơ được kiểm tra → are checked."]]}
+ q:[["The invoice ___ last week.",["sent","was sent","is send"],1,"Bị động quá khứ → was sent."],["Your claim has ___ approved.",["be","been","being"],1,"has been + V3."],["All documents ___ by the TPA every day.",["are checked","checks","is checking"],0,"Hồ sơ được kiểm tra → are checked."]]},
+{id:"g13",g:"Ngữ pháp cơ bản",t:"Động từ bất quy tắc",s:"V1 – V2 – V3 và 4 nhóm dễ nhớ",
+ f:["V1: nguyên mẫu → go, send","V2: quá khứ đơn → I went / I sent yesterday.","V3: quá khứ phân từ → have gone (hiện tại hoàn thành), was sent (bị động)"],
+ u:["Nhóm A-A-A, 3 dạng giống nhau: cut – cut – cut, put, set, cost","Nhóm A-B-B, V2 = V3: send – sent – sent, pay – paid – paid, buy – bought – bought","Nhóm A-B-C, 3 dạng khác nhau: go – went – gone, write – wrote – written","Nhóm A-B-A, V3 giống V1: come – came – come, become, run","Mỗi ngày đọc to cả 3 dạng của vài động từ, rồi vào Luyện tập → Chia động từ để gõ thử."],
+ x:[["I sent the report yesterday.","Hôm qua tôi đã gửi báo cáo. (V2)"],["I have sent the report.","Tôi đã gửi báo cáo rồi. (V3)"],["The report was sent yesterday.","Báo cáo đã được gửi hôm qua. (V3, bị động)"]],
+ m:"Sau did / didn't dùng V1: ✗ didn't went → ✓ didn't go. Sau have / has và was / were dùng V3: ✗ have went → ✓ have gone. Không thêm -ed cho động từ bất quy tắc: ✗ sended, payed → ✓ sent, paid.",
+ q:[["Yesterday she ___ to the hospital.",["go","went","gone"],1,"Có yesterday → quá khứ đơn → V2 went."],["Have you ___ the documents?",["send","sent","sended"],1,"have + V3 → sent."],["The claim was ___ last week.",["pay","paid","payed"],1,"Bị động: was + V3 → paid."]]}
 ];
 const IV=[0,1,3,7,16,35,80],DAY=864e5;
-const MODES=[["srs","Ôn thẻ"],["quiz","Trắc nghiệm"],["listen","Nghe"],["fill","Điền từ"],["speak","Luyện nói"]];
+const MODES=[["srs","Ôn thẻ"],["quiz","Trắc nghiệm"],["listen","Nghe"],["fill","Điền từ"],["speak","Luyện nói"],["conj","Chia động từ"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -506,7 +638,7 @@ try{mq.addEventListener("change",applyTheme)}catch(e){}
 
 // speech
 let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV}catch(e){}
-function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?S.rate*.75:S.rate;
+function say(t,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);t=String(t).replace(/\s*\/\s*/g," or ");u.lang="en-US";u.rate=slow?S.rate*.75:S.rate;
  const v=voices.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Samantha|Aria|Jenny|Natural/i.test(v.name))||voices.find(v=>/en[-_]US/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang));
  if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast("Trình duyệt này chưa hỗ trợ đọc")}}
 const spk=(t,lbl)=>`<button class="btn" data-say="${esc(t)}">${lbl||"Nghe"}</button><button class="btn" data-say="${esc(t)}" data-slow="1">Chậm</button>`;
@@ -529,9 +661,9 @@ function vSrs(){const q=queue();cur=q[0];
  if(!cur)return`<div class="fc"><div class="empty"><h2>Xong hết thẻ của bộ này rồi!</h2><p class="note">Qua Trắc nghiệm, Điền từ hoặc Luyện nói để luyện thêm, hay mở thêm thẻ mới.</p><button class="btn acc" id="more">Học thêm 10 thẻ mới</button></div></div>`;
  const isNew=!S.p[cur.id];
  let h=`<div class="fc"><div class="tag"><span><span class="bd k-${cur.deck}">${esc(DECKS[cur.deck].name)}</span> ${isNew?"Thẻ mới":"Ôn lại"}</span><span>Còn ${q.length} thẻ</span></div>
- <div class="term">${esc(cur.en)}</div>${cur.ipa?`<div class="ipa">${esc(cur.ipa)}</div>`:""}<div class="spk">${spk(cur.en)}</div>`;
+ <div class="term">${esc(cur.v1||cur.en)}</div>${cur.ipa?`<div class="ipa">${esc(cur.ipa)}${cur.v1&&!flipped?" · lật thẻ để xem V2, V3":""}</div>`:""}<div class="spk">${spk(cur.v1&&!flipped?cur.v1:cur.en)}</div>`;
  if(!flipped)h+=`<div class="flip"><button class="btn acc" id="flip">Lật thẻ xem nghĩa</button></div>`;
- else{h+=`<div class="back"><div class="vi">${esc(cur.vi)}</div><div class="ex"><p class="e">${esc(cur.ex)}</p><p class="v">${esc(cur.exv)}</p><div class="spk">${spk(cur.ex,"Nghe câu")}</div></div></div>
+ else{h+=`<div class="back">${cur.v1?`<div class="frm"><span><small>V1</small>${esc(cur.v1)}</span><span><small>V2</small>${esc(cur.v2)}</span><span><small>V3</small>${esc(cur.v3)}</span></div>`:""}<div class="vi">${esc(cur.vi)}</div><div class="ex"><p class="e">${esc(cur.ex)}</p><p class="v">${esc(cur.exv)}</p><div class="spk">${spk(cur.ex,"Nghe câu")}</div></div></div>
  <div class="grade">${["Quên","Khó","Nhớ","Dễ"].map((t,g)=>`<button class="g${g}" data-g="${g}">${t}<small>${lbl(nextOf(cur.id,g).ms)}</small></button>`).join("")}</div>`}
  return h+`</div><p class="keys">Phím tắt: Space lật thẻ · 1 2 3 4 để chấm</p>`}
 
@@ -577,22 +709,48 @@ function vSpeak(){const P=pool();cur=P[Math.floor(Math.random()*P.length)];
  <div id="spRes" style="margin-top:14px"></div>
  <div class="row"><button class="btn" id="next">Câu khác</button></div></div>
  <p class="keys">Mẹo: nghe mẫu 1–2 lần, rồi đọc cả câu liền mạch.</p>`}
+// Chia động từ (gõ V2 / V3)
+function vConj(){const P=ALL.filter(c=>c.deck==="irr");cur=P[Math.floor(Math.random()*P.length)];answered=false;
+ const alts=(cur.f===2?cur.v2:cur.v3).split("/"),hit=alts.find(a=>new RegExp("\\b"+reEsc(a)+"\\b","i").test(cur.ex))||alts[0];
+ const s=esc(cur.ex).replace(new RegExp("\\b"+reEsc(esc(hit))+"\\b","i"),"<u>&nbsp;"+"_".repeat(Math.min(hit.length+2,12))+"&nbsp;</u>");
+ return`<div class="fc"><div class="tag"><span><span class="bd k-irr">Bất quy tắc</span> Chia động từ</span><span>${esc(cur.ipa)}</span></div>
+ <p class="cj">Điền <b>${cur.f===2?"V2 · quá khứ đơn":"V3 · quá khứ phân từ"}</b> của <b class="v1">${esc(cur.v1)}</b> <span class="note">(${esc(cur.vi)})</span></p>
+ <div class="blank">${s}</div><p class="note">${esc(cur.exv)}</p>
+ <form class="row" id="ff"><input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ dạng đúng của ${esc(cur.v1)}"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="chint">Gợi ý</button></form><div id="fb"></div></div>
+ <p class="keys">Mẹo: V2 dùng cho quá khứ đơn (yesterday, last week…), V3 đi sau have/has hoặc was/were/been.</p>`}
+function checkConj(){if(answered)return;const v=$("#fi").value;if(!v.trim())return;answered=true;
+ const alts=(cur.f===2?cur.v2:cur.v3).split("/"),ok=alts.some(a=>norm(a)===norm(v));act(ok?8:1);fxFill(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
+ $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(alts.join(" hoặc "))}</p>
+ <div class="ex"><p class="e">${esc(cur.v1)} – ${esc(cur.v2)} – ${esc(cur.v3)} <span class="bd k-irr">${esc(cur.ipa)}</span></p><p class="v">${esc(cur.vi)}</p><div class="spk">${spk(cur.en,"Nghe 3 dạng")}</div></div>
+ <div class="row"><button class="btn acc" id="next">Câu tiếp</button></div>`}
+
+function showSpeech(txt){const btn=$("#mic"),res=$("#spRes");if(!res)return;const {ws,score}=match(cur.ex,txt),ok=score>=80;act(ok?6:score>=50?3:1);
+ res.innerHTML=`<div class="ex"><div class="score" style="color:${ok?"var(--good)":score>=50?"var(--warn)":"var(--bad)"}">${score}%</div>
+ <p class="fb ${ok?"ok":"no"}" style="margin-top:6px">${ok?"Tuyệt, phát âm rõ lắm! +6 XP":score>=50?"Gần được rồi, chú ý mấy từ gạch đỏ.":"Thử lại nhé: nghe mẫu rồi đọc rõ từng từ."}</p>
+ <div class="said">${ws.map(x=>`<span class="w ${x.skip?"":x.ok?"y":"x"}">${esc(x.w)}</span>`).join(" ")}</div>
+ <p class="note" style="margin-top:8px">App nghe được: “${esc(txt)}”</p></div>`;
+ if(ok&&btn){const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top,80);vib(30)}else vib([40,50,40])}
+// Nghe liên tục: ngắt nghỉ giữa câu không bị mất phần đã đọc; tự dừng khi im lặng ~2,5 giây, đọc đủ câu, hoặc khi bấm nút
 function startMic(){const btn=$("#mic"),res=$("#spRes");
- if(listening){try{rec.stop()}catch(e){}return}
+ if(listening&&rec){rec._stop=true;try{rec.stop()}catch(e){}return}
  try{speechSynthesis.cancel()}catch(e){}
- rec=new SR();rec.lang="en-US";rec.interimResults=true;rec.maxAlternatives=3;let done=false;
- rec.onstart=()=>{listening=true;btn.classList.add("on");btn.textContent="Đang nghe… bấm để dừng";res.innerHTML=`<p class="note">Ní đọc đi…</p>`};
- rec.onresult=e=>{const r=e.results[e.results.length-1];
-  if(!r.isFinal){res.innerHTML=`<p class="note">${esc(Array.from(e.results).map(x=>x[0].transcript).join(" "))}</p>`;return}
-  done=true;let best=null;for(let i=0;i<r.length;i++){const m=match(cur.ex,r[i].transcript);if(!best||m.score>best.m.score)best={m,t:r[i].transcript}}
-  const {ws,score}=best.m,ok=score>=80;act(ok?6:score>=50?3:1);if(ok){const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top,80);vib(30)}else vib([40,50,40]);
-  res.innerHTML=`<div class="ex"><div class="score" style="color:${ok?"var(--good)":score>=50?"var(--warn)":"var(--bad)"}">${score}%</div>
-  <p class="fb ${ok?"ok":"no"}" style="margin-top:6px">${ok?"Tuyệt, phát âm rõ lắm! +6 XP":score>=50?"Gần được rồi, chú ý mấy từ gạch đỏ.":"Thử lại nhé: nghe mẫu rồi đọc chậm rõ từng từ."}</p>
-  <div class="said">${ws.map(x=>`<span class="w ${x.skip?"":x.ok?"y":"x"}">${esc(x.w)}</span>`).join(" ")}</div>
-  <p class="note" style="margin-top:8px">App nghe được: “${esc(best.t)}”</p></div>`};
- rec.onerror=e=>{done=true;res.innerHTML=`<p class="fb no">${e.error==="not-allowed"||e.error==="service-not-allowed"?"Ní cần cho phép micro trong cài đặt trình duyệt nhé.":e.error==="no-speech"?"Chưa nghe thấy gì, ní bấm lại rồi nói to hơn nha.":e.error==="network"?"Nhận giọng nói cần có mạng, ní kiểm tra kết nối nhé.":"Có lỗi micro ("+esc(e.error)+"), ní thử lại."}</p>`};
- rec.onend=()=>{listening=false;btn.classList.remove("on");btn.textContent="Bấm rồi nói lại";if(!done)res.innerHTML=`<p class="note">Chưa nghe rõ, ní bấm lại nhé.</p>`};
- try{rec.start()}catch(e){res.innerHTML=`<p class="fb no">Không mở được micro.</p>`}}
+ const R=new SR();rec=R;R.lang="en-US";R.interimResults=true;R.continuous=true;R.maxAlternatives=1;
+ let acc="",fin="",itm="",done=false,silT,t0=Date.now(),last=Date.now();
+ const all=()=>(acc+" "+fin+" "+itm).replace(/\s+/g," ").trim();
+ const ui=on=>{listening=on;const b=$("#mic");if(!b)return;b.classList.toggle("on",on);b.textContent=on?"Đang nghe… đọc xong bấm để dừng":"Bấm rồi nói lại"};
+ const finish=()=>{if(done)return;done=true;clearTimeout(silT);try{R.stop()}catch(e){}const t=all();
+  if(t)showSpeech(t);else if(res)res.innerHTML=`<p class="note">Chưa nghe rõ, ní bấm lại rồi đọc to hơn nhé.</p>`};
+ const arm=ms=>{clearTimeout(silT);silT=setTimeout(finish,ms)};
+ R.onstart=()=>{ui(true);if(!all()&&res)res.innerHTML=`<p class="note">Ní đọc đi, ngắt nghỉ giữa câu cũng không sao…</p>`;arm(all()?2600:8000)};
+ R.onresult=e=>{if(done)return;fin="";itm="";for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=" "+r[0].transcript;else itm+=" "+r[0].transcript}
+  last=Date.now();const t=all();if(res)res.innerHTML=`<p class="note">${esc(t)}</p>`;if(match(cur.ex,t).score===100)return finish();arm(2600)};
+ R.onerror=e=>{if(e.error==="no-speech"||e.error==="aborted")return;done=true;clearTimeout(silT);
+  if(res)res.innerHTML=`<p class="fb no">${e.error==="not-allowed"||e.error==="service-not-allowed"?"Ní cần cho phép micro trong cài đặt trình duyệt nhé.":e.error==="network"?"Nhận giọng nói cần có mạng, ní kiểm tra kết nối nhé.":"Có lỗi micro ("+esc(e.error)+"), ní thử lại."}</p>`};
+ R.onend=()=>{if(R._dead)return;if(done){ui(false);return}
+  acc=all();fin="";itm="";
+  if(R._stop||(acc&&Date.now()-last>2400)||Date.now()-t0>25000){finish();ui(false);return}
+  try{R.start()}catch(e){finish();ui(false)}};
+ try{R.start()}catch(e){if(res)res.innerHTML=`<p class="fb no">Không mở được micro.</p>`}}
 
 // lessons
 let les=null,qa={};
@@ -752,7 +910,7 @@ function vLearnPage(){if(les)return vLesson();const ld=LESSONS.filter(l=>S.done[
  return head("","Bài học",`<b>${ld}</b>/${LESSONS.length} bài đã xong · mỗi bài có công thức, ví dụ và bài tập`)+vLesson()}
 function vPractice(){const m=S.mode;
  return head("","Luyện tập","Chọn cách luyện và bộ từ muốn học")+`<div class="chips">${MODES.map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}</div>
- <div style="margin-top:10px">${deckChips()}</div><div class="stage">${m==="srs"?vSrs():m==="quiz"?vQuiz(false):m==="listen"?vQuiz(true):m==="fill"?vFill():vSpeak()}</div>`}
+ ${m==="conj"?"":`<div style="margin-top:10px">${deckChips()}</div>`}<div class="stage">${m==="srs"?vSrs():m==="quiz"?vQuiz(false):m==="listen"?vQuiz(true):m==="fill"?vFill():m==="conj"?vConj():vSpeak()}</div>`}
 let q="";
 function vTable(){const P=pool().filter(c=>!q||norm(c.en+" "+c.vi+" "+c.ex).includes(norm(q))),nm=["Chưa học","Đang học","Đã thuộc"];
  if(!P.length)return`<div class="emp"><b>Không tìm thấy từ nào</b>Thử gõ từ khác hoặc chọn "Tất cả".</div>`;
@@ -782,11 +940,11 @@ function vSettings(){return head("","Cài đặt","Tùy chỉnh giao diện, vi�
 function render(){
  const entering=S.page!==lastPage;
  const hr=new Date().getHours();$("#hi").textContent=hr<11?"Chào buổi sáng":hr<13?"Chào buổi trưa":hr<18?"Chào buổi chiều":"Chào buổi tối";
- if(listening&&rec){try{rec.abort()}catch(e){}listening=false}
+ if(listening&&rec){rec._dead=true;try{rec.abort()}catch(e){}listening=false}
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.page===S.page));
  const p=S.page;$("#main").innerHTML=p==="learn"?vLearnPage():p==="practice"?vPractice():p==="vocab"?vVocab():p==="settings"?vSettings():vToday();
  if(p==="practice"&&S.mode==="listen")setTimeout(()=>say(cur.en),250);
- if(p==="practice"&&S.mode==="fill")$("#fi")?.focus({preventScroll:true});
+ if(p==="practice"&&(S.mode==="fill"||S.mode==="conj"))$("#fi")?.focus({preventScroll:true});
  afterRender(entering)}
 function go(s){const a=s.split(":");
  if(a[0]==="lesson")return openLes(a[1]);
@@ -798,7 +956,7 @@ document.querySelector(".brand").addEventListener("click",()=>go("today"));
 $("#theme").addEventListener("click",()=>{S.theme=isDark()?"light":"dark";save();applyTheme();if(S.page==="settings")render()});
 $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.page="vocab";render()}else{$("#vt").innerHTML=vTable();const v=$("#vq");if(v)v.value=q}});
 $("#main").addEventListener("input",e=>{if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
-$("#main").addEventListener("submit",e=>{e.preventDefault();checkFill()});
+$("#main").addEventListener("submit",e=>{e.preventDefault();S.mode==="conj"?checkConj():checkFill()});
 $("#main").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
  if(t.classList.contains("chip")){const key=Object.entries(ds).map(([k,v])=>`[data-${k}="${v}"]`).join("");setTimeout(()=>{const n=document.querySelector("#main "+key);n&&n.classList.add("pop")},0)}
  if(ds.say!==undefined)return say(ds.say,!!ds.slow);
@@ -823,6 +981,7 @@ $("#main").addEventListener("click",e=>{const t=e.target.closest("button");if(!t
   case"mic":return startMic();
   case"flip":return animFlip();
   case"next":render();return cardIn();
+  case"chint":{const a=(cur.f===2?cur.v2:cur.v3).split("/")[0];$("#fi").placeholder=a[0]+"… ("+a.length+" chữ cái)";return}
   case"hint":{const a=cur.en.replace(/[.?!,]$/,"");$("#fi").placeholder=a[0]+"… ("+a.split(" ").length+" từ) — "+cur.vi;return}
   case"more":touch();S.day.nw=Math.max(0,S.day.nw-10);save();return render();
   case"bCopy":{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#bk").value=code;
