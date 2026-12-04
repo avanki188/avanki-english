@@ -315,6 +315,12 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 .dv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.dv:last-child{border-bottom:0}
 .lnk{border:0;background:none;color:var(--acc);text-decoration:underline;padding:0;font:inherit;cursor:pointer}
 details summary{cursor:pointer;font-weight:600}
+.btv{font-size:14.5px;line-height:1.5;color:var(--mute);padding:0 6px}
+.bact{display:flex;gap:6px;align-items:center}.chip.sm2{min-height:30px;padding:2px 11px;font-size:13px}
+.wdp{padding:14px 20px 14px}.wdp .ww{font-size:19px}.wvi{font-size:17px;font-weight:600;color:var(--acc);margin-top:2px}
+:root[data-theme=dark] .wvi{color:#4fd1ad}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wvi{color:#4fd1ad}}
+.wrow{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}.wrow .btn{min-height:38px;padding:6px 14px;font-size:14px}
+.wx{position:absolute;top:6px;right:8px;border:0;background:none;color:var(--mute);font-size:16px;width:32px;height:32px;cursor:pointer}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1563,9 +1569,26 @@ function lookup(w,gl){if(!DICT)buildDict();const s=w.toLowerCase().replace(/[^a-
  if(gl&&gl[s])return{w:s,ipa:"",vi:gl[s]};
  for(const t of [s,s.replace(/s$/,""),s.replace(/es$/,""),s.replace(/ed$/,""),s.replace(/d$/,""),s.replace(/ing$/,""),s.replace(/ing$/,"e"),s.replace(/ies$/,"y"),s.replace(/ly$/,"")])if(t&&DICT[t])return DICT[t];
  if(gl)for(const t of [s.replace(/s$/,""),s.replace(/ed$/,""),s.replace(/ing$/,"")])if(gl[t])return{w:t,ipa:"",vi:gl[t]};return null}
-let wdT;function showWord(w,gl){const p=$("#wdp"),r=lookup(w,gl),clean=w.replace(/[^A-Za-z'-]/g,"");if(!clean)return;say(clean);
- p.innerHTML=r?`<b>${esc(r.w)}</b> ${r.ipa?`<span class="note">${esc(r.ipa)}</span>`:""}<br>${esc(r.vi)}`:`<b>${esc(clean)}</b><br><span class="note">Chưa có trong từ điển của app. Đã đọc cho ní nghe.</span>`;
- p.hidden=false;p.classList.remove("on");void p.offsetWidth;p.classList.add("on");clearTimeout(wdT);wdT=setTimeout(()=>{p.hidden=true},4500)}
+let wdT,WP=null,WC={};try{WC=JSON.parse(localStorage.getItem("avanki-en-wc")||"{}")||{}}catch(e){}
+const saveWC=()=>{try{const k=Object.keys(WC);if(k.length>800)k.slice(0,k.length-800).forEach(x=>delete WC[x]);localStorage.setItem("avanki-en-wc",JSON.stringify(WC))}catch(e){}};
+async function tutWord(w,ctx){let r;try{r=await fetch(TUT_URL,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined,headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({code:SY.code,mode:"word",word:w,sentence:ctx||""})})}catch(e){throw new Error("net")}
+ let d={};try{d=await r.json()}catch(e){}if(d.error)throw new Error(d.error);return d}
+async function showWord(w,gl,ctx,exv){const p=$("#wdp"),clean=String(w).replace(/[^A-Za-z'-]/g,"").replace(/^['-]+|['-]+$/g,"");if(!clean)return;say(clean);
+ const open=html=>{p.innerHTML=html;p.hidden=false;p.classList.remove("on");void p.offsetWidth;p.classList.add("on");clearTimeout(wdT);wdT=setTimeout(()=>{p.hidden=true},9000)};
+ const X=`<button class="wx" data-wclose="1" aria-label="Đóng">✕</button>`;
+ const card=o=>{WP={en:o.w,vi:o.vi,ex:ctx||"",exv:exv||""};const has=(S.mine||[]).some(m=>m.en.toLowerCase()===String(o.w).toLowerCase());
+  open(`${X}<b class="ww">${esc(o.w)}</b>${o.ipa||o.pos?`<div class="note">${esc(o.ipa||"")}${o.ipa&&o.pos?" · ":""}${esc(o.pos||"")}</div>`:""}<div class="wvi">${esc(o.vi)}</div>${o.note?`<div class="note">${esc(o.note)}</div>`:""}
+  <div class="wrow"><button class="btn" data-wsay="${esc(o.w)}">▶ Nghe</button><button class="btn acc" data-addw="1" ${has?"disabled":""}>${has?"Đã có trong Từ của tôi":"+ Từ của tôi"}</button></div>`)};
+ const r=lookup(clean,gl);if(r)return card({w:r.w,ipa:r.ipa,pos:"",vi:r.vi});
+ const k=clean.toLowerCase();if(WC[k])return card(WC[k]);
+ if(!SY||!SY.code)return open(`${X}<b class="ww">${esc(clean)}</b><div class="note">Chưa có trong từ điển của app. Đăng nhập để tra nghĩa bằng gia sư AI.</div>`);
+ open(`${X}<b class="ww">${esc(clean)}</b><div class="note">Đang tra nghĩa…</div>`);
+ try{const d=await tutWord(clean,ctx);const o={w:String(d.word||clean),ipa:String(d.ipa||""),pos:String(d.pos||""),vi:String(d.vi||""),note:String(d.note||"")};if(!o.vi)throw new Error("empty");WC[k]=o;saveWC();card(o)}
+ catch(e){open(`${X}<b class="ww">${esc(clean)}</b><div class="note">${e.message==="word_limit"?"Hôm nay đã hết 100 lượt tra từ, mai tra tiếp nhé.":(typeof ERR!=="undefined"&&ERR[e.message])||"Chưa tra được, thử lại sau nhé."}</div>`)}}
+document.getElementById("wdp").addEventListener("pointerenter",()=>clearTimeout(wdT));
+document.getElementById("wdp").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const p=$("#wdp");
+ if(t.dataset.wclose){p.hidden=true;return}if(t.dataset.wsay!==undefined)return say(t.dataset.wsay);
+ if(t.dataset.addw&&WP){const n=addMine([WP]);t.disabled=true;t.textContent=n?"Đã thêm ✓":"Đã có trong Từ của tôi";toast(n?`Đã thêm "${WP.en}" vào Từ của tôi`:"Từ này đã có rồi")}});
 const wrapWords=t=>esc(t).split(/(\s+)/).map(x=>/\s/.test(x)||!x?x:`<span class="wd">${x}</span>`).join("");
 // Bài đọc
 let rdId=null,rdQa={},rdShowVi=false;
@@ -1577,7 +1600,7 @@ function vRead(){
  <div class="tag"><span><span class="bd ${dlg?"k-speak":r.type==="Email"?"k-office":"k-meet"}">${r.type}</span></span><span>Bài ${i+1}/${READINGS.length}</span></div>
  <div class="lt">${esc(r.t)}</div>
  <div class="row" style="margin-top:10px"><button class="btn acc" id="rdAll">Nghe cả bài</button><button class="btn" id="rdVi">${rdShowVi?"Ẩn bản dịch":"Hiện bản dịch"}</button><button class="btn" data-rdtalk="${r.id}">Thảo luận với gia sư</button>${dlg?`<button class="btn" data-shd="${r.id}">Luyện đọc theo</button>`:""}</div>
- <div class="rd${dlg?" dlg":""}">${r.lines.map(([s,e,v],k)=>`<div class="rl">${s?`<span class="sp">${esc(s)}</span>`:""}<p class="re">${wrapWords(e)} <button class="mini sm" data-say="${esc(e)}" aria-label="Nghe câu">▶</button></p>${rdShowVi?`<p class="rv">${esc(v)}</p>`:""}</div>`).join("")}</div>
+ <div class="rd${dlg?" dlg":""}">${r.lines.map(([s,e,v],k)=>`<div class="rl">${s?`<span class="sp">${esc(s)}</span>`:""}<p class="re" data-vi="${esc(v)}">${wrapWords(e)} <button class="mini sm" data-say="${esc(e)}" aria-label="Nghe câu">▶</button></p>${rdShowVi?`<p class="rv">${esc(v)}</p>`:""}</div>`).join("")}</div>
  <h3 class="h">Câu hỏi hiểu bài</h3>`+r.q.map((x,qi)=>{const a=rdQa[qi];return`<div class="qz"><p>${qi+1}. ${esc(x[0])}</p><div class="opts">${x[1].map((o,oi)=>
   `<button class="opt${a!=null&&oi===x[2]?" ok":""}${a===oi&&oi!==x[2]?" no":""}" data-rq="${qi}" data-ro="${oi}">${esc(o)}</button>`).join("")}</div>${a!=null?`<p class="fb ${a===x[2]?"ok":"no"}">${a===x[2]?"Đúng!":"Chưa đúng."} ${esc(x[3])}</p>`:""}</div>`}).join("");
  h+=`<div class="row" style="margin-top:22px">${i>0?`<button class="btn" data-rd="${READINGS[i-1].id}">← Bài trước</button>`:""}${i<READINGS.length-1?`<button class="btn acc" data-rd="${READINGS[i+1].id}" style="margin-left:auto">Bài tiếp →</button>`:""}</div></div></div>`;
@@ -1628,14 +1651,14 @@ async function tutRun(mode){if(TU.busy)return;TU.busy=true;TU.err=null;if(mode!=
  try{const d=await tutCall(mode);
   if(mode==="hint")TU.hints=(d.hints||[]).slice(0,3);
   else{const last=TU.msgs[TU.msgs.length-1];if(last&&last.r==="me"&&d.correction&&S.tfix!==0)last.c=d.correction;
-   const reply=String(d.reply||"").trim();if(reply){TU.msgs.push({r:"ai",t:reply});if(S.tread!==0&&!scen().ask)say(reply)}}
+   const reply=String(d.reply||"").trim();if(reply){TU.msgs.push({r:"ai",t:reply,vi:String(d.reply_vi||"").trim()});if(S.tread!==0&&!scen().ask)say(reply)}}
  }catch(e){TU.err=ERR[e.message]||ERR.net}
  TU.busy=false;saveTU();tutDraw()}
 function tutStart(id){TU={sc:id,msgs:[],hints:[],busy:false,left:TU.left,err:null};const s=scen();
  if(s.ask){TU.msgs.push({r:"ai",t:"Chào ní! Ní muốn hỏi gì về tiếng Anh cứ hỏi nhé, ví dụ: \"Khi nào dùng since, khi nào dùng for?\" hoặc \"look after và take care of khác gì nhau?\""});saveTU();return render()}
  saveTU();render();tutRun("chat")}
 function tutSend(v){v=String(v||"").trim();if(!v||TU.busy)return;try{speechSynthesis.cancel()}catch(e){}TU.msgs.push({r:"me",t:v});act(2);const i=$("#ti");if(i)i.value="";tutRun(scen().ask?"ask":"chat")}
-function bubble(m){if(m.r==="ai"){const s=scen(),vi=s&&s.ask;return`<div class="bb ai"><div class="bt">${vi?esc(m.t).replace(/\n/g,"<br>"):wrapWords(m.t)}</div>${vi?"":`<button class="mini sm" data-say="${esc(m.t)}" aria-label="Nghe">▶</button>`}</div>`}
+function bubble(m,i){if(m.r==="ai"){const s=scen(),vi=s&&s.ask;if(vi)return`<div class="bb ai"><div class="bt">${esc(m.t).replace(/\n/g,"<br>")}</div></div>`;return`<div class="bb ai"><div class="bt" data-vi="${esc(m.vi||"")}">${wrapWords(m.t)}</div>${m.showVi&&m.vi?`<div class="btv">${esc(m.vi)}</div>`:""}<div class="bact"><button class="mini sm" data-say="${esc(m.t)}" aria-label="Nghe">▶</button>${m.vi?`<button class="chip sm2" data-tvi="${i}">${m.showVi?"Ẩn dịch":"Dịch"}</button>`:""}</div></div>`}
  const c=m.c;return`<div class="bb me"><div class="bt">${esc(m.t)}</div>${c?c.ok?`<div class="fx2 ok">✓ Câu đúng và tự nhiên</div>`:`<div class="fx2"><b>Nên nói:</b> ${esc(c.fixed||"")} <button class="mini sm" data-say="${esc(c.fixed||"")}" aria-label="Nghe">▶</button>${c.explain?`<div class="note">${esc(c.explain)}</div>`:""}</div>`:""}</div>`}
 const KEY_GUIDE=`<div class="ex" style="margin-top:12px"><b>Cài khóa Gemini miễn phí (làm 1 lần, khoảng 5 phút)</b><ol class="u" style="margin-top:6px">
  <li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> (địa chỉ: aistudio.google.com/apikey), đăng nhập Google, bấm <b>Create API key</b> rồi copy khóa.</li>
@@ -1886,13 +1909,14 @@ $("#theme").addEventListener("click",()=>{S.theme=isDark()?"light":"dark";save()
 $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.page="vocab";render()}else{$("#vt").innerHTML=vTable();const v=$("#vq");if(v)v.value=q}});
 $("#main").addEventListener("input",e=>{if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
 $("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
-$("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl);return showWord(wd.textContent,r&&r.gloss)}
+$("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl),box=wd.closest(".bt,.re");return showWord(wd.textContent,r&&r.gloss,box?box.textContent.replace(/▶/g,"").trim():"",box?box.dataset.vi||"":"")}
  const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
  if(ds.ta!==undefined){if(answered)return;ordA.splice(+ds.ta,1);return ordDraw()}
  if(ds.tb!==undefined){if(answered)return;ordA.push(+ds.tb);return ordDraw()}
  if(ds.fexit){noFocus=true;sheetOpen=false;render();return scrollTo(0,0)}
  if(ds.sclose){sheetOpen=false;const y=scrollY;render();return scrollTo(0,y)}
  if(ds.acct){accTab=accTab===ds.acct&&SY.code?"":ds.acct;const y=scrollY;render();return scrollTo(0,y)}
+ if(ds.tvi!==undefined){const m=TU.msgs[+ds.tvi];if(m){m.showVi=!m.showVi;saveTU();const y=scrollY;render();scrollTo(0,y)}return}
  if(ds.tsc)return tutStart(ds.tsc);
  if(ds.rdtalk){if(!SY||!SY.code){toast("Cần đăng nhập để dùng gia sư");return go("settings")}S.page="tutor";save();lastPage=null;tutStart("rd:"+ds.rdtalk);return scrollTo(0,0)}
  if(ds.sw!==undefined){const w=TU.sum.words[+ds.sw];w.on=!w.on;saveTU();t.classList.toggle("on",w.on);return t.setAttribute("aria-pressed",w.on)}
