@@ -284,6 +284,37 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 .sw{text-align:left;border:1.5px solid var(--gb);background:var(--glass2);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:var(--ink);opacity:.6;transition:transform .16s cubic-bezier(.34,1.56,.64,1),opacity .2s}
 .sw.on{opacity:1;border-color:var(--acc);box-shadow:0 0 0 2px rgba(23,143,113,.2)}.sw b{font-size:16px}.sw span{font-size:14px}.sw small{font-size:12.5px;color:var(--mute)}.sw:active{transform:scale(.95)}
 .mform{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px}@media(max-width:760px){.mform{grid-template-columns:1fr}}
+.fbar{display:none}
+@media(max-width:760px){
+ .bar{transition:transform .3s ease}body.hidebar .bar{transform:translateY(-140%)}
+ body.focus .lhead,body.focus .keys{display:none}body.focus main{padding-bottom:300px}
+ body.focus .fbar{display:flex;align-items:center;gap:8px;margin-top:12px}
+ .fbar .ib{width:40px;height:40px;font-size:16px}
+ .fsum{flex:1;min-width:0;text-align:left;border:1px solid var(--gb);background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-radius:16px;padding:6px 12px;display:flex;flex-direction:column;line-height:1.25;color:var(--ink)}
+ .fsum b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fsum span{font-size:12px;color:var(--mute)}
+ .fprog{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mute);width:58px}
+ .fprog div{width:100%;height:7px;border-radius:9px;background:var(--glass2);overflow:hidden}.fprog i{display:block;height:100%;background:var(--accG)}
+ body.focus .stage{margin-top:10px}
+ .fc{padding:16px 16px 18px;min-height:0}.term{font-size:32px;margin:12px 0 2px}.ipa{font-size:15px}
+ .fc .spk{margin-top:8px}.fc .spk .btn{min-height:36px;padding:6px 14px;font-size:14px}
+ .opts{gap:8px;margin-top:14px}.opt{min-height:46px;padding:10px 14px}.opts.short{grid-template-columns:1fr 1fr}
+ .grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:14px}.grade button{min-height:52px;font-size:14px;padding:8px 2px}.grade small{font-size:11px}
+ .flip{padding-top:14px}.flip .btn{min-height:48px;font-size:16px}.back{margin-top:14px;padding-top:12px}.vi{font-size:20px}
+ .blank{font-size:20px;margin:12px 0 4px}.lsn{margin:14px 0 4px}.btn.big{min-height:50px;font-size:16px;padding:10px 18px}
+ .fbx{position:fixed;left:10px;right:10px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 74px);z-index:7;max-height:46vh;overflow:auto;padding:12px 14px 14px;border-radius:22px;background:light-dark(rgba(255,251,246,.95),rgba(30,25,22,.95));border:1.5px solid var(--gb);box-shadow:0 -10px 34px -12px rgba(40,25,10,.45)}
+ .fbx[data-st=ok]{border-color:var(--good)}.fbx[data-st=no]{border-color:var(--bad)}
+ .fbx .fb{margin-top:0}.fbx .ex{margin-top:8px;padding:10px 12px}.fbx .row{margin-top:10px}.fbx .row .btn.acc{flex:1;min-height:50px;font-size:17px}.fbx .score{font-size:32px}
+ .fbx.in{animation:sheetUp .45s cubic-bezier(.34,1.56,.64,1)}
+ .shbg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.38);border:0;padding:0}
+ .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:82vh;overflow:auto;padding:10px 16px calc(16px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:light-dark(rgba(255,251,246,.98),rgba(28,24,22,.98));box-shadow:0 -12px 40px -10px rgba(0,0,0,.4);animation:sheetUp .35s cubic-bezier(.22,1,.36,1)}
+ .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:2px auto 10px}.shh{display:block;font-size:17px;margin-bottom:10px}
+ .sheet .sk{margin:0 0 12px}.sheet main .chips,.sheet .chips{margin-inline:0;padding-inline:0}}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:0}}
+.af{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.acc1{display:flex;gap:12px;align-items:center}.acc1 b{display:block;font-size:17px}.av{width:48px;height:48px;border-radius:50%;background:var(--accG);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.dv{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.dv:last-child{border-bottom:0}
+.lnk{border:0;background:none;color:var(--acc);text-decoration:underline;padding:0;font:inherit;cursor:pointer}
+details summary{cursor:pointer;font-weight:600}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1169,7 +1200,7 @@ function vQuiz(listen){const P=pool();cur=P[Math.floor(Math.random()*P.length)];
  const head=listen?`<div class="term" style="font-size:24px">Nghe và chọn đúng từ</div><div class="spk">${spk(cur.en,"Nghe lại")}</div>`
   :`<div class="term">${esc(cur.en)}</div>${cur.ipa?`<div class="ipa">${esc(cur.ipa)}</div>`:""}<div class="spk">${spk(cur.en)}</div>`;
  return`<div class="fc"><div class="tag"><span><span class="bd k-${cur.deck}">${esc(DECKS[cur.deck].name)}</span> ${listen?"Nghe":"Chọn nghĩa đúng"}</span></div>${head}
- <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o.id}">${esc(o[key])}</button>`).join("")}</div><div id="fb"></div></div>`}
+ <div class="opts${opts.every(o=>String(o[key]).length<=22)?" short":""}">${opts.map(o=>`<button class="opt" data-o="${o.id}">${esc(o[key])}</button>`).join("")}</div><div id="fb"></div></div>`}
 function answer(btn){if(answered)return;answered=true;const ok=btn.dataset.o===cur.id;
  document.querySelectorAll(".opt").forEach(b=>{if(b.dataset.o===cur.id)b.classList.add("ok")});if(!ok){btn.classList.add("no");if(S.p[cur.id])S.p[cur.id].due=Date.now()}
  act(ok?5:1);say(cur.en);fxAns(btn,ok);
@@ -1315,11 +1346,11 @@ addEventListener("resize",()=>moveInd(false));
 const SB="https://jsrxziqqydiywstecmic.supabase.co",SBK="sb_publishable_iwFWSOgL9szKCyRecelG2w_Gu5KgeNM";
 const CODE_RE=/^AVK-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
 SY={code:null,at:0,st:"",busy:false,again:false};
-try{const r=JSON.parse(localStorage.getItem("avanki-en-sync")||"null");if(r&&CODE_RE.test(r.code)){SY.code=r.code;SY.at=r.at||0}}catch(e){}
-const saveSY=()=>{try{localStorage.setItem("avanki-en-sync",JSON.stringify({code:SY.code,at:SY.at}))}catch(e){}};
+try{const r=JSON.parse(localStorage.getItem("avanki-en-sync")||"null");if(r&&CODE_RE.test(r.code)){SY.code=r.code;SY.at=r.at||0;SY.user=r.user||null;SY.display=r.display||""}}catch(e){}
+const saveSY=()=>{try{localStorage.setItem("avanki-en-sync",JSON.stringify({code:SY.code,at:SY.at,user:SY.user||null,display:SY.display||""}))}catch(e){}};
 const payload=()=>({v:1,p:S.p,xp:S.xp,streak:S.streak,last:S.last,day:S.day,done:S.done,hist:S.hist||{},rd:S.rd||{},mine:S.mine||[]});
 async function rpc(fn,body){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(body)});
- if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();return t?JSON.parse(t):null}
+ if(!r.ok){let m="HTTP "+r.status;try{const j=await r.json();if(j&&j.message)m=j.message}catch(e){}throw new Error(m)}const t=await r.text();return t?JSON.parse(t):null}
 function mergeIn(R){if(!R||typeof R!=="object")return false;const before=JSON.stringify(payload());
  const P={...S.p};for(const id in R.p||{}){const a=P[id],b=R.p[id];if(!b)continue;P[id]=!a?b:((b.t||0)>(a.t||0)?b:a)}S.p=P;
  const D={...S.done};for(const k in R.done||{}){D[k]=D[k]==null?R.done[k]:Math.max(D[k],R.done[k])}S.done=D;
@@ -1334,24 +1365,15 @@ function mergeIn(R){if(!R||typeof R!=="object")return false;const before=JSON.st
 const stText=()=>SY.st==="busy"?"Đang đồng bộ…":SY.st==="err"?"Chưa đồng bộ được, có mạng lại app sẽ tự thử tiếp.":SY.at?"Đã đồng bộ lúc "+new Date(SY.at).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+new Date(SY.at).toLocaleDateString("vi-VN"):"Chưa đồng bộ lần nào.";
 function setSt(s){SY.st=s;const el=document.getElementById("syncSt");if(el)el.textContent=stText()}
 async function syncNow(){if(!SY.code)return;if(SY.busy){SY.again=true;return}SY.busy=true;setSt("busy");let changed=false;
- try{const r=await rpc("aes_pull",{p_code:SY.code});if(r&&r.data)changed=mergeIn(r.data);await rpc("aes_push",{p_code:SY.code,p_data:payload()});SY.at=Date.now();saveSY();setSt("ok")}
+ try{const r=await rpc("aes_pull",{p_code:SY.code});if(r&&r.data)changed=mergeIn(r.data);await rpc("aes_push",{p_code:SY.code,p_data:payload()});SY.at=Date.now();saveSY();setSt("ok");syncDevices()}
  catch(e){setSt("err")}finally{SY.busy=false;if(changed&&["today","vocab","learn","settings"].includes(S.page)&&(S.page!=="learn"||S.mode==="lessons")&&!les){const y=scrollY;render();scrollTo(0,y)}if(SY.again){SY.again=false;schedPush()}}}
 let pushT;function schedPush(){if(!SY||!SY.code)return;clearTimeout(pushT);pushT=setTimeout(syncNow,2500)}
 function genCode(){const A="23456789ABCDEFGHJKMNPQRSTUVWXYZ",b=new Uint32Array(12);crypto.getRandomValues(b);const s=[...b].map(x=>A[x%A.length]).join("");return`AVK-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`}
 function normCode(v){const s=String(v).toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/^AVK/,"");return s.length===12?`AVK-${s.slice(0,4)}-${s.slice(4,8)}-${s.slice(8)}`:""}
 async function syncCreate(){SY.code=genCode();SY.at=0;saveSY();render();await syncNow();toast(SY.st==="ok"?"Đã bật đồng bộ. Nhập mã này ở máy kia nhé":"Đã tạo mã, sẽ đồng bộ khi có mạng")}
 async function syncJoin(){const c=normCode(($("#sCode")||{}).value||"");if(!CODE_RE.test(c))return toast("Mã chưa đúng dạng AVK-XXXX-XXXX-XXXX");
- try{const r=await rpc("aes_pull",{p_code:c});if(!r||!r.data)return toast("Không tìm thấy mã này");SY.code=c;saveSY();mergeIn(r.data);await rpc("aes_push",{p_code:c,p_data:payload()});SY.at=Date.now();saveSY();SY.st="ok";render();toast("Đã kết nối, tiến độ hai máy đã gộp lại")}
+ try{const r=await rpc("aes_pull",{p_code:c});if(!r||!r.data)return toast("Không tìm thấy mã này");SY.code=c;saveSY();mergeIn(r.data);await rpc("aes_push",{p_code:c,p_data:payload()});SY.at=Date.now();saveSY();SY.st="ok";render();toast("Đã kết nối, tiến độ hai máy đã gộp lại");accRefresh();syncDevices()}
  catch(e){toast("Không kết nối được, ní kiểm tra mạng nhé")}}
-function vSync(){if(!SY.code)return`<section class="card"><div class="ch"><h2>Đồng bộ giữa các máy</h2></div><div class="pad">
- <p class="note" style="margin-top:0">Bật để điện thoại và máy tính dùng chung tiến độ, không cần đăng nhập. Máy đầu tiên bấm Tạo mã, máy còn lại nhập mã đó.</p>
- <button class="btn acc" id="sCreate">Tạo mã đồng bộ</button>
- <div class="row"><input class="inp" id="sCode" placeholder="Nhập mã từ máy khác, VD: AVK-7F3K-92QD-X4MP" autocomplete="off" autocapitalize="characters" style="flex:1 1 220px"><button class="btn" id="sJoin">Kết nối</button></div></div></section>`;
- return`<section class="card"><div class="ch"><h2>Đồng bộ giữa các máy</h2><span class="bd k-daily">Đang bật</span></div><div class="pad">
- <p class="note" style="margin:0">Mã đồng bộ của ní, nhập mã này ở máy khác:</p><div class="code">${esc(SY.code)}</div>
- <p class="note" id="syncSt" style="margin:0 0 6px">${esc(stText())}</p>
- <div class="row"><button class="btn acc" id="sNow">Đồng bộ ngay</button><button class="btn" id="sCopy">Sao chép mã</button><button class="btn" id="sOff">Tắt trên máy này</button></div>
- <p class="note" style="margin:12px 0 0">Giữ mã này cho riêng mình: ai có mã đều xem và sửa được tiến độ học.</p></div></section>`}
 addEventListener("online",syncNow);
 document.addEventListener("visibilitychange",()=>{if(SY.code&&(document.visibilityState==="visible"||pushT))syncNow()});
 
@@ -1621,7 +1643,7 @@ const KEY_GUIDE=`<div class="ex" style="margin-top:12px"><b>Cài khóa Gemini mi
  <li>Thêm secret mới: tên <code>GEMINI_API_KEY</code>, giá trị là khóa vừa copy, rồi bấm Save.</li>
  <li>Quay lại đây bấm <b>Thử lại</b>.</li></ol><p class="note" style="margin:6px 0 0">Khóa chỉ nằm trên Supabase, không nằm trong app.</p></div>`;
 function vTutor(){
- if(!SY||!SY.code)return head("","Gia sư AI","Trò chuyện với gia sư theo tình huống, có sửa lỗi và gợi ý")+`<div class="stage"><div class="fc"><div class="empty"><h2>Cần bật đồng bộ trước</h2><p class="note">Gia sư dùng mã đồng bộ để bảo vệ lượt miễn phí của ní, người lạ không xài ké được.</p><button class="btn acc" data-go="settings">Mở Cài đặt → Đồng bộ</button></div></div></div>`;
+ if(!SY||!SY.code)return head("","Gia sư AI","Trò chuyện với gia sư theo tình huống, có sửa lỗi và gợi ý")+`<div class="stage"><div class="fc"><div class="empty"><h2>Cần đăng nhập trước</h2><p class="note">Gia sư dùng tài khoản đồng bộ để bảo vệ lượt miễn phí của mỗi người, người lạ không xài ké được.</p><button class="btn acc" data-go="settings">Mở Cài đặt → Tài khoản</button></div></div></div>`;
  const s=scen();
  if(!s){let g="";return head("","Gia sư AI","Chọn tình huống, gia sư sẽ nhập vai và trò chuyện với ní")+
   `<section class="card pad tset"><div class="set" style="padding:0 0 12px;border:0"><b>Trình độ</b>${seg("tlv",[[1,"Cơ bản"],[2,"Trung bình"],[3,"Khá"]])}</div>
@@ -1667,6 +1689,57 @@ function vSum(){const s=TU.sum;if(!s)return"";
 function vMineForm(){return`<section class="card pad" style="margin-bottom:16px"><b>Thêm từ của tôi</b><p class="note" style="margin:2px 0 10px">Gặp từ mới ở đâu thì thêm vào đây để ôn theo lịch. Từ trong phần tổng kết của gia sư cũng được lưu vào bộ này.</p>
  <form class="mform" id="mform"><input class="inp" id="mEn" placeholder="Từ / cụm từ tiếng Anh" autocomplete="off"><input class="inp" id="mVi" placeholder="Nghĩa tiếng Việt" autocomplete="off"><input class="inp" id="mEx" placeholder="Câu ví dụ (không bắt buộc)" autocomplete="off"><button class="btn acc">Thêm</button></form></section>`}
 
+// ===== Tài khoản đồng bộ: tên đăng nhập + PIN =====
+const ACC_ERR={bad:"Sai tên đăng nhập hoặc PIN.",locked:"Nhập sai nhiều lần, tài khoản tạm khóa 10 phút.",taken:"Tên đăng nhập này đã có người dùng, chọn tên khác nhé.",code_has_user:"Mã này đã gắn với một tên đăng nhập.",bad_user:"Tên đăng nhập 3–24 ký tự, chỉ gồm chữ thường không dấu, số, dấu chấm hoặc gạch dưới.",bad_pin:"PIN phải đúng 6 chữ số.",no_code:"Chưa tạo được dữ liệu đồng bộ, thử lại nhé."};
+const accErr=e=>ACC_ERR[e&&e.message]||(String(e&&e.message).startsWith("HTTP")||e instanceof TypeError?"Không kết nối được, ní kiểm tra mạng nhé.":ACC_ERR[String(e.message).trim()]||"Có lỗi: "+e.message);
+function devId(){try{let d=localStorage.getItem("avanki-en-dev");if(!d){d=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("avanki-en-dev",d)}return d}catch(e){return""}}
+function devName(){const u=navigator.userAgent||"";return /iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?(/Mobile/.test(u)?"Điện thoại Android":"Máy tính bảng Android"):/Windows/.test(u)?"Máy tính Windows":/Mac/.test(u)?"Máy Mac":"Máy tính"}
+const LEARN_KEYS=["p","xp","streak","last","day","done","hist","rd","mine"];
+function applyRemote(R){const f=fresh();LEARN_KEYS.forEach(k=>{S[k]=R&&R[k]!=null?R[k]:f[k]});mineSync();DICT=null;try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}}
+function clearLocal(){const f=fresh();LEARN_KEYS.forEach(k=>S[k]=f[k]);mineSync();DICT=null;try{localStorage.setItem("avanki-en",JSON.stringify(S));localStorage.removeItem("avanki-en-tutor")}catch(e){}TU={sc:null,msgs:[],hints:[],busy:false,left:null,err:null}}
+let accTab="login",accBusy=false;
+async function accLogin(){const u=($("#aUser")||{}).value||"",p=($("#aPin")||{}).value||"";if(!u.trim()||!/^\d{6}$/.test(p))return toast("Nhập tên đăng nhập và PIN 6 số nhé");
+ if(accBusy)return;accBusy=true;try{const r=await rpc("aes_login",{p_user:u,p_pin:p});if(r&&r.error)throw new Error(r.error);
+  const sameUser=SY.user&&SY.user===r.user;const pr=await rpc("aes_pull",{p_code:r.code});
+  if(sameUser&&pr&&pr.data)mergeIn(pr.data);else applyRemote(pr&&pr.data);
+  SY.code=r.code;SY.user=r.user;SY.display=r.display||"";SY.at=Date.now();SY.st="ok";saveSY();await rpc("aes_push",{p_code:SY.code,p_data:payload()});
+  toast(`Đã đăng nhập: ${SY.display||SY.user}`);render();syncDevices()}catch(e){toast(accErr(e))}finally{accBusy=false}}
+async function accCreate(){const u=(($("#cUser")||{}).value||"").trim().toLowerCase(),d=(($("#cName")||{}).value||"").trim(),p=($("#cPin")||{}).value||"",p2=($("#cPin2")||{}).value||"";
+ if(!/^[a-z0-9_.]{3,24}$/.test(u))return toast(ACC_ERR.bad_user);if(!/^\d{6}$/.test(p))return toast(ACC_ERR.bad_pin);if(p!==p2)return toast("Hai lần nhập PIN chưa khớp");
+ if(accBusy)return;accBusy=true;try{if(!SY.code){SY.code=genCode();SY.at=0}await rpc("aes_push",{p_code:SY.code,p_data:payload()});
+  const r=await rpc("aes_register",{p_user:u,p_pin:p,p_code:SY.code,p_display:d});SY.user=r.user;SY.display=r.display;SY.at=Date.now();SY.st="ok";saveSY();
+  toast("Đã tạo tài khoản, máy khác chỉ cần đăng nhập bằng tên và PIN");render();syncDevices()}catch(e){toast(accErr(e));if(!SY.user){saveSY()}}finally{accBusy=false}}
+async function accAttach(){const u=(($("#cUser")||{}).value||"").trim().toLowerCase(),d=(($("#cName")||{}).value||"").trim(),p=($("#cPin")||{}).value||"",p2=($("#cPin2")||{}).value||"";
+ if(!/^[a-z0-9_.]{3,24}$/.test(u))return toast(ACC_ERR.bad_user);if(!/^\d{6}$/.test(p))return toast(ACC_ERR.bad_pin);if(p!==p2)return toast("Hai lần nhập PIN chưa khớp");
+ try{await rpc("aes_push",{p_code:SY.code,p_data:payload()});const r=await rpc("aes_register",{p_user:u,p_pin:p,p_code:SY.code,p_display:d});SY.user=r.user;SY.display=r.display;saveSY();toast("Đã gắn tên đăng nhập cho tiến độ hiện tại");render()}catch(e){toast(accErr(e))}}
+async function accPin(){const p=($("#nPin")||{}).value||"",p2=($("#nPin2")||{}).value||"";if(!/^\d{6}$/.test(p))return toast(ACC_ERR.bad_pin);if(p!==p2)return toast("Hai lần nhập PIN chưa khớp");
+ try{await rpc("aes_set_pin",{p_code:SY.code,p_pin:p});toast("Đã đổi PIN");accTab="";render()}catch(e){toast(accErr(e))}}
+async function accRename(){const d=(($("#nName")||{}).value||"").trim();try{await rpc("aes_set_display",{p_code:SY.code,p_display:d});SY.display=d;saveSY();toast("Đã đổi tên hiển thị");accTab="";render()}catch(e){toast(accErr(e))}}
+async function accRefresh(){if(!SY.code)return;try{const r=await rpc("aes_account",{p_code:SY.code});if(r&&r.user){const ch=r.user!==SY.user||r.display!==SY.display;SY.user=r.user;SY.display=r.display||"";saveSY();if(ch&&S.page==="settings")render()}}catch(e){}}
+async function syncDevices(){if(!SY.code)return;try{SY.devs=await rpc("aes_devices",{p_code:SY.code,p_device:devId(),p_name:devName()});const el=document.getElementById("devs");if(el)el.innerHTML=devList()}catch(e){}}
+const ago=t=>{const s=(Date.now()-new Date(t))/1000;return s<90?"vừa xong":s<3600?Math.round(s/60)+" phút trước":s<86400?Math.round(s/3600)+" giờ trước":Math.round(s/86400)+" ngày trước"};
+const devList=()=>(SY.devs||[]).length?(SY.devs||[]).map(d=>`<div class="dv"><span>${esc(d.name||"Thiết bị")}${d.device===devId()?" <b class=\"bd k-daily\">máy này</b>":""}</span><span class="note">${esc(ago(d.last))}</span></div>`).join(""):`<p class="note" style="margin:0">Đang tải…</p>`;
+function vSync(){
+ if(!SY.code){const L=accTab!=="create"&&accTab!=="code";
+  return`<section class="card"><div class="ch"><h2>Tài khoản đồng bộ</h2></div><div class="pad">
+  <p class="note" style="margin-top:0">Đăng nhập để dùng chung tiến độ trên nhiều máy và dùng Gia sư AI. Mỗi người một tài khoản riêng.</p>
+  <div class="chips" style="margin-bottom:12px"><button class="chip" data-acct="login" aria-pressed="${L}">Đăng nhập</button><button class="chip" data-acct="create" aria-pressed="${accTab==="create"}">Tạo tài khoản</button><button class="chip" data-acct="code" aria-pressed="${accTab==="code"}">Dùng mã AVK</button></div>
+  ${L?`<form class="af" id="fLogin"><input class="inp" id="aUser" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off" spellcheck="false"><input class="inp" id="aPin" placeholder="PIN 6 số" inputmode="numeric" maxlength="6" type="password" autocomplete="current-password"><button class="btn acc">Đăng nhập</button></form>`
+  :accTab==="create"?`<form class="af" id="fCreate"><input class="inp" id="cUser" placeholder="Tên đăng nhập (vd: duc188)" autocapitalize="off" spellcheck="false" autocomplete="username"><input class="inp" id="cName" placeholder="Tên hiển thị (vd: Đức)"><input class="inp" id="cPin" placeholder="PIN 6 số" inputmode="numeric" maxlength="6" type="password" autocomplete="new-password"><input class="inp" id="cPin2" placeholder="Nhập lại PIN" inputmode="numeric" maxlength="6" type="password" autocomplete="new-password"><button class="btn acc">Tạo tài khoản</button></form><p class="note" style="margin:8px 0 0">Tiến độ đang có trên máy này sẽ được lưu vào tài khoản mới.</p>`
+  :`<div class="row" style="margin-top:0"><input class="inp" id="sCode" placeholder="Nhập mã AVK-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" style="flex:1 1 220px"><button class="btn" id="sJoin">Kết nối</button></div><p class="note" style="margin:8px 0 0">Hoặc <button class="lnk" id="sCreate">tạo mã mới không cần tài khoản</button>.</p>`}
+  </div></section>`}
+ const nm=SY.display||SY.user;
+ return`<section class="card"><div class="ch"><h2>Tài khoản đồng bộ</h2><span class="bd k-daily">Đang bật</span></div><div class="pad">
+ <div class="acc1"><div class="av">${esc((nm||"A").trim()[0]||"A").toUpperCase()}</div><div>${SY.user?`<b>${esc(SY.display||SY.user)}</b><span class="note">@${esc(SY.user)}</span>`:`<b>Chưa gắn tên đăng nhập</b><span class="note">Đang đồng bộ bằng mã</span>`}</div></div>
+ <p class="note" id="syncSt" style="margin:10px 0 6px">${esc(stText())}</p>
+ <div class="row" style="margin-top:6px"><button class="btn acc" id="sNow">Đồng bộ ngay</button>${SY.user?`<button class="btn" data-acct="pin">Đổi PIN</button><button class="btn" data-acct="name">Đổi tên</button>`:`<button class="btn" data-acct="attach">Gắn tên đăng nhập</button>`}<button class="btn" id="sOff">Đăng xuất</button></div>
+ ${accTab==="attach"&&!SY.user?`<form class="af" id="fAttach" style="margin-top:12px"><input class="inp" id="cUser" placeholder="Tên đăng nhập (vd: duc188)" autocapitalize="off" spellcheck="false"><input class="inp" id="cName" placeholder="Tên hiển thị (vd: Đức)"><input class="inp" id="cPin" placeholder="PIN 6 số" inputmode="numeric" maxlength="6" type="password"><input class="inp" id="cPin2" placeholder="Nhập lại PIN" inputmode="numeric" maxlength="6" type="password"><button class="btn acc">Gắn vào tiến độ này</button></form>`:""}
+ ${accTab==="pin"&&SY.user?`<form class="af" id="fPin" style="margin-top:12px"><input class="inp" id="nPin" placeholder="PIN mới 6 số" inputmode="numeric" maxlength="6" type="password"><input class="inp" id="nPin2" placeholder="Nhập lại PIN mới" inputmode="numeric" maxlength="6" type="password"><button class="btn acc">Lưu PIN</button></form>`:""}
+ ${accTab==="name"&&SY.user?`<form class="af" id="fName" style="margin-top:12px"><input class="inp" id="nName" value="${esc(SY.display||"")}" placeholder="Tên hiển thị"><button class="btn acc">Lưu tên</button></form>`:""}
+ <h3 class="h" style="font-size:15px;margin:16px 0 6px">Các máy đang đồng bộ</h3><div id="devs">${devList()}</div>
+ <details class="note" style="margin-top:12px"><summary>Mã dự phòng (dùng khi quên PIN)</summary><div class="code">${esc(SY.code)}</div><button class="btn" id="sCopy">Sao chép mã</button></details>
+ <p class="note" style="margin:10px 0 0">Đăng xuất sẽ xóa tiến độ trên máy này (tiến độ vẫn nằm an toàn trong tài khoản), để người khác đăng nhập không bị lẫn.</p></div></section>`}
+
 // pages
 const head=(sm,t,sub,acts)=>`<div class="hd"><div>${sm?`<small>${sm}</small>`:""}<h1>${t}</h1><p>${sub}</p></div>${acts?`<div class="acts">${acts}</div>`:""}</div>`;
 const GROUPS=[["work","Công việc",["base","daily","office","meet","claim","irr","work","jobs"]],["life","Đời sống",["routine","family","feel","weather","time"]],["out","Ra ngoài",["shop","food","trans","travel"]],["hf","Sức khỏe & tài chính",["hosp","health","bank"]],["mine","Của tôi",["mine"]]];
@@ -1701,7 +1774,7 @@ function vToday(){const d=new Date(),T=tasks(),due=ALL.filter(isDue).length,cnt=
  const days=[...Array(7)].map((_,i)=>{const x=new Date(Date.now()-(6-i)*DAY),k=ymd(x);return{k,l:["CN","T2","T3","T4","T5","T6","T7"][x.getDay()],v:H[k]||0}});
  const mx=Math.max(10,...days.map(x=>x.v)),wk=days.reduce((s,x)=>s+x.v,0);
  const ic=p=>`<span class="ico"><svg class="i" viewBox="0 0 24 24">${p}</svg></span>`;
- return head(date,greet(d.getHours()),`Có <b>${due}</b> thẻ cần ôn và <b>${nLeft}</b> thẻ mới đang chờ ní`)+
+ return head(date,greet(d.getHours())+(SY&&SY.display?", "+esc(SY.display):""),`Có <b>${due}</b> thẻ cần ôn và <b>${nLeft}</b> thẻ mới đang chờ ní`)+
  `<div class="bento">
  <section class="card hero"><div class="lab">Thẻ cần ôn hôm nay ${ic('<path d="M4 7h16M4 12h10M4 17h7"/>')}</div>
   <div class="big"><span data-count="${due}">${due}</span><small> thẻ</small></div><div class="sub"><span class="up">+${nLeft} mới</span>mục tiêu hôm nay ${gn}/${S.goal} lượt</div>
@@ -1738,15 +1811,30 @@ function setSkill(k){S.skill=k;S.skm=S.skm||{};const sk=skillOf();if(sk[3].lengt
 function vLearn(){const sk=skillOf(),m=S.mode,ld=LESSONS.filter(l=>S.done[l.id]!=null).length;
  const tabs=`<div class="sk" role="tablist">${SKILLS.map(([k,n,ic,ms])=>`<button role="tab" data-sk="${k}" aria-selected="${k===sk[0]}"><svg class="i" viewBox="0 0 24 24">${ic}</svg>${n}${ms.length?"":`<span class="soon">Sắp có</span>`}</button>`).join("")}</div>`;
  const sub=sk[0]==="grammar"?`${SKILL_SUB.grammar} · <b>${ld}</b>/${LESSONS.length} bài đã xong`:SKILL_SUB[sk[0]];
- let h=head("","Học",sub)+tabs;
+ let h=head("","Học",sub)+tabs;const tabs0=tabs;
  if(!sk[3].length)return h+`<div class="stage"><div class="fc"><div class="empty"><h2>Phần ${esc(sk[1])} sắp có</h2><p class="note">Sẽ có: ${sk[4].map(esc).join(" · ")}.</p><p class="note">Trong lúc chờ, ní luyện các tab khác nhé.</p></div></div></div>`;
  h+=`<div class="chips">${sk[3].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}${sk[4].map(n=>`<button class="chip" disabled>${esc(n)} · sắp có</button>`).join("")}</div>`;
  if(m==="lessons")return h+`<div style="margin-top:16px">${vLesson()}</div>`;
  if(m==="read")return h+vRead();
  if(m==="shadow")return h+vShadow();
+ const mc=`<div class="chips">${sk[3].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}</div>`;
+ const dc=m==="conj"?"":`<div style="margin-top:10px">${deckChips()}</div>`;
+ const wrap=st=>`<div class="lhead">${h}${dc}</div>${fbar(sk)}${sheetOpen?`<button class="shbg" data-sclose="1" aria-label="Đóng"></button><div class="sheet"><div class="grab"></div><b class="shh">Đổi cách luyện</b>${tabs}${mc}${dc}<button class="btn acc" data-sclose="1" style="width:100%;margin-top:14px">Xong</button></div>`:""}<div class="stage">${st}</div><div id="fbx" class="fbx" hidden></div>`;
  {const P=pool(),need=["quiz","listen","lcomp"].includes(m)?4:["srs","fill","speak"].includes(m)?1:0;
-  if(P.length<need)return h+`<div style="margin-top:10px">${deckChips()}</div><div class="stage"><div class="fc"><div class="empty"><h2>${P.length?"Bộ này cần ít nhất 4 từ":"Bộ này chưa có từ nào"}</h2><p class="note">${S.deck==="mine"?"Thêm từ ở trang Tra từ → nhóm Của tôi, hoặc lưu từ trong phần Tổng kết của gia sư.":"Chọn bộ khác để luyện nhé."}</p></div></div></div>`}
- return h+`${m==="conj"?"":`<div style="margin-top:10px">${deckChips()}</div>`}<div class="stage">${m==="srs"?vSrs():m==="quiz"?vQuiz(false):m==="listen"?vQuiz(true):m==="fill"?vFill():m==="conj"?vConj():m==="dict"?vDict():m==="lcomp"?vLcomp():m==="order"?vOrder():m==="trans"?vTrans():vSpeak()}</div>`}
+  if(P.length<need)return wrap(`<div class="fc"><div class="empty"><h2>${P.length?"Bộ này cần ít nhất 4 từ":"Bộ này chưa có từ nào"}</h2><p class="note">${S.deck==="mine"?"Thêm từ ở trang Tra từ → nhóm Của tôi, hoặc lưu từ trong phần Tổng kết của gia sư.":"Chọn bộ khác để luyện nhé."}</p></div></div>`)}
+ return wrap(m==="srs"?vSrs():m==="quiz"?vQuiz(false):m==="listen"?vQuiz(true):m==="fill"?vFill():m==="conj"?vConj():m==="dict"?vDict():m==="lcomp"?vLcomp():m==="order"?vOrder():m==="trans"?vTrans():vSpeak())}
+// ===== Chế độ tập trung trên điện thoại =====
+const FOCUS_MODES=["srs","quiz","listen","fill","conj","dict","lcomp","order","trans","speak"];
+let noFocus=false,sheetOpen=false,lastY=0;
+const mq760=matchMedia("(max-width:760px)");
+const isFocus=()=>mq760.matches&&S.page==="learn"&&FOCUS_MODES.includes(S.mode)&&!noFocus;
+function fbar(sk){const mn=(sk[3].find(x=>x[0]===S.mode)||["",""])[1],dn=S.mode==="conj"?"Bất quy tắc":S.deck==="all"?"Tất cả bộ":(DECKS[S.deck]||{name:""}).name,gn=Math.min(S.day.n,S.goal);
+ return`<div class="fbar"><button class="ib" data-fexit="1" aria-label="Hiện lại các lựa chọn">✕</button><button class="fsum" id="fOpen"><b>${esc(sk[1])} · ${esc(mn)}</b><span>${esc(dn)} · đổi ▾</span></button><div class="fprog" title="Mục tiêu hôm nay"><div><i style="width:${gn/S.goal*100}%"></i></div><span>${gn}/${S.goal}</span></div></div>`}
+new MutationObserver(()=>{if(!document.body.classList.contains("focus"))return;const fb=document.getElementById("fb"),x=document.getElementById("fbx");
+ if(fb&&x&&fb.childNodes.length){x.replaceChildren(...fb.childNodes);x.dataset.st=x.querySelector(".fb.no")?"no":x.querySelector(".fb.ok")?"ok":"";x.hidden=false;x.classList.remove("in");void x.offsetWidth;x.classList.add("in")}}).observe(document.getElementById("main"),{childList:true,subtree:true});
+addEventListener("scroll",()=>{const y=scrollY;if(!mq760.matches){document.body.classList.remove("hidebar");lastY=y;return}
+ if(y>lastY+6&&y>80)document.body.classList.add("hidebar");else if(y<lastY-6||y<40)document.body.classList.remove("hidebar");lastY=y},{passive:true});
+try{mq760.addEventListener("change",()=>render())}catch(e){}
 let q="";
 function vTable(){const P=pool().filter(c=>!q||norm(c.en+" "+c.vi+" "+c.ex).includes(norm(q))),nm=["Chưa học","Đang học","Đã thuộc"];
  if(!P.length)return`<div class="emp"><b>Không tìm thấy từ nào</b>Thử gõ từ khác hoặc chọn "Tất cả".</div>`;
@@ -1759,8 +1847,8 @@ function vVocab(){const mast=ALL.filter(c=>status(c.id)===2).length;
  ${curGrp()==="mine"?vMineForm():""}<section class="card"><div class="ch" style="display:grid;gap:12px"><input class="inp" id="vq" value="${esc(q)}" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt hoặc câu ví dụ" autocomplete="off">${deckChips()}</div><div id="vt">${vTable()}</div></section>`}
 const seg=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>`<button class="chip" data-set="${k}:${v}" aria-pressed="${S[k]==v}">${l}</button>`).join("")}</div>`;
 let deferred=null;
-function vSettings(){return head("","Cài đặt","Tùy chỉnh giao diện, việc học và sao lưu tiến độ")+
- `<div class="sg"><section class="card"><div class="ch"><h2>Giao diện và việc học</h2></div>
+function vSettings(){return head("","Cài đặt","Tài khoản, giao diện, việc học và sao lưu tiến độ")+
+ `<div class="sg">${vSync()}<section class="card"><div class="ch"><h2>Giao diện và việc học</h2></div>
  <div class="set"><b>Giao diện</b>${seg("theme",[["auto","Tự động theo máy"],["light","Sáng"],["dark","Tối"]])}</div>
  <div class="set"><b>Mục tiêu mỗi ngày</b>${seg("goal",[[10,"10 lượt"],[20,"20 lượt"],[30,"30 lượt"]])}</div>
  <div class="set"><b>Thẻ mới mỗi ngày</b>${seg("newPer",[[10,"10 thẻ"],[15,"15 thẻ"],[20,"20 thẻ"]])}</div>
@@ -1771,12 +1859,13 @@ function vSettings(){return head("","Cài đặt","Tùy chỉnh giao diện, vi�
  <textarea id="bk" placeholder="Dán mã sao lưu vào đây"></textarea>
  <div class="row"><button class="btn acc" id="bCopy">Sao chép mã</button><button class="btn" id="bLoad">Khôi phục</button><button class="btn" id="bReset">Học lại từ đầu</button></div></div>
  <div class="set" style="border-top:1px solid var(--line)"><b>Cài app vào máy</b><p class="note" style="margin:0 0 10px">iPhone: mở bằng Safari, bấm Chia sẻ rồi chọn Thêm vào MH chính. Android và máy tính: bấm nút bên dưới hoặc vào menu trình duyệt.</p>
- <button class="btn" id="bInstall" ${deferred?"":"disabled"}>${deferred?"Cài Avanki English":"Đã cài hoặc chưa sẵn sàng"}</button></div></section>${vSync()}</div>`}
+ <button class="btn" id="bInstall" ${deferred?"":"disabled"}>${deferred?"Cài Avanki English":"Đã cài hoặc chưa sẵn sàng"}</button></div></section></div>`}
 
 function render(){
+ document.body.classList.toggle("focus",isFocus());
  if(tutRec&&S.page!=="tutor"){tutRec._cancel=true;try{tutRec.stop()}catch(e){}}
  const entering=S.page!==lastPage;
- const hr=new Date().getHours();$("#hi").textContent=hr<11?"Chào buổi sáng":hr<13?"Chào buổi trưa":hr<18?"Chào buổi chiều":"Chào buổi tối";
+ const hr=new Date().getHours();$("#hi").textContent=(hr<11?"Chào buổi sáng":hr<13?"Chào buổi trưa":hr<18?"Chào buổi chiều":"Chào buổi tối")+(SY&&SY.display?", "+SY.display:"");
  if(listening&&rec){rec._dead=true;try{rec.abort()}catch(e){}listening=false}
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.page===S.page));
  const p=S.page;$("#main").innerHTML=p==="learn"?vLearn():p==="tutor"?vTutor():p==="vocab"?vVocab():p==="settings"?vSettings():vToday();
@@ -1788,21 +1877,24 @@ function render(){
 function go(s){const a=s.split(":");
  if(a[0]==="lesson")return openLes(a[1]);
  if(a[0]==="read")return openRd(a[1]);
- if(a[0]==="practice"){S.page="learn";S.mode=a[1];S.skill=MODE_SKILL[a[1]]||"vocab";S.skm=S.skm||{};S.skm[S.skill]=a[1];if(a[2])S.deck=a[2]}else if(a[0]==="learn"){S.page="learn";S.skill="grammar";S.mode="lessons";les=null}else S.page=a[0]
+ if(a[0]==="practice"){noFocus=false;sheetOpen=false;S.page="learn";S.mode=a[1];S.skill=MODE_SKILL[a[1]]||"vocab";S.skm=S.skm||{};S.skm[S.skill]=a[1];if(a[2])S.deck=a[2]}else if(a[0]==="learn"){S.page="learn";S.skill="grammar";S.mode="lessons";les=null}else S.page=a[0]
  flipped=false;save();render();scrollTo(0,0)}
 
-$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.page==="learn")les=null;S.page=b.dataset.page;flipped=false;save();render();scrollTo(0,0)});
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.page==="learn"){noFocus=true;sheetOpen=false}if(b.dataset.page==="learn")les=null;S.page=b.dataset.page;flipped=false;save();render();scrollTo(0,0)});
 document.querySelector(".brand").addEventListener("click",()=>go("today"));
 $("#theme").addEventListener("click",()=>{S.theme=isDark()?"light":"dark";save();applyTheme();if(S.page==="settings")render()});
 $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.page="vocab";render()}else{$("#vt").innerHTML=vTable();const v=$("#vq");if(v)v.value=q}});
 $("#main").addEventListener("input",e=>{if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
-$("#main").addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
+$("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
 $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl);return showWord(wd.textContent,r&&r.gloss)}
  const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
  if(ds.ta!==undefined){if(answered)return;ordA.splice(+ds.ta,1);return ordDraw()}
  if(ds.tb!==undefined){if(answered)return;ordA.push(+ds.tb);return ordDraw()}
+ if(ds.fexit){noFocus=true;sheetOpen=false;render();return scrollTo(0,0)}
+ if(ds.sclose){sheetOpen=false;const y=scrollY;render();return scrollTo(0,y)}
+ if(ds.acct){accTab=accTab===ds.acct&&SY.code?"":ds.acct;const y=scrollY;render();return scrollTo(0,y)}
  if(ds.tsc)return tutStart(ds.tsc);
- if(ds.rdtalk){if(!SY||!SY.code){toast("Cần bật đồng bộ để dùng gia sư");return go("settings")}S.page="tutor";save();lastPage=null;tutStart("rd:"+ds.rdtalk);return scrollTo(0,0)}
+ if(ds.rdtalk){if(!SY||!SY.code){toast("Cần đăng nhập để dùng gia sư");return go("settings")}S.page="tutor";save();lastPage=null;tutStart("rd:"+ds.rdtalk);return scrollTo(0,0)}
  if(ds.sw!==undefined){const w=TU.sum.words[+ds.sw];w.on=!w.on;saveTU();t.classList.toggle("on",w.on);return t.setAttribute("aria-pressed",w.on)}
  if(ds.delmine){if(!t.dataset.armed){t.dataset.armed="1";t.textContent="Xóa?";return setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="✕"}},2500)}delMine(ds.delmine);toast("Đã xóa từ");return render()}
  if(ds.tback){TU.sc=null;TU.err=null;TU.hints=[];saveTU();lastPage=null;render();return scrollTo(0,0)}
@@ -1815,10 +1907,10 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
  if(t.classList.contains("chip")){const key=Object.entries(ds).map(([k,v])=>`[data-${k}="${v}"]`).join("");setTimeout(()=>{const n=document.querySelector("#main "+key);n&&n.classList.add("pop")},0)}
  if(ds.say!==undefined)return say(ds.say,!!ds.slow);
  if(ds.go)return go(ds.go);
- if(ds.d){S.deck=ds.d;flipped=false;save();if(S.page==="vocab"){document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.deck));$("#vt").innerHTML=vTable();return}return render()}
+ if(ds.d){noFocus=false;sheetOpen=false;S.deck=ds.d;flipped=false;save();if(S.page==="vocab"){document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.deck));$("#vt").innerHTML=vTable();return}return render()}
  if(ds.gr){S.grp=ds.gr;const ks=GROUPS.find(g=>g[0]===ds.gr)[2];if(S.deck!=="all"&&!ks.includes(S.deck))S.deck=ks[0];flipped=false;save();return render()}
- if(ds.sk){setSkill(ds.sk);save();lastPage=null;return render()}
- if(ds.m){S.skm=S.skm||{};S.skm[S.skill||MODE_SKILL[ds.m]]=ds.m;if(MODE_SKILL[ds.m])S.skill=MODE_SKILL[ds.m];if(ds.m==="lessons")les=null;S.mode=ds.m;flipped=false;save();return render()}
+ if(ds.sk){noFocus=false;sheetOpen=false;setSkill(ds.sk);save();lastPage=null;return render()}
+ if(ds.m){noFocus=false;sheetOpen=false;S.skm=S.skm||{};S.skm[S.skill||MODE_SKILL[ds.m]]=ds.m;if(MODE_SKILL[ds.m])S.skill=MODE_SKILL[ds.m];if(ds.m==="lessons")les=null;S.mode=ds.m;flipped=false;save();return render()}
  if(ds.f){tf=ds.f;return render()}
  if(ds.set){const[k,v]=ds.set.split(":");S[k]=isNaN(+v)?v:+v;save();if(k==="theme")applyTheme();return render()}
  if(ds.les)return openLes(ds.les);
@@ -1829,6 +1921,7 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
  if(ds.g)return animGrade(+ds.g,t);
  if(ds.o)return answer(t);
  switch(t.id){
+  case"fOpen":{sheetOpen=true;const y=scrollY;render();return scrollTo(0,y)}
   case"tSum":return tutSummary();
   case"tSave":{const n=addMine(TU.sum.words.filter(w=>w.on));TU.sum.saved=true;saveTU();toast(n?`Đã thêm ${n} từ vào "Từ của tôi"`:"Các từ này đã có trong bộ rồi");return tutDraw()}
   case"tRestart":return tutStart(TU.sc);
@@ -1847,7 +1940,7 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
   case"sJoin":return syncJoin();
   case"sNow":return syncNow();
   case"sCopy":try{navigator.clipboard.writeText(SY.code).then(()=>toast("Đã sao chép mã"),()=>toast(SY.code))}catch(e){toast(SY.code)}return;
-  case"sOff":if(t.dataset.armed){SY.code=null;SY.at=0;saveSY();render();toast("Đã tắt đồng bộ trên máy này")}else{t.dataset.armed="1";t.textContent="Bấm lần nữa để tắt";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="Tắt trên máy này"}},3000)}return;
+  case"sOff":if(t.dataset.armed){const was=SY.user;SY.code=null;SY.at=0;SY.user=null;SY.display="";SY.devs=null;saveSY();if(was)clearLocal();accTab="login";render();toast("Đã đăng xuất trên máy này")}else{t.dataset.armed="1";t.textContent="Bấm lần nữa để đăng xuất";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="Đăng xuất"}},3000)}return;
   case"mic":return startMic();
   case"flip":return animFlip();
   case"next":render();return cardIn();
@@ -1865,7 +1958,7 @@ document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagNam
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(S.page==="settings")render()});
 addEventListener("appinstalled",()=>{deferred=null;toast("Đã cài Avanki English vào máy")});
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-applyTheme();render();syncNow();
+applyTheme();render();syncNow();if(SY.code){accRefresh();syncDevices()}
 }
 </script>
 </body>
