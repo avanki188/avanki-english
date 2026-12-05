@@ -146,6 +146,11 @@ main{max-width:1240px;margin:0 auto;padding:0 max(2.5vw,12px) 120px}
 .opt.ok{background:var(--goodS);border-color:var(--good)}.opt.no{background:var(--badS);border-color:var(--bad)}
 .fb{margin-top:14px;font-weight:700}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
 .blank{font-size:clamp(20px,3.6vw,26px);font-weight:600;line-height:1.4;margin:20px 0 6px}
+.bi{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:3px solid var(--acc);border-radius:0;padding:0 .2em;margin:0 .1em;text-align:center;min-width:4ch;max-width:100%;outline:none;transition:border-color .2s,background .2s,width .15s;vertical-align:baseline}
+.bi::placeholder{color:var(--mute);opacity:.7;letter-spacing:.08em}
+.bi:focus{background:light-dark(rgba(20,150,120,.08),rgba(60,200,170,.1));border-radius:8px 8px 0 0}
+.bi.ok{color:var(--good);border-color:var(--good)}.bi.no{color:#d0563b;border-color:#d0563b;text-decoration:line-through}
+.ffi .row{margin-top:14px}.hintx{color:var(--acc);font-weight:600;margin:4px 0 0}
 .blank u{text-decoration:none;border-bottom:3px solid var(--acc);padding:0 .6em}
 .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .row input{flex:1 1 200px;border:1px solid var(--gb);background:var(--glass2);border-radius:999px;padding:10px 16px;min-height:48px;font-size:17px}
@@ -1409,14 +1414,18 @@ function answer(btn){if(answered)return;answered=true;const ok=btn.dataset.o===c
 
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
+const blankIn=(n,ph)=>`<input id="fi" class="bi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Điền vào chỗ trống" placeholder="${esc(ph||"_".repeat(n))}" style="width:${Math.max(n,4)+1}ch" data-w="${Math.max(n,4)+1}">`;
+function biGrow(i){const w=Math.max(+i.dataset.w||5,(i.value||i.placeholder).length+1);i.style.width=Math.min(w,28)+"ch"}
+function biDone(ok){const i=$("#fi");if(!i)return;i.readOnly=true;i.classList.add(ok?"ok":"no");biGrow(i)}
 function vFill(){const P=pool().filter(c=>c.ex.toLowerCase().includes(c.en.toLowerCase().replace(/[.?!,]$/,""))&&norm(c.ex)!==norm(c.en));
  if(!P.length)return`<div class="fc"><div class="empty"><h2>Bộ này chưa có câu điền từ</h2></div></div>`;
  cur=P[Math.floor(Math.random()*P.length)];answered=false;const t=cur.en.replace(/[.?!,]$/,"");
- const s=esc(cur.ex).replace(new RegExp(reEsc(esc(t)),"i"),"<u>&nbsp;"+"_".repeat(Math.min(t.length,14))+"&nbsp;</u>");
- return`<div class="fc"><div class="tag"><span><span class="bd k-${cur.deck}">${esc(DECKS[cur.deck].name)}</span> Điền từ còn thiếu</span></div><div class="blank">${s}</div><p class="note">${esc(cur.exv)}</p>
- <form class="row" id="ff"><input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ / cụm từ tiếng Anh"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="hint">Gợi ý</button></form><div id="fb"></div></div>`}
+ const s=esc(cur.ex).replace(new RegExp(reEsc(esc(t)),"i"),"\u0000");
+ return`<div class="fc"><div class="tag"><span><span class="bd k-${cur.deck}">${esc(DECKS[cur.deck].name)}</span> Điền từ còn thiếu</span></div>
+ <form id="ff" class="ffi"><div class="blank">${s.replace("\u0000",blankIn(Math.min(t.length,14)))}</div><p class="note">${esc(cur.exv)}</p><p class="note hintx" id="hintx" hidden></p>
+ <div class="row"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="hint">Gợi ý</button></div></form><div id="fb"></div></div>`}
 function checkFill(){if(answered)return;const t=cur.en.replace(/[.?!,]$/,""),v=$("#fi").value;if(!v.trim())return;
- answered=true;const ok=norm(v)===norm(t);act(ok?8:1);fxFill(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
+ answered=true;const ok=norm(v)===norm(t);act(ok?8:1);fxFill(ok);biDone(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
  $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(t)}</p><p class="note">${esc(cur.en)} = ${esc(cur.vi)}</p><div class="row"><button class="btn acc" id="next">Câu tiếp</button></div>`}
 
 // speaking
@@ -1439,14 +1448,14 @@ function vSpeak(){const P0=pool().filter(c=>c.ex),P=P0.length?P0:ALL;cur=P[Math.
 // Chia động từ (gõ V2 / V3)
 function vConj(){const P=ALL.filter(c=>c.deck==="irr");cur=P[Math.floor(Math.random()*P.length)];answered=false;
  const alts=(cur.f===2?cur.v2:cur.v3).split("/"),hit=alts.find(a=>new RegExp("\\b"+reEsc(a)+"\\b","i").test(cur.ex))||alts[0];
- const s=esc(cur.ex).replace(new RegExp("\\b"+reEsc(esc(hit))+"\\b","i"),"<u>&nbsp;"+"_".repeat(Math.min(hit.length+2,12))+"&nbsp;</u>");
+ const s=esc(cur.ex).replace(new RegExp("\\b"+reEsc(esc(hit))+"\\b","i"),"\u0000");
  return`<div class="fc"><div class="tag"><span><span class="bd k-irr">Bất quy tắc</span> Chia động từ</span><span>${esc(cur.ipa)}</span></div>
  <p class="cj">Điền <b>${cur.f===2?"V2 · quá khứ đơn":"V3 · quá khứ phân từ"}</b> của <b class="v1">${esc(cur.v1)}</b> <span class="note">(${esc(cur.vi)})</span></p>
- <div class="blank">${s}</div><p class="note">${esc(cur.exv)}</p>
- <form class="row" id="ff"><input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ dạng đúng của ${esc(cur.v1)}"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="chint">Gợi ý</button></form><div id="fb"></div></div>
+ <form id="ff" class="ffi"><div class="blank">${s.replace("\u0000",blankIn(Math.min(hit.length+2,12)))}</div><p class="note">${esc(cur.exv)}</p><p class="note hintx" id="hintx" hidden></p>
+ <div class="row"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="chint">Gợi ý</button></div></form><div id="fb"></div></div>
  <p class="keys">Mẹo: V2 dùng cho quá khứ đơn (yesterday, last week…), V3 đi sau have/has hoặc was/were/been.</p>`}
 function checkConj(){if(answered)return;const v=$("#fi").value;if(!v.trim())return;answered=true;
- const alts=(cur.f===2?cur.v2:cur.v3).split("/"),ok=alts.some(a=>norm(a)===norm(v));act(ok?8:1);fxFill(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
+ const alts=(cur.f===2?cur.v2:cur.v3).split("/"),ok=alts.some(a=>norm(a)===norm(v));act(ok?8:1);fxFill(ok);biDone(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
  $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(alts.join(" hoặc "))}</p>
  <div class="ex"><p class="e">${esc(cur.v1)} – ${esc(cur.v2)} – ${esc(cur.v3)} <span class="bd k-irr">${esc(cur.ipa)}</span></p><p class="v">${esc(cur.vi)}</p><div class="spk">${spk(cur.en,"Nghe 3 dạng")}</div></div>
  <div class="row"><button class="btn acc" id="next">Câu tiếp</button></div>`}
@@ -2155,7 +2164,7 @@ $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 document.querySelector(".brand").addEventListener("click",()=>go("today"));
 $("#theme").addEventListener("click",()=>{S.theme=isDark()?"light":"dark";save();applyTheme();if(S.page==="settings")render()});
 $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.page="vocab";render()}else{$("#vt").innerHTML=vTable();const v=$("#vq");if(v)v.value=q}});
-$("#main").addEventListener("input",e=>{if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
+$("#main").addEventListener("input",e=>{if(e.target.classList.contains("bi"))return biGrow(e.target);if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
 $("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
 $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl),box=wd.closest(".bt,.re");return showWord(wd.textContent,r&&r.gloss,box?box.textContent.replace(/▶/g,"").trim():"",box?box.dataset.vi||"":"")}
  const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
@@ -2221,8 +2230,8 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
   case"mic":return startMic();
   case"flip":return animFlip();
   case"next":render();return cardIn();
-  case"chint":{const a=(cur.f===2?cur.v2:cur.v3).split("/")[0];$("#fi").placeholder=a[0]+"… ("+a.length+" chữ cái)";return}
-  case"hint":{const a=cur.en.replace(/[.?!,]$/,"");$("#fi").placeholder=a[0]+"… ("+a.split(" ").length+" từ) — "+cur.vi;return}
+  case"chint":{const a=(cur.f===2?cur.v2:cur.v3).split("/")[0],i=$("#fi"),h=$("#hintx");if(i&&i.classList.contains("bi")){i.placeholder=a[0]+"_".repeat(a.length-1);biGrow(i);i.focus({preventScroll:true})}if(h){h.hidden=false;h.textContent="Gợi ý: bắt đầu bằng \""+a[0]+"\", có "+a.length+" chữ cái"}return}
+  case"hint":{const a=cur.en.replace(/[.?!,]$/,""),i=$("#fi"),h=$("#hintx");if(i&&i.classList.contains("bi")){i.placeholder=a.replace(/[A-Za-z]/g,(c,k)=>k===0||a[k-1]===" "?c:"_");biGrow(i);i.focus({preventScroll:true})}if(h){h.hidden=false;h.textContent="Gợi ý: "+a.split(" ").length+" từ · nghĩa: "+cur.vi}return}
   case"more":{const l=newLeft();S.day.extra=(S.day.extra||0)+10+Math.max(0,-l);save();render();return cardIn()}return render();
   case"bCopy":{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#bk").value=code;
    try{navigator.clipboard.writeText(code).then(()=>toast("Đã sao chép mã sao lưu"),()=>toast("Mã đã hiện trong ô, ní tự copy nhé"))}catch(e){toast("Mã đã hiện trong ô, ní tự copy nhé")}return}
