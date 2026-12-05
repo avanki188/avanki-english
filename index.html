@@ -299,6 +299,9 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 .lvsteps{display:flex;gap:6px;margin-bottom:10px}.lvsteps i{flex:1;height:8px;border-radius:99px;background:var(--glass2);border:1px solid var(--gb)}.lvsteps i.d{background:var(--good);border-color:transparent}.lvsteps i.c{background:var(--acc);border-color:transparent;box-shadow:0 0 0 3px light-dark(rgba(20,150,120,.18),rgba(60,200,170,.2))}
 .lvp .bar2{margin-bottom:6px}
 @media(max-width:1000px){.lvi{grid-template-columns:1fr}.lvi .acts{justify-content:flex-start}}
+.othc{border-style:dashed!important}.outc{outline:2px solid var(--warn);outline-offset:1px}
+.oth{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--glass2);border:1px solid var(--gb);display:grid;gap:10px}
+.othl b{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}.outn{margin:8px 2px 0}.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 .lvb{background:light-dark(rgba(20,150,120,.13),rgba(60,200,170,.15));color:light-dark(#0f6b55,#7fe0c6)}
 .lh .cur{font-size:12px;font-weight:700;color:var(--acc);margin-left:8px;vertical-align:middle}
 .lh small{font-size:13px;font-weight:600;color:var(--mute);margin-left:8px}
@@ -1727,7 +1730,7 @@ const READINGS=[
 READINGS.unshift(...READINGS_NEW);
 // ===== Bước 2: Chép chính tả, Nghe hiểu, Đọc theo hội thoại, Bài đọc, Sắp xếp câu, Dịch =====
 const wc=s=>s.trim().split(/\s+/).length;
-function pickSentence(min,max){const P=pool().filter(c=>c.ex&&wc(c.ex)>=min&&wc(c.ex)<=max);const L=P.length?P:ALL.filter(c=>wc(c.ex)>=min&&wc(c.ex)<=max);return L[Math.floor(Math.random()*L.length)]}
+function pickSentence(min,max){const P=pool().filter(c=>c.ex&&wc(c.ex)>=min&&wc(c.ex)<=max);let L=P;if(!L.length)for(const l of lvOrder()){L=ALL.filter(c=>DLV[c.deck]===l&&c.ex&&wc(c.ex)>=min&&wc(c.ex)<=max);if(L.length)break}if(!L.length)L=ALL.filter(c=>c.ex&&wc(c.ex)>=min&&wc(c.ex)<=max);return L[Math.floor(Math.random()*L.length)]}
 const tagHead=(k,lbl)=>`<div class="tag"><span><span class="bd k-${k}">${esc(DECKS[k].name)}</span> ${lbl}</span></div>`;
 function markWords(target,said){const {ws,score}=match(target,said);return{score,html:ws.map(x=>`<span class="w ${x.skip?"":x.ok?"y":"x"}">${esc(x.w)}</span>`).join(" ")}}
 // Nghe chép chính tả
@@ -1831,9 +1834,9 @@ function pickVoice(){return voices.find(v=>/en[-_]US/i.test(v.lang)&&/Google|Sam
 function sayAll(lines){try{speechSynthesis.cancel();const sp=[...new Set(lines.map(l=>l[0]))];lines.forEach(([s,t])=>{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=S.rate;u.pitch=sp.indexOf(s)%2?.8:1.15;const v=pickVoice();if(v)u.voice=v;speechSynthesis.speak(u)})}catch(e){toast("Trình duyệt này chưa hỗ trợ đọc")}}
 // Đọc theo hội thoại
 let shId=null,shIdx=0,shSc={};
-function vShadow(){const D=READINGS.filter(r=>r.type==="Hội thoại");if(!shId||!D.some(d=>d.id===shId))shId=D[0].id;const r=READINGS.find(x=>x.id===shId);
+function vShadow(){const H=READINGS.filter(r=>r.type==="Hội thoại"),D=[...lvOrder().flatMap(l=>H.filter(r=>RLV[r.id]===l)),...H.filter(r=>RLV[r.id]==null)];if(!shId||!D.some(d=>d.id===shId))shId=D[0].id;const r=READINGS.find(x=>x.id===shId);
  if(shIdx>=r.lines.length)shIdx=0;const ln=r.lines[shIdx];spT=ln[1];
- return`<div class="chips" style="margin-top:10px">${D.map(d=>`<button class="chip" data-shd="${d.id}" aria-pressed="${d.id===shId}">${esc(d.t)}</button>`).join("")}</div>
+ return`<div class="chips" style="margin-top:10px">${D.map(d=>`<button class="chip" data-shd="${d.id}" aria-pressed="${d.id===shId}">${esc(d.t)}${RLV[d.id]!=null&&RLV[d.id]!==lv()?` <small class="note">· ${esc(LV[RLV[d.id]][0])}</small>`:""}</button>`).join("")}</div>
  <div class="stage"><div class="fc"><div class="tag"><span><span class="bd k-speak">Hội thoại</span> Nghe từng câu rồi đọc theo</span><span>Câu ${shIdx+1}/${r.lines.length}</span></div>
  <div class="rd dlg sh">${r.lines.map(([s,e,v],k)=>`<div class="rl${k===shIdx?" cur":""}${shSc[shId+k]!=null?" dn":""}" ${k===shIdx?"":`data-shl="${k}"`}><span class="sp">${esc(s)}</span><p class="re">${esc(e)}${shSc[shId+k]!=null?` <span class="pill ${shSc[shId+k]>=80?"p2":"p1"}">${shSc[shId+k]}%</span>`:""}</p>${k===shIdx?`<p class="rv">${esc(v)}</p>`:""}</div>`).join("")}</div>
  <div class="spk">${spk(ln[1],"Nghe câu này")}</div>
@@ -1998,6 +2001,7 @@ function lvProg(l=lv()){const cs=ALL.filter(c=>DLV[c.deck]===l),ls=LESSONS.filte
  const parts=[[cs.filter(c=>S.p[c.id]).length,cs.length],[ls.filter(x=>S.done[x.id]!=null).length,ls.length],[rs.filter(x=>(S.rd||{})[x.id]!=null).length,rs.length]].filter(p=>p[1]);
  const pct=parts.length?Math.round(parts.reduce((s,p)=>s+p[0]/p[1],0)/parts.length*100):0;
  return{pct,cards:[parts[0]?.[0]||0,cs.length],les:[ls.filter(x=>S.done[x.id]!=null).length,ls.length],rd:[rs.filter(x=>(S.rd||{})[x.id]!=null).length,rs.length]}}
+if(S.deck==="all")S.deck="lv";
 function setLv(l){S.lvl=l;S.lvlAt=Date.now();S.grp="lv";S.deck="lv";save()}
 const lvBadge=l=>l==null?"":`<span class="bd lvb lv${l}">${esc(LV[l][0])}</span>`;
 function vLvCard(){const l=lv(),P=lvProg(l),up=P.pct>=80&&l<4;
@@ -2033,6 +2037,15 @@ const curGrp=()=>S.grp||(S.deck!=="all"&&S.deck!=="lv"?grpOf(S.deck):"lv");
 const grpDecks=()=>grpKs(curGrp());
 const deckChips=()=>`<div class="chips gr"><button class="chip gchip" data-gr="lv" aria-pressed="${curGrp()==="lv"}">Cấp ${esc(lvName())}</button>${GROUPS.map(([k,n])=>`<button class="chip gchip" data-gr="${k}" aria-pressed="${k===curGrp()}">${n}</button>`).join("")}</div>
  <div class="chips" style="margin-top:8px">${[...(curGrp()==="lv"?[["lv","Cả cấp"]]:[]),["all","Tất cả"],...grpDecks().map(k=>[k,DECKS[k].name])].map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${S.deck===k}">${esc(n)}</button>`).join("")}</div>`;
+let othOpen=false;
+// Trang Học: một hàng chip theo cấp hiện tại, bộ của cấp khác nằm trong "Bộ cấp khác"
+function learnChips(){const ks=lvDecks(),hasMine=(DECKS.mine?.cards||[]).length>0,inLv=S.deck==="lv"||ks.includes(S.deck)||S.deck==="mine";
+ const ch=(k,n,x="")=>`<button class="chip${x}" data-d="${k}" aria-pressed="${S.deck===k}">${esc(n)}</button>`;
+ const out=!inLv?`<button class="chip outc" data-d="${esc(S.deck)}" aria-pressed="true">${esc(S.deck==="all"?"Tất cả bộ":DECKS[S.deck]?.name||S.deck)}${DLV[S.deck]!=null?` · ${esc(LV[DLV[S.deck]][0])}`:""}</button>`:"";
+ const oth=lvOrder().slice(1).map(l=>`<div class="othl"><b>${esc(LV[l][0])}</b><div class="chips">${lvDecks(l).map(k=>ch(k,DECKS[k].name)).join("")}</div></div>`).join("");
+ return`<div class="chips">${ch("lv","Cả cấp "+lvName())}${ks.map(k=>ch(k,DECKS[k].name)).join("")}${hasMine?ch("mine","Của tôi"):""}${out}<button class="chip othc" data-oth="1" aria-expanded="${othOpen}">Bộ cấp khác ${othOpen?"▴":"▾"}</button></div>
+ ${!inLv?`<p class="note outn">Đang luyện bộ ngoài cấp của ní. <button class="lnk" data-d="lv">Về cấp ${esc(lvName())}</button></p>`:""}
+ ${othOpen?`<div class="oth">${oth}</div>`:""}`}
 let tf="all";
 function tasks(){const T=[],now=Date.now();
  if(S.lvl==null)T.push({f:"lesson",dc:"l",bc:"lvb",badge:"Xếp lớp",title:"Làm bài kiểm tra xếp lớp",sub:"15 câu, khoảng 3 phút · app gợi ý cấp phù hợp",min:3,go:"place"});
@@ -2105,7 +2118,7 @@ function vLearn(){const sk=skillOf(),m=S.mode,ld=LESSONS.filter(l=>S.done[l.id]!
  if(m==="read")return h+vRead();
  if(m==="shadow")return h+vShadow();
  const mc=`<div class="chips">${sk[3].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}</div>`;
- const dc=m==="conj"?"":`<div style="margin-top:10px">${deckChips()}</div>`;
+ const dc=m==="conj"?"":`<div style="margin-top:10px">${learnChips()}</div>`;
  const wrap=st=>`<div class="lhead">${h}${dc}</div>${fbar(sk)}${sheetOpen?`<button class="shbg" data-sclose="1" aria-label="Đóng"></button><div class="sheet"><div class="grab"></div><b class="shh">Đổi cách luyện</b>${tabs}${mc}${dc}<button class="btn acc" data-sclose="1" style="width:100%;margin-top:14px">Xong</button></div>`:""}<div class="stage">${st}</div><div id="fbx" class="fbx" hidden></div>`;
  {const P=pool(),need=["quiz","listen","lcomp"].includes(m)?4:["srs","fill","speak"].includes(m)?1:0;
   if(P.length<need)return wrap(`<div class="fc"><div class="empty"><h2>${P.length?"Bộ này cần ít nhất 4 từ":"Bộ này chưa có từ nào"}</h2><p class="note">${S.deck==="mine"?"Thêm từ ở trang Tra từ → nhóm Của tôi, hoặc lưu từ trong phần Tổng kết của gia sư.":"Chọn bộ khác để luyện nhé."}</p></div></div>`)}
@@ -2198,7 +2211,8 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
  if(t.classList.contains("chip")){const key=Object.entries(ds).map(([k,v])=>`[data-${k}="${v}"]`).join("");setTimeout(()=>{const n=document.querySelector("#main "+key);n&&n.classList.add("pop")},0)}
  if(ds.say!==undefined)return say(ds.say,!!ds.slow);
  if(ds.go)return go(ds.go);
- if(ds.d){noFocus=false;sheetOpen=false;S.deck=ds.d;flipped=false;save();if(S.page==="vocab"){document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.deck));$("#vt").innerHTML=vTable();return}return render()}
+ if(ds.oth){othOpen=!othOpen;return render()}
+ if(ds.d){noFocus=false;sheetOpen=false;othOpen=false;S.deck=ds.d;flipped=false;save();if(S.page==="vocab"){document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.deck));$("#vt").innerHTML=vTable();return}return render()}
  if(ds.gr){S.grp=ds.gr;const ks=grpKs(ds.gr);if(ds.gr==="lv")S.deck="lv";else if(S.deck!=="all"&&!ks.includes(S.deck))S.deck=ks[0];flipped=false;save();return render()}
  if(ds.sk){noFocus=false;sheetOpen=false;setSkill(ds.sk);save();lastPage=null;return render()}
  if(ds.m){noFocus=false;sheetOpen=false;S.skm=S.skm||{};S.skm[S.skill||MODE_SKILL[ds.m]]=ds.m;if(MODE_SKILL[ds.m])S.skill=MODE_SKILL[ds.m];if(ds.m==="lessons")les=null;S.mode=ds.m;flipped=false;save();return render()}
