@@ -1,6 +1,6 @@
 // Avanki English service worker: lưu app để chạy khi mất mạng.
 // Mỗi lần cập nhật index.html, tăng số phiên bản bên dưới (v1 → v2...).
-const CACHE = "avanki-en-v18";
+const CACHE = "avanki-en-v19";
 const CORE = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
