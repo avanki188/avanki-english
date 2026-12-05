@@ -284,6 +284,8 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 .sw{text-align:left;border:1.5px solid var(--gb);background:var(--glass2);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;color:var(--ink);opacity:.6;transition:transform .16s cubic-bezier(.34,1.56,.64,1),opacity .2s}
 .sw.on{opacity:1;border-color:var(--acc);box-shadow:0 0 0 2px rgba(23,143,113,.2)}.sw b{font-size:16px}.sw span{font-size:14px}.sw small{font-size:12.5px;color:var(--mute)}.sw:active{transform:scale(.95)}
 .mform{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px}@media(max-width:760px){.mform{grid-template-columns:1fr}}
+@media(max-width:760px){.tacts{position:sticky;top:94px;z-index:4;display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 14px;padding:6px;border-radius:999px;background:light-dark(rgba(255,251,246,.85),rgba(30,25,22,.85));border:1px solid var(--gb);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:top .3s ease}
+ .tacts .btn{flex:1;min-height:38px;padding:7px 8px;font-size:14px}body.hidebar .tacts{top:10px}}
 .fbar{display:none}
 @media(max-width:760px){
  .bar{transition:transform .3s ease}body.hidebar .bar{transform:translateY(-140%)}
@@ -1672,7 +1674,8 @@ function vTutor(){
   `<section class="card pad tset"><div class="set" style="padding:0 0 12px;border:0"><b>Trình độ</b>${seg("tlv",[[1,"Cơ bản"],[2,"Trung bình"],[3,"Khá"]])}</div>
   <div class="tsrow"><div><b>Sửa lỗi câu của ní</b>${seg("tfix",[[1,"Bật"],[0,"Tắt"]])}</div><div><b>Tự đọc to câu trả lời</b>${seg("tread",[[1,"Bật"],[0,"Tắt"]])}</div></div></section>`+
   SCEN.map((x,i)=>{const h=x.g!==g?(g=x.g,`${i?"</div>":""}<h2 class="lh">${esc(g)}</h2><div class="ls">`):"";return h+`<button class="lc" data-tsc="${x.id}"><span class="n">${x.ask?"Hỏi đáp":"Nhập vai"}</span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>`}).join("")+"</div>"}
- return`<div class="hd"><div><small>Gia sư AI · ${["","Cơ bản","Trung bình","Khá"][S.tlv||1]}</small><h1>${esc(s.t)}</h1><p>${esc(s.d)}</p></div><div class="acts"><button class="btn" data-tback="1">Đổi tình huống</button>${!s.ask&&TU.msgs.filter(m=>m.r==="me").length>=2?`<button class="btn acc" id="tSum">Tổng kết</button>`:""}<button class="btn" id="tRestart">Làm lại</button></div></div>
+ const tActs=`<div class="acts"><button class="btn" data-tback="1">Đổi tình huống</button>${!s.ask&&TU.msgs.filter(m=>m.r==="me").length>=2?`<button class="btn acc" id="tSum">Tổng kết</button>`:""}<button class="btn" id="tRestart">Làm lại</button></div>`;
+ return`<div class="hd"><div><small>Gia sư AI · ${["","Cơ bản","Trung bình","Khá"][S.tlv||1]}</small><h1>${esc(s.t)}</h1><p>${esc(s.d)}</p></div>${mq760.matches?"":tActs}</div>${mq760.matches?tActs.replace('class="acts"','class="acts tacts"'):""}
  <section class="card chatc"><div class="chat" id="chat">${TU.msgs.map(bubble).join("")}${TU.busy?`<div class="bb ai"><div class="bt typing"><i></i><i></i><i></i></div></div>`:""}</div>
  ${TU.err?`<div class="pad"><p class="fb no" style="margin:0">${esc(TU.err)}</p>${TU.err===ERR.no_key?KEY_GUIDE:""}<div class="row"><button class="btn acc" id="tRetry">Thử lại</button></div></div>`:""}
  ${TU.hints.length?`<div class="chips pad hints">${TU.hints.map(x=>`<button class="chip" data-hint="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
