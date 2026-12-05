@@ -107,7 +107,7 @@ main{max-width:1240px;margin:0 auto;padding:0 max(2.5vw,12px) 120px}
 .it:last-child{border-bottom:0}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--warn)}.dot.l{background:#c28a2c}.dot.s{background:#2bb5bf}.dot.n{background:var(--acc)}
 .bd{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.k-base{background:light-dark(rgba(70,95,170,.14),rgba(150,175,245,.16));color:light-dark(#34488a,#b4c5f5)}
+.k-base,.k-hello,.k-num,.k-things{background:light-dark(rgba(70,95,170,.14),rgba(150,175,245,.16));color:light-dark(#34488a,#b4c5f5)}
 .k-daily,.k-routine,.k-family,.k-feel,.k-weather,.k-time{background:light-dark(rgba(30,140,90,.14),rgba(100,215,165,.15));color:light-dark(#11704a,#7fdcb0)}
 .k-office,.k-work,.k-jobs{background:light-dark(rgba(30,100,170,.14),rgba(130,185,240,.15));color:light-dark(#1b5894,#95c2f0)}
 .k-meet,.k-shop,.k-food,.k-trans,.k-travel{background:light-dark(rgba(190,130,20,.16),rgba(240,195,110,.15));color:light-dark(#87580a,#f2ca7c)}
@@ -286,6 +286,17 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 .mform{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px}@media(max-width:760px){.mform{grid-template-columns:1fr}}
 @media(max-width:760px){.tacts{position:sticky;top:94px;z-index:4;display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 14px;padding:6px;border-radius:999px;background:light-dark(rgba(255,251,246,.85),rgba(30,25,22,.85));border:1px solid var(--gb);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:top .3s ease}
  .tacts .btn{flex:1;min-height:38px;padding:7px 8px;font-size:14px}body.hidebar .tacts{top:10px}}
+.lvc{padding:20px 22px!important}.lvi{display:grid;grid-template-columns:1.3fr 1.2fr auto;gap:22px;align-items:center}
+.lvi h2{margin:4px 0;font-size:24px;font-weight:800}.lvi h2 small{font-size:14px;font-weight:600;color:var(--mute);margin-left:6px}.lvi .sub{margin:0}.lvi .acts{justify-content:flex-end}
+.lvsteps{display:flex;gap:6px;margin-bottom:10px}.lvsteps i{flex:1;height:8px;border-radius:99px;background:var(--glass2);border:1px solid var(--gb)}.lvsteps i.d{background:var(--good);border-color:transparent}.lvsteps i.c{background:var(--acc);border-color:transparent;box-shadow:0 0 0 3px light-dark(rgba(20,150,120,.18),rgba(60,200,170,.2))}
+.lvp .bar2{margin-bottom:6px}
+@media(max-width:1000px){.lvi{grid-template-columns:1fr}.lvi .acts{justify-content:flex-start}}
+.lvb{background:light-dark(rgba(20,150,120,.13),rgba(60,200,170,.15));color:light-dark(#0f6b55,#7fe0c6)}
+.lh .cur{font-size:12px;font-weight:700;color:var(--acc);margin-left:8px;vertical-align:middle}
+.lh small{font-size:13px;font-weight:600;color:var(--mute);margin-left:8px}
+.ptl{display:grid;gap:8px;margin-top:16px}.ptl>div{display:grid;grid-template-columns:96px 1fr 36px;gap:10px;align-items:center;font-size:14px;padding:4px 8px;border-radius:12px}.ptl>div.c{background:var(--glass2);font-weight:700}.ptl .bar2{margin:0}
+@media(min-width:761px){.tacts{position:sticky;top:104px;z-index:4;width:max-content;margin:-6px 0 14px auto;padding:6px;border-radius:999px;background:light-dark(rgba(255,251,246,.85),rgba(30,25,22,.85));border:1px solid var(--gb);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+ .tacts .btn{min-height:38px;padding:7px 16px}}
 .fbar{display:none}
 @media(max-width:760px){
  .bar{transition:transform .3s ease}body.hidebar .bar{transform:translateY(-140%)}
@@ -1041,6 +1052,186 @@ work:{name:"Công việc",cards:[
 ["work from home","/wɜːrk frəm hoʊm/ · v","làm việc tại nhà","I work from home on Fridays.","Thứ Sáu tôi làm ở nhà."],
 ["business trip","/ˈbɪznəs trɪp/ · n","chuyến công tác","I'm on a business trip to Da Nang.","Tôi đang đi công tác Đà Nẵng."]]}
 });
+// ===== Cấp Vỡ lòng — Avanki tự soạn =====
+Object.assign(DECKS,{
+hello:{name:"Chào hỏi",cards:[
+["hello","/həˈloʊ/ · interj","xin chào","Hello, I'm Lan.","Xin chào, mình là Lan."],
+["hi","/haɪ/ · interj","chào (thân mật)","Hi, Tom!","Chào Tom!"],
+["goodbye","/ɡʊdˈbaɪ/ · interj","tạm biệt","Goodbye, see you tomorrow.","Tạm biệt, mai gặp nhé."],
+["bye","/baɪ/ · interj","chào nhé (thân mật)","Bye for now!","Giờ chào nhé!"],
+["good morning","/ɡʊd ˈmɔːrnɪŋ/ · phr","chào buổi sáng","Good morning, everyone.","Chào buổi sáng mọi người."],
+["good afternoon","/ɡʊd ˌæftərˈnuːn/ · phr","chào buổi chiều","Good afternoon, Mr. Long.","Chào buổi chiều anh Long."],
+["good evening","/ɡʊd ˈiːvnɪŋ/ · phr","chào buổi tối","Good evening. Welcome!","Chào buổi tối. Mời vào!"],
+["good night","/ɡʊd naɪt/ · phr","chúc ngủ ngon","Good night, Mom.","Mẹ ngủ ngon."],
+["how are you?","/haʊ ɑːr juː/ · phr","bạn khỏe không?","Hi Mai, how are you?","Chào Mai, bạn khỏe không?"],
+["I'm fine","/aɪm faɪn/ · phr","tôi khỏe","I'm fine, thank you.","Tôi khỏe, cảm ơn."],
+["thank you","/ˈθæŋk juː/ · phr","cảm ơn","Thank you for your help.","Cảm ơn bạn đã giúp."],
+["thanks","/θæŋks/ · interj","cảm ơn (thân mật)","Thanks a lot!","Cảm ơn nhiều nha!"],
+["you're welcome","/jʊr ˈwelkəm/ · phr","không có gì","\"Thank you.\" \"You're welcome.\"","\"Cảm ơn.\" \"Không có gì.\""],
+["please","/pliːz/ · adv","làm ơn, vui lòng","Sit down, please.","Mời ngồi."],
+["sorry","/ˈsɑːri/ · adj","xin lỗi","Sorry, I'm late.","Xin lỗi, tôi tới trễ."],
+["excuse me","/ɪkˈskjuːz miː/ · phr","xin lỗi (cho hỏi, làm phiền)","Excuse me, where is the toilet?","Cho hỏi nhà vệ sinh ở đâu?"],
+["yes","/jes/ · adv","vâng, có","Yes, I am.","Vâng, đúng vậy."],
+["no","/noʊ/ · adv","không","No, thank you.","Không, cảm ơn."],
+["OK","/ˌoʊˈkeɪ/ · adj","được, ổn","OK, let's go.","Được, đi thôi."],
+["name","/neɪm/ · n","tên","My name is Duc.","Tên tôi là Đức."],
+["nice to meet you","/naɪs tə miːt juː/ · phr","rất vui được gặp bạn","Nice to meet you, Anna.","Rất vui được gặp chị, Anna."],
+["see you later","/siː juː ˈleɪtər/ · phr","hẹn gặp lại","See you later, Ben.","Hẹn gặp lại nha Ben."],
+["welcome","/ˈwelkəm/ · interj","chào mừng","Welcome to Vietnam!","Chào mừng đến Việt Nam!"],
+["friend","/frend/ · n","bạn","This is my friend, Hoa.","Đây là bạn tôi, Hoa."],
+["I don't understand","/aɪ doʊnt ˌʌndərˈstænd/ · phr","tôi không hiểu","Sorry, I don't understand.","Xin lỗi, tôi không hiểu."],
+["again","/əˈɡen/ · adv","lại, lần nữa","Can you say it again?","Bạn nói lại được không?"],
+["slowly","/ˈsloʊli/ · adv","chậm rãi","Please speak slowly.","Làm ơn nói chậm thôi."],
+["help","/help/ · v, n","giúp đỡ","Can you help me?","Bạn giúp tôi được không?"],
+["Mr.","/ˈmɪstər/ · n","ông, anh (trước tên)","This is Mr. Smith.","Đây là ông Smith."],
+["Ms.","/mɪz/ · n","bà, chị, cô (trước tên)","Ms. Lee is my teacher.","Cô Lee là giáo viên của tôi."]]},
+num:{name:"Số đếm",cards:[
+["zero","/ˈzɪroʊ/ · num","số không","My room is zero five.","Phòng tôi số không năm."],
+["one","/wʌn/ · num","một","I have one brother.","Tôi có một anh trai."],
+["two","/tuː/ · num","hai","Two coffees, please.","Cho hai ly cà phê."],
+["three","/θriː/ · num","ba","I have three children.","Tôi có ba đứa con."],
+["four","/fɔːr/ · num","bốn","The meeting is at four.","Cuộc họp lúc bốn giờ."],
+["five","/faɪv/ · num","năm","Wait five minutes.","Chờ năm phút nhé."],
+["six","/sɪks/ · num","sáu","I get up at six.","Tôi dậy lúc sáu giờ."],
+["seven","/ˈsevn/ · num","bảy","There are seven days in a week.","Một tuần có bảy ngày."],
+["eight","/eɪt/ · num","tám","I work eight hours a day.","Tôi làm tám tiếng một ngày."],
+["nine","/naɪn/ · num","chín","The shop opens at nine.","Cửa hàng mở lúc chín giờ."],
+["ten","/ten/ · num","mười","I have ten dollars.","Tôi có mười đô."],
+["eleven","/ɪˈlevn/ · num","mười một","She is eleven years old.","Bé mười một tuổi."],
+["twelve","/twelv/ · num","mười hai","Lunch is at twelve.","Ăn trưa lúc mười hai giờ."],
+["thirteen","/ˌθɜːrˈtiːn/ · num","mười ba","Room thirteen is on the left.","Phòng mười ba ở bên trái."],
+["fourteen","/ˌfɔːrˈtiːn/ · num","mười bốn","I need fourteen copies.","Tôi cần mười bốn bản sao."],
+["fifteen","/ˌfɪfˈtiːn/ · num","mười lăm","Fifteen minutes, please.","Cho xin mười lăm phút."],
+["sixteen","/ˌsɪksˈtiːn/ · num","mười sáu","He is sixteen.","Cậu ấy mười sáu tuổi."],
+["seventeen","/ˌsevnˈtiːn/ · num","mười bảy","Bus seventeen goes to the hospital.","Xe buýt số mười bảy đi tới bệnh viện."],
+["eighteen","/ˌeɪˈtiːn/ · num","mười tám","I'm eighteen today!","Hôm nay tôi mười tám tuổi!"],
+["nineteen","/ˌnaɪnˈtiːn/ · num","mười chín","It costs nineteen dollars.","Nó giá mười chín đô."],
+["twenty","/ˈtwenti/ · num","hai mươi","There are twenty people here.","Ở đây có hai mươi người."],
+["thirty","/ˈθɜːrti/ · num","ba mươi","I'm thirty years old.","Tôi ba mươi tuổi."],
+["forty","/ˈfɔːrti/ · num","bốn mươi","Forty minutes by car.","Bốn mươi phút đi ô tô."],
+["fifty","/ˈfɪfti/ · num","năm mươi","Page fifty, please.","Mở trang năm mươi."],
+["sixty","/ˈsɪksti/ · num","sáu mươi","An hour has sixty minutes.","Một giờ có sáu mươi phút."],
+["seventy","/ˈsevnti/ · num","bảy mươi","My grandfather is seventy.","Ông tôi bảy mươi tuổi."],
+["eighty","/ˈeɪti/ · num","tám mươi","It's eighty thousand dong.","Nó tám mươi nghìn đồng."],
+["ninety","/ˈnaɪnti/ · num","chín mươi","Ninety percent is correct.","Chín mươi phần trăm là đúng."],
+["how many","/haʊ ˈmeni/ · phr","bao nhiêu (đếm được)","How many people are there?","Có bao nhiêu người?"],
+["how much","/haʊ mʌtʃ/ · phr","bao nhiêu (tiền)","How much is this?","Cái này bao nhiêu tiền?"]]},
+things:{name:"Màu sắc & đồ vật",cards:[
+["red","/red/ · adj","màu đỏ","I like the red bag.","Tôi thích cái túi đỏ."],
+["blue","/bluː/ · adj","màu xanh dương","The sky is blue.","Bầu trời màu xanh."],
+["green","/ɡriːn/ · adj","màu xanh lá","Green tea, please.","Cho tôi trà xanh."],
+["yellow","/ˈjeloʊ/ · adj","màu vàng","The taxi is yellow.","Xe taxi màu vàng."],
+["black","/blæk/ · adj","màu đen","Black coffee, no sugar.","Cà phê đen, không đường."],
+["white","/waɪt/ · adj","màu trắng","The wall is white.","Bức tường màu trắng."],
+["orange","/ˈɔːrɪndʒ/ · adj, n","màu cam; quả cam","I want an orange.","Tôi muốn một quả cam."],
+["pink","/pɪŋk/ · adj","màu hồng","Her phone is pink.","Điện thoại của cô ấy màu hồng."],
+["brown","/braʊn/ · adj","màu nâu","He has brown eyes.","Anh ấy có mắt nâu."],
+["gray","/ɡreɪ/ · adj","màu xám","It's a gray day.","Hôm nay trời xám xịt."],
+["color","/ˈkʌlər/ · n","màu sắc","What color is it?","Nó màu gì?"],
+["pen","/pen/ · n","bút","Can I borrow your pen?","Cho tôi mượn bút nhé?"],
+["book","/bʊk/ · n","quyển sách","This is my English book.","Đây là sách tiếng Anh của tôi."],
+["table","/ˈteɪbl/ · n","cái bàn","The keys are on the table.","Chìa khóa ở trên bàn."],
+["chair","/tʃer/ · n","cái ghế","Please take a chair.","Mời bạn lấy ghế ngồi."],
+["phone","/foʊn/ · n","điện thoại","Where is my phone?","Điện thoại của tôi đâu rồi?"],
+["bag","/bæɡ/ · n","cái túi, cặp","My bag is heavy.","Túi của tôi nặng."],
+["water","/ˈwɔːtər/ · n","nước","A glass of water, please.","Cho tôi một ly nước."],
+["door","/dɔːr/ · n","cửa ra vào","Please close the door.","Làm ơn đóng cửa."],
+["window","/ˈwɪndoʊ/ · n","cửa sổ","Can I open the window?","Tôi mở cửa sổ được không?"],
+["computer","/kəmˈpjuːtər/ · n","máy tính","My computer is slow.","Máy tính của tôi chạy chậm."],
+["paper","/ˈpeɪpər/ · n","giấy","I need some paper.","Tôi cần ít giấy."],
+["cup","/kʌp/ · n","cái cốc, tách","A cup of tea, please.","Cho tôi một tách trà."],
+["key","/kiː/ · n","chìa khóa","I can't find my key.","Tôi không tìm thấy chìa khóa."],
+["car","/kɑːr/ · n","xe hơi","My car is black.","Xe của tôi màu đen."],
+["house","/haʊs/ · n","ngôi nhà","Their house is big.","Nhà của họ to."],
+["money","/ˈmʌni/ · n","tiền","I don't have money with me.","Tôi không mang theo tiền."],
+["shirt","/ʃɜːrt/ · n","áo sơ mi","I like your shirt.","Tôi thích áo của bạn."],
+["shoes","/ʃuːz/ · n","đôi giày","These shoes are new.","Đôi giày này mới."],
+["clock","/klɑːk/ · n","đồng hồ (treo tường)","The clock is on the wall.","Đồng hồ ở trên tường."]]}
+});
+// Bài học cấp Vỡ lòng và bổ sung cấp Trung cấp, Khá
+const LESSONS_NEW=[
+{id:"v1",g:"Vỡ lòng",t:"Bảng chữ cái và đánh vần",s:"26 chữ cái, cách đọc tên chữ, đánh vần tên",
+ f:["A /eɪ/ · B /biː/ · C /siː/ · D /diː/ · E /iː/ · F /ef/ · G /dʒiː/","H /eɪtʃ/ · I /aɪ/ · J /dʒeɪ/ · K /keɪ/ · L /el/ · M /em/ · N /en/","O /oʊ/ · P /piː/ · Q /kjuː/ · R /ɑːr/ · S /es/ · T /tiː/ · U /juː/","V /viː/ · W /ˈdʌbljuː/ · X /eks/ · Y /waɪ/ · Z /ziː/"],
+ u:["Tên chữ cái tiếng Anh đọc khác tiếng Việt: A đọc là \"ây\", E là \"i\", I là \"ai\".","Dễ nhầm nhất: E /iː/ và I /aɪ/, G /dʒiː/ và J /dʒeɪ/, A /eɪ/ và R /ɑːr/.","Khi ai hỏi How do you spell it? thì đọc từng chữ cái của tên.","Hai chữ giống nhau liền nhau thì nói double: Anna → A, double N, A."],
+ x:[["How do you spell your name?","Tên bạn đánh vần thế nào?"],["D-U-C. Duc.","Đ-Ư-C. Đức."],["Can you spell that, please?","Bạn đánh vần giúp tôi nhé?"],["It's A, double N, A.","Là A, hai chữ N, A."]],
+ m:"Hay nhầm E và I khi đánh vần email: nói chậm từng chữ và kiểm tra lại. Dấu @ đọc là \"at\", dấu chấm đọc là \"dot\".",
+ q:[["Chữ cái nào đọc là /aɪ/?",["E","I","Y"],1,"I đọc là /aɪ/ (\"ai\"), E đọc là /iː/."],["\"double L\" nghĩa là gì?",["Hai chữ L liền nhau","Chữ L viết hoa","Chữ L và chữ I"],0,"double = hai chữ giống nhau liền nhau."],["Muốn hỏi người khác đánh vần tên, ta nói:",["How do you spell it?","How are you?","What color is it?"],0,"spell = đánh vần."]]},
+{id:"v2",g:"Vỡ lòng",t:"Phát âm cơ bản",s:"Âm cuối, âm th, nguyên âm dài và ngắn",
+ u:["Luôn đọc âm cuối: book /bʊk/, bag /bæɡ/, five /faɪv/. Người Việt hay nuốt âm cuối nên người nghe khó hiểu.","Đuôi -s đọc thành tiếng /s/ hoặc /z/: books, bags, phones.","Âm th: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi: thank, three, think.","Nguyên âm dài và ngắn đổi nghĩa từ: ship (tàu) và sheep (con cừu), live (sống) và leave (rời đi).","Trọng âm: nhấn mạnh một âm tiết trong từ: HOS-pi-tal, com-PU-ter, TEA-cher."],
+ x:[["Thank you. Three books, please.","Cảm ơn. Cho ba quyển sách."],["I live here. I leave at five.","Tôi sống ở đây. Tôi đi lúc năm giờ."],["This is a ship. That is a sheep.","Đây là con tàu. Kia là con cừu."]],
+ m:"Đừng đọc th thành t hay đ: three không phải \"tri\". Đừng bỏ âm cuối: \"bóc\" (book) phải bật âm /k/.",
+ q:[["Từ nào có nguyên âm dài?",["ship","sheep","live"],1,"sheep /ʃiːp/ có âm i dài."],["Âm th trong three đọc thế nào?",["Đầu lưỡi giữa hai hàm răng","Giống chữ t","Giống chữ đ"],0,"Đặt lưỡi giữa răng rồi thổi hơi."],["Trọng âm của computer rơi vào đâu?",["com","pu","ter"],1,"com-PU-ter."]]},
+{id:"v3",g:"Vỡ lòng",t:"Số đếm, số điện thoại và giá tiền",s:"Đọc số, tuổi, giờ, giá",
+ f:["13–19: thêm -teen (nhấn cuối): thir-TEEN","20, 30…90: thêm -ty (nhấn đầu): THIR-ty","Số khác: twenty-one, thirty-five, ninety-nine","Số điện thoại đọc từng số, 0 đọc là zero hoặc oh"],
+ u:["Hỏi tuổi: How old are you? → I'm thirty (years old).","Hỏi giá: How much is it? → It's fifty thousand dong.","Hỏi giờ: What time is it? → It's nine o'clock.","Thirteen và thirty dễ nhầm: -teen nhấn mạnh và kéo dài ở cuối."],
+ x:[["My phone number is 0903 456 789.","Số điện thoại của tôi là 0903 456 789."],["How old are you? I'm thirty-two.","Bạn bao nhiêu tuổi? Tôi ba mươi hai."],["How much is this coffee? It's forty thousand.","Ly cà phê này bao nhiêu? Bốn mươi nghìn."]],
+ m:"✗ I have thirty years old → ✓ I'm thirty (years old). Tiếng Anh dùng to be, không dùng have để nói tuổi.",
+ q:[["\"Mười lăm\" là:",["fifty","fifteen","five"],1,"fifteen = 15, fifty = 50."],["Nói tuổi đúng là:",["I have 30 years old.","I'm 30 years old.","I'm 30 years."],1,"Dùng to be: I'm 30 years old."],["Hỏi giá dùng câu nào?",["How many is it?","How much is it?","How old is it?"],1,"How much hỏi giá tiền."]]},
+{id:"v4",g:"Vỡ lòng",t:"Chào hỏi và giới thiệu bản thân",s:"Tên, quê, nghề nghiệp, câu xã giao",
+ f:["My name is… / I'm…","I'm from… (quê, nước)","I'm a/an… (nghề) · I work at… (nơi làm)","Nice to meet you. → Nice to meet you, too."],
+ u:["Gặp lần đầu: Hello, I'm Duc. Nice to meet you.","Hỏi lại người kia: And you? / What about you?","Chào theo buổi: good morning (sáng), good afternoon (chiều), good evening (tối). Good night chỉ dùng khi đi ngủ hoặc chào ra về buổi tối.","Hỏi thăm: How are you? → I'm fine, thanks. And you?"],
+ x:[["Hello, my name is Duc. I'm from Vietnam.","Xin chào, tôi tên Đức. Tôi đến từ Việt Nam."],["I'm a claims officer. I work at an insurance company.","Tôi là nhân viên bồi thường. Tôi làm ở một công ty bảo hiểm."],["Nice to meet you. And you?","Rất vui được gặp bạn. Còn bạn?"]],
+ m:"Good night không dùng để chào khi gặp nhau buổi tối, khi gặp phải nói good evening. Nói nghề nhớ có a/an: I'm a nurse, I'm an engineer.",
+ q:[["Gặp ai đó lúc 7 giờ tối, ta chào:",["Good night","Good evening","Good morning"],1,"Gặp nhau buổi tối nói good evening."],["\"Tôi là kỹ sư\" là:",["I'm engineer.","I'm an engineer.","I engineer."],1,"Trước nghề cần a/an; engineer bắt đầu bằng nguyên âm → an."],["Đáp lại \"Nice to meet you\":",["Nice to meet you, too.","You're welcome.","I'm fine."],0,"Đáp: Nice to meet you, too."]]},
+{id:"v5",g:"Vỡ lòng",t:"Đại từ, this / that, my / your",s:"I, you, he, she · cái này, cái kia · của tôi, của bạn",
+ f:["Đại từ: I · you · he · she · it · we · they","Sở hữu: my · your · his · her · its · our · their","Gần: this (số ít) / these (số nhiều)","Xa: that (số ít) / those (số nhiều)"],
+ u:["He cho nam, she cho nữ, it cho đồ vật và con vật.","Sở hữu đứng trước danh từ: my phone, her bag, our office.","This is…/These are… để giới thiệu người hoặc đồ vật ở gần."],
+ x:[["This is my friend. Her name is Mai.","Đây là bạn tôi. Tên cô ấy là Mai."],["That is his car.","Kia là xe của anh ấy."],["These are our documents.","Đây là giấy tờ của chúng tôi."]],
+ m:"Người Việt hay nhầm he/she khi nói nhanh. Nhớ: he = anh ấy, she = cô ấy. ✗ This are → ✓ These are.",
+ q:[["\"Xe của cô ấy\" là:",["his car","her car","she car"],1,"Sở hữu của she là her."],["___ are my shoes.",["This","These","That"],1,"shoes số nhiều, ở gần → These."],["Nói về con mèo, ta dùng:",["he","she","it"],2,"Con vật, đồ vật dùng it."]]},
+{id:"g14",g:"Ngữ pháp nâng cao",t:"Câu điều kiện loại 1 và 2",s:"Nếu… thì… cho chuyện có thể xảy ra và chuyện giả định",
+ f:["Loại 1: If + hiện tại đơn, will + V","Loại 2: If + quá khứ đơn, would + V","Loại 2 với to be: If I were…, I would…"],
+ u:["Loại 1: chuyện có thể xảy ra thật ở hiện tại hoặc tương lai.","Loại 2: chuyện không có thật hoặc khó xảy ra, dùng để giả định, khuyên nhủ.","Có thể đảo vế: I will call you if I have time."],
+ x:[["If you send the invoice today, we will pay next week.","Nếu anh gửi hóa đơn hôm nay, tuần sau chúng tôi sẽ thanh toán."],["If I had more time, I would study every day.","Nếu có nhiều thời gian hơn, tôi sẽ học mỗi ngày."],["If I were you, I would call the hospital first.","Nếu tôi là bạn, tôi sẽ gọi bệnh viện trước."]],
+ m:"✗ If you will send… → ✓ If you send… (vế if không dùng will). Loại 2 dùng were cho mọi chủ ngữ: If I were, if she were.",
+ q:[["If it ___ tomorrow, we will stay home.",["rains","will rain","rained"],0,"Loại 1: vế if dùng hiện tại đơn."],["If I ___ rich, I would travel a lot.",["am","were","will be"],1,"Loại 2: If I were…"],["If you submit all documents, we ___ the claim quickly.",["would process","will process","processed"],1,"Loại 1: will + V."]]},
+{id:"g15",g:"Ngữ pháp nâng cao",t:"Câu gián tiếp",s:"Thuật lại lời người khác: he said that…",
+ f:["say (that) + mệnh đề · tell + người + (that) + mệnh đề","Lùi thì: hiện tại → quá khứ, will → would, can → could","Câu hỏi: asked if / whether… · asked where / when…","Đổi đại từ và từ chỉ thời gian: today → that day, tomorrow → the next day"],
+ u:["Dùng khi báo lại cho sếp hoặc khách hàng lời của người khác.","Câu hỏi gián tiếp không đảo ngữ: She asked where I worked.","Nếu điều được nói vẫn còn đúng, có thể không lùi thì."],
+ x:[["\"I will send the file.\" → He said he would send the file.","\"Tôi sẽ gửi hồ sơ.\" → Anh ấy nói anh ấy sẽ gửi hồ sơ."],["\"Are the documents complete?\" → She asked if the documents were complete.","\"Giấy tờ đủ chưa?\" → Cô ấy hỏi giấy tờ đã đủ chưa."],["The customer told me that he had lost the receipt.","Khách hàng nói với tôi rằng anh ấy đã làm mất biên lai."]],
+ m:"✗ He said me… → ✓ He told me… / He said to me… ✗ She asked where did I work → ✓ She asked where I worked.",
+ q:[["\"I am busy.\" → She said she ___ busy.",["is","was","be"],1,"Lùi thì: am → was."],["He ___ me that the payment was late.",["said","told","asked"],1,"tell + người: told me."],["\"Where do you live?\" → He asked where I ___.",["lived","do live","did live"],0,"Câu hỏi gián tiếp không đảo ngữ, lùi thì: lived."]]}
+];
+const READINGS_NEW=[
+{id:"n1",type:"Giới thiệu",t:"Xin chào, mình là Lan",lines:[
+["","Hello! My name is Lan.","Xin chào! Mình tên là Lan."],
+["","I am thirty years old.","Mình ba mươi tuổi."],
+["","I am from Da Nang, but I live in Ho Chi Minh City.","Mình đến từ Đà Nẵng nhưng sống ở Thành phố Hồ Chí Minh."],
+["","I am a nurse. I work at a big hospital.","Mình là y tá. Mình làm ở một bệnh viện lớn."],
+["","I have a husband and two children.","Mình có chồng và hai con."],
+["","I like coffee and music.","Mình thích cà phê và âm nhạc."],
+["","Nice to meet you!","Rất vui được làm quen!"]],
+ gloss:{nurse:"y tá",hospital:"bệnh viện",husband:"chồng",children:"con cái (số nhiều của child)",live:"sống",music:"âm nhạc",years:"năm (tuổi)",old:"già; (… years old) … tuổi",big:"lớn"},
+ q:[["How old is Lan?",["Thirteen","Thirty","Forty"],1,"I am thirty years old."],["What is her job?",["A teacher","A doctor","A nurse"],2,"I am a nurse."],["How many children does she have?",["One","Two","Three"],1,"two children."]]},
+{id:"n2",type:"Hội thoại",t:"Ở quán cà phê",lines:[
+["Staff","Hi! What would you like?","Chào anh! Anh dùng gì ạ?"],
+["Duc","Hi. One black coffee, please.","Chào em. Cho anh một ly cà phê đen."],
+["Staff","Hot or iced?","Nóng hay đá ạ?"],
+["Duc","Iced, please. How much is it?","Đá nhé. Bao nhiêu tiền em?"],
+["Staff","It's thirty thousand dong.","Ba mươi nghìn đồng ạ."],
+["Duc","Here you are.","Tiền đây em."],
+["Staff","Thank you. Have a nice day!","Cảm ơn anh. Chúc anh một ngày vui vẻ!"]],
+ gloss:{would:"(would like = muốn, lịch sự)",like:"thích; muốn",iced:"có đá",hot:"nóng",thousand:"nghìn",here:"đây",nice:"tốt, vui",day:"ngày",black:"đen"},
+ q:[["What does Duc order?",["Green tea","Black coffee","Water"],1,"One black coffee, please."],["Does he want hot or iced?",["Hot","Iced","He doesn't say"],1,"Iced, please."],["How much is it?",["Thirteen thousand","Thirty thousand","Three thousand"],1,"It's thirty thousand dong."]]}
+];
+// Bài kiểm tra xếp lớp: 3 câu mỗi cấp. [cấp, câu hỏi, lựa chọn, đáp án]
+const PLACE=[
+[0,"\"Xin chào\" trong tiếng Anh là:",["Goodbye","Hello","Sorry"],1],
+[0,"Số 15 viết là:",["fifty","fifteen","five"],1],
+[0,"\"Cảm ơn\" → \"Thank you.\" Người kia đáp:",["You're welcome.","I'm fine.","Good night."],0],
+[1,"She ___ a nurse.",["am","is","are"],1],
+[1,"I ___ to work by bus every day.",["go","goes","going"],0],
+[1,"___ you like coffee?",["Are","Do","Does"],1],
+[2,"Yesterday I ___ an email to the hospital.",["send","sent","sended"],1],
+[2,"This hotel is ___ than that one.",["cheap","cheaper","cheapest"],1],
+[2,"You ___ wear a helmet on a motorbike. It's the law.",["must","can","would"],0],
+[3,"I ___ here since 2020.",["work","worked","have worked"],2],
+[3,"If you send the documents today, we ___ the claim next week.",["will process","processed","would processed"],0],
+[3,"Could you let me know ___ the payment will arrive?",["when","what","who"],0],
+[4,"The claim ___ by the insurer last Monday.",["approved","was approved","has approve"],1],
+[4,"He told me that he ___ the file the day before.",["sends","had sent","will send"],1],
+[4,"We regret ___ you that your claim has been declined.",["to inform","informing","inform"],0]];
+
 const ALL=[];for(const k in DECKS)DECKS[k].cards.forEach((c,i)=>ALL.push({id:k+i,deck:k,en:c[0],ipa:c[1],vi:c[2],ex:c[3],exv:c[4]}));
 DECKS.mine={name:"Từ của tôi",cards:[]};
 ALL.forEach(c=>{if(c.deck==="irr"){const r=IRR[+c.id.slice(3)];c.v1=r[0];c.v2=r[1];c.v3=r[2];c.f=r[4]}});
@@ -1134,13 +1325,14 @@ const LESSONS=[
  m:"Sau did / didn't dùng V1: ✗ didn't went → ✓ didn't go. Sau have / has và was / were dùng V3: ✗ have went → ✓ have gone. Không thêm -ed cho động từ bất quy tắc: ✗ sended, payed → ✓ sent, paid.",
  q:[["Yesterday she ___ to the hospital.",["go","went","gone"],1,"Có yesterday → quá khứ đơn → V2 went."],["Have you ___ the documents?",["send","sent","sended"],1,"have + V3 → sent."],["The claim was ___ last week.",["pay","paid","payed"],1,"Bị động: was + V3 → paid."]]}
 ];
+LESSONS.splice(2,0,...LESSONS_NEW.filter(l=>l.id[0]==="v"));LESSONS.push(...LESSONS_NEW.filter(l=>l.id[0]==="g"));
 const IV=[0,1,3,7,16,35,80],DAY=864e5;
 const MODES=[["srs","Ôn thẻ"],["quiz","Trắc nghiệm"],["listen","Nghe"],["fill","Điền từ"],["speak","Luyện nói"],["conj","Chia động từ"],["lessons","Bài học"],["dict","Chép chính tả"],["lcomp","Nghe hiểu"],["shadow","Đọc theo"],["read","Bài đọc"],["order","Sắp xếp câu"],["trans","Dịch"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>ymd(new Date()),yest=()=>ymd(new Date(Date.now()-DAY));
-const fresh=()=>({p:{},xp:0,streak:0,last:"",day:{d:today(),n:0,nw:0},deck:"all",mode:"srs",page:"today",done:{},hist:{},anim:1,tlv:1,tfix:1,tread:1,theme:"auto",goal:20,newPer:15,rate:.95});
+const fresh=()=>({p:{},xp:0,streak:0,last:"",day:{d:today(),n:0,nw:0},deck:"lv",mode:"srs",page:"today",done:{},hist:{},anim:1,tlv:1,tfix:1,tread:1,theme:"auto",goal:20,newPer:15,rate:.95});
 let S=fresh();
 try{const r=localStorage.getItem("avanki-en");if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 if(!MODES.some(m=>m[0]===S.mode)){if(S.mode==="learn")S.page="learn";if(S.mode==="list")S.page="vocab";S.mode="srs"}
@@ -1150,7 +1342,7 @@ mineSync();
 var SY=null;
 const save=()=>{try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}schedPush()};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pool=()=>S.deck==="all"?ALL:ALL.filter(c=>c.deck===S.deck);
+const pool=()=>S.deck==="all"?ALL:S.deck==="lv"?ALL.filter(c=>DLV[c.deck]===lv()):ALL.filter(c=>c.deck===S.deck);
 const streakNow=()=>(S.last===today()||S.last===yest())?S.streak:0;
 const isDue=c=>S.p[c.id]&&S.p[c.id].due<=Date.now();
 const newLeft=()=>{touch();return S.newPer+(S.day.extra||0)-S.day.nw};
@@ -1290,8 +1482,9 @@ function startMic(){const btn=$("#mic"),res=$("#spRes");
 // lessons
 let les=null,qa={};
 function vLesson(){
- if(!les){let g="";return LESSONS.map((l,i)=>{const h=l.g!==g?(g=l.g,`${i?"</div>":""}<h2 class="lh">${esc(g)}</h2><div class="ls">`):"";const d=S.done[l.id]!=null;
-  return h+`<button class="lc${d?" dn":""}" data-les="${l.id}"><span class="n">${d?"Đã xong":"Bài "+(i+1)}</span><b>${esc(l.t)}</b><span>${esc(l.s)}</span></button>`}).join("")+"</div>"}
+ if(!les){const card=l=>{const d=S.done[l.id]!=null;return`<button class="lc${d?" dn":""}" data-les="${l.id}"><span class="n">${d?"Đã xong":"Bài "+(LESSONS.indexOf(l)+1)}</span><b>${esc(l.t)}</b><span>${esc(l.s)}</span></button>`};
+  const sec=(t,arr,cur)=>arr.length?`<h2 class="lh">${t}${cur?`<span class="cur">● cấp của ní</span>`:""}</h2><div class="ls">${arr.map(card).join("")}</div>`:"";
+  return lvOrder().map(l=>sec(`${esc(LV[l][0])} <small>${esc(LV[l][1])}</small>`,LESSONS.filter(x=>LLV[x.id]===l),l===lv())).join("")+sec("Phương pháp học",LESSONS.filter(x=>LLV[x.id]==null),false)}
  const i=LESSONS.findIndex(l=>l.id===les),l=LESSONS[i];
  let h=`<div class="stage" style="margin-top:22px"><button class="btn" data-back="1">← Tất cả bài học</button><div class="fc" style="margin-top:12px"><div class="tag"><span>${esc(l.g)}</span><span>Bài ${i+1}/${LESSONS.length}</span></div>
  <div class="lt">${esc(l.t)}</div><p class="note" style="margin:0">${esc(l.s)}</p>`;
@@ -1356,7 +1549,7 @@ const CODE_RE=/^AVK-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
 SY={code:null,at:0,st:"",busy:false,again:false};
 try{const r=JSON.parse(localStorage.getItem("avanki-en-sync")||"null");if(r&&CODE_RE.test(r.code)){SY.code=r.code;SY.at=r.at||0;SY.user=r.user||null;SY.display=r.display||""}}catch(e){}
 const saveSY=()=>{try{localStorage.setItem("avanki-en-sync",JSON.stringify({code:SY.code,at:SY.at,user:SY.user||null,display:SY.display||""}))}catch(e){}};
-const payload=()=>({v:1,p:S.p,xp:S.xp,streak:S.streak,last:S.last,day:S.day,done:S.done,hist:S.hist||{},rd:S.rd||{},mine:S.mine||[]});
+const payload=()=>({v:1,p:S.p,xp:S.xp,streak:S.streak,last:S.last,day:S.day,done:S.done,hist:S.hist||{},rd:S.rd||{},mine:S.mine||[],lvl:S.lvl,lvlAt:S.lvlAt||0});
 async function rpc(fn,body){const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(body)});
  if(!r.ok){let m="HTTP "+r.status;try{const j=await r.json();if(j&&j.message)m=j.message}catch(e){}throw new Error(m)}const t=await r.text();return t?JSON.parse(t):null}
 function mergeIn(R){if(!R||typeof R!=="object")return false;const before=JSON.stringify(payload());
@@ -1366,6 +1559,7 @@ function mergeIn(R){if(!R||typeof R!=="object")return false;const before=JSON.st
  const RD={...(S.rd||{})};for(const k in R.rd||{})RD[k]=Math.max(RD[k]||0,R.rd[k]);S.rd=RD;
  const H={...(S.hist||{})};for(const k in R.hist||{})H[k]=Math.max(H[k]||0,R.hist[k]||0);S.hist=H;
  S.xp=Math.max(S.xp||0,R.xp||0);
+ if(R.lvl!=null&&(R.lvlAt||0)>(S.lvlAt||0)){S.lvl=R.lvl;S.lvlAt=R.lvlAt}
  if(R.last&&R.last>S.last){S.last=R.last;S.streak=R.streak||0}else if(R.last===S.last)S.streak=Math.max(S.streak||0,R.streak||0);
  if(R.day&&R.day.d){if(R.day.d>S.day.d)S.day=R.day;else if(R.day.d===S.day.d)S.day={d:S.day.d,n:Math.max(S.day.n,R.day.n||0),nw:Math.max(S.day.nw,R.day.nw||0),extra:Math.max(S.day.extra||0,R.day.extra||0)}}
  try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}
@@ -1511,6 +1705,7 @@ const READINGS=[
     ["What will there be at the party?",["A training session","Dinner, music and a lucky draw","A football match"],1,"dinner, music, and a lucky draw."],
     ["By when should you confirm?",["December 19","December 26","January 1"],0,"confirm your attendance … by December 19."]]}
 ];
+READINGS.unshift(...READINGS_NEW);
 // ===== Bước 2: Chép chính tả, Nghe hiểu, Đọc theo hội thoại, Bài đọc, Sắp xếp câu, Dịch =====
 const wc=s=>s.trim().split(/\s+/).length;
 function pickSentence(min,max){const P=pool().filter(c=>c.ex&&wc(c.ex)>=min&&wc(c.ex)<=max);const L=P.length?P:ALL.filter(c=>wc(c.ex)>=min&&wc(c.ex)<=max);return L[Math.floor(Math.random()*L.length)]}
@@ -1595,8 +1790,9 @@ const wrapWords=t=>esc(t).split(/(\s+)/).map(x=>/\s/.test(x)||!x?x:`<span class=
 // Bài đọc
 let rdId=null,rdQa={},rdShowVi=false;
 function vRead(){
- if(!rdId){const types=["Email","Thông báo","Hội thoại"];return`<p class="note" style="margin:16px 4px 0">Chạm vào bất kỳ từ nào trong bài để xem nghĩa và nghe phát âm.</p><div class="ls">${READINGS.map((r,i)=>{const d=(S.rd||{})[r.id];
-  return`<button class="lc${d!=null?" dn":""}" data-rd="${r.id}"><span class="n">${d!=null?`Đã xong · ${d}/${r.q.length} câu đúng`:"Bài "+(i+1)}</span><b>${esc(r.t)}</b><span><span class="bd ${r.type==="Hội thoại"?"k-speak":r.type==="Email"?"k-office":"k-meet"}">${r.type}</span> ${r.lines.length} câu</span></button>`}).join("")}</div>`}
+ if(!rdId){const card=r=>{const d=(S.rd||{})[r.id],i=READINGS.indexOf(r);
+  return`<button class="lc${d!=null?" dn":""}" data-rd="${r.id}"><span class="n">${d!=null?`Đã xong · ${d}/${r.q.length} câu đúng`:"Bài "+(i+1)}</span><b>${esc(r.t)}</b><span><span class="bd ${r.type==="Hội thoại"?"k-speak":r.type==="Email"?"k-office":"k-meet"}">${r.type}</span> ${r.lines.length} câu</span></button>`};
+  return`<p class="note" style="margin:16px 4px 0">Chạm vào bất kỳ từ nào trong bài để xem nghĩa và nghe phát âm.</p>`+lvOrder().map(l=>{const a=READINGS.filter(x=>RLV[x.id]===l);return a.length?`<h2 class="lh" style="margin-top:18px">${esc(LV[l][0])} <small>${esc(LV[l][1])}</small>${l===lv()?`<span class="cur">● cấp của ní</span>`:""}</h2><div class="ls">${a.map(card).join("")}</div>`:""}).join("")}
  const r=READINGS.find(x=>x.id===rdId),i=READINGS.indexOf(r),dlg=r.type==="Hội thoại";
  let h=`<div class="stage" style="margin-top:16px"><button class="btn" data-rdback="1">← Tất cả bài đọc</button><div class="fc" style="margin-top:12px" data-gl="${r.id}">
  <div class="tag"><span><span class="bd ${dlg?"k-speak":r.type==="Email"?"k-office":"k-meet"}">${r.type}</span></span><span>Bài ${i+1}/${READINGS.length}</span></div>
@@ -1633,6 +1829,7 @@ const SCEN=[
 {id:"partner",g:"Công việc & bồi thường",t:"Họp với đối tác bảo hiểm",d:"AI là đại diện công ty bảo hiểm, cùng ní rà báo cáo bồi thường tháng.",role:"You are a manager from an insurance company meeting a third-party administrator (TPA) to review the monthly claims report: number of claims, delays, declined claims and next steps.",user:"a TPA staff member presenting the report"},
 {id:"interview",g:"Công việc & bồi thường",t:"Phỏng vấn xin việc",d:"AI là nhà tuyển dụng phỏng vấn vị trí chuyên viên bồi thường.",role:"You are an HR interviewer at an international insurance company interviewing a candidate for a claims officer position. Ask one interview question at a time.",user:"a job candidate"},
 {id:"colleague",g:"Công việc & bồi thường",t:"Nói chuyện với đồng nghiệp nước ngoài",d:"AI là đồng nghiệp người nước ngoài mới vào công ty, nói chuyện phiếm.",role:"You are a friendly new colleague from Australia who just joined the office in Ho Chi Minh City. Make small talk about work, weekends, food and life in Vietnam.",user:"a local colleague"},
+{id:"intro",g:"Đời sống",t:"Làm quen",d:"AI là người bạn mới, hai bên giới thiệu tên, quê, công việc, sở thích.",role:"You are a friendly new friend meeting the learner for the first time at a coffee shop. Ask simple questions about their name, hometown, job, family and hobbies, one at a time.",user:"a person meeting a new friend"},
 {id:"hospital",g:"Đời sống",t:"Quầy lễ tân bệnh viện",d:"AI là lễ tân, ní là bệnh nhân muốn đăng ký khám.",role:"You are a receptionist at an international hospital. Help the patient register, ask about symptoms, ID and insurance card, and direct billing.",user:"a patient who wants to see a doctor"},
 {id:"doctor",g:"Đời sống",t:"Khám bác sĩ",d:"AI là bác sĩ, ní mô tả triệu chứng.",role:"You are a kind doctor at a clinic. Ask the patient about symptoms, how long they have had them, and give simple advice. Do not give real medical diagnoses; keep it as English practice.",user:"a patient describing symptoms"},
 {id:"restaurant",g:"Đời sống",t:"Gọi món ở nhà hàng",d:"AI là phục vụ, ní gọi món và thanh toán.",role:"You are a waiter at a restaurant. Greet the customer, explain dishes, take the order and handle the bill.",user:"a customer at the restaurant"},
@@ -1647,7 +1844,7 @@ const saveTU=()=>{try{localStorage.setItem("avanki-en-tutor",JSON.stringify({sc:
 const scen=()=>SCEN.find(s=>s.id===TU.sc)||(String(TU.sc||"").startsWith("rd:")?rdScen(TU.sc.slice(3)):null);
 const ERR={no_key:"Chưa cài khóa Gemini. Làm theo hướng dẫn bên dưới rồi bấm Thử lại.",bad_code:"Mã đồng bộ chưa hợp lệ. Vào Cài đặt kiểm tra lại phần Đồng bộ.",limit:"Hôm nay ní đã dùng hết lượt gia sư. Mai quay lại nhé!",gemini_limit:"Gemini đang hết lượt miễn phí, ní thử lại sau ít phút nhé.",gemini_key:"Khóa Gemini chưa đúng hoặc chưa được kích hoạt. Ní kiểm tra lại khóa trong Supabase.",gemini_unavailable:"Máy chủ Gemini đang bận, thử lại sau nhé.",net:"Không kết nối được, ní kiểm tra mạng nhé.",timeout:"Gia sư phản hồi quá lâu, ní bấm Thử lại nhé.",server:"Máy chủ gia sư gặp lỗi, thử lại sau nhé."};
 async function tutCall(mode){const s=scen();
- let r;try{r=await fetch(TUT_URL,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(45000):undefined,headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({code:SY.code,mode,level:S.tlv||1,role:s.role,user:s.user,msgs:TU.msgs.map(m=>({r:m.r,t:m.t}))})})}catch(e){throw new Error(e&&e.name==="TimeoutError"?"timeout":"net")}
+ let r;try{r=await fetch(TUT_URL,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(45000):undefined,headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify({code:SY.code,mode,level:lv(),role:s.role,user:s.user,msgs:TU.msgs.map(m=>({r:m.r,t:m.t}))})})}catch(e){throw new Error(e&&e.name==="TimeoutError"?"timeout":"net")}
  let d={};try{d=await r.json()}catch(e){d={error:"server"}}if(d.left!=null)TU.left=d.left;if(d.error)throw new Error(d.error);return d}
 async function tutRun(mode){if(TU.busy)return;TU.busy=true;TU.err=null;if(mode!=="hint")TU.hints=[];tutDraw();
  try{const d=await tutCall(mode);
@@ -1671,11 +1868,11 @@ function vTutor(){
  if(!SY||!SY.code)return head("","Gia sư AI","Trò chuyện với gia sư theo tình huống, có sửa lỗi và gợi ý")+`<div class="stage"><div class="fc"><div class="empty"><h2>Cần đăng nhập trước</h2><p class="note">Gia sư dùng tài khoản đồng bộ để bảo vệ lượt miễn phí của mỗi người, người lạ không xài ké được.</p><button class="btn acc" data-go="settings">Mở Cài đặt → Tài khoản</button></div></div></div>`;
  const s=scen();
  if(!s){let g="";return head("","Gia sư AI","Chọn tình huống, gia sư sẽ nhập vai và trò chuyện với ní")+
-  `<section class="card pad tset"><div class="set" style="padding:0 0 12px;border:0"><b>Trình độ</b>${seg("tlv",[[1,"Cơ bản"],[2,"Trung bình"],[3,"Khá"]])}</div>
+  `<section class="card pad tset"><div class="set" style="padding:0 0 12px;border:0"><b>Trình độ</b>${seg("lvl",LV.map((x,i)=>[i,x[0]]))}</div>
   <div class="tsrow"><div><b>Sửa lỗi câu của ní</b>${seg("tfix",[[1,"Bật"],[0,"Tắt"]])}</div><div><b>Tự đọc to câu trả lời</b>${seg("tread",[[1,"Bật"],[0,"Tắt"]])}</div></div></section>`+
   SCEN.map((x,i)=>{const h=x.g!==g?(g=x.g,`${i?"</div>":""}<h2 class="lh">${esc(g)}</h2><div class="ls">`):"";return h+`<button class="lc" data-tsc="${x.id}"><span class="n">${x.ask?"Hỏi đáp":"Nhập vai"}</span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>`}).join("")+"</div>"}
  const tActs=`<div class="acts"><button class="btn" data-tback="1">Đổi tình huống</button>${!s.ask&&TU.msgs.filter(m=>m.r==="me").length>=2?`<button class="btn acc" id="tSum">Tổng kết</button>`:""}<button class="btn" id="tRestart">Làm lại</button></div>`;
- return`<div class="hd"><div><small>Gia sư AI · ${["","Cơ bản","Trung bình","Khá"][S.tlv||1]}</small><h1>${esc(s.t)}</h1><p>${esc(s.d)}</p></div>${mq760.matches?"":tActs}</div>${mq760.matches?tActs.replace('class="acts"','class="acts tacts"'):""}
+ return`<div class="hd"><div><small>Gia sư AI · ${esc(lvName())}</small><h1>${esc(s.t)}</h1><p>${esc(s.d)}</p></div></div>${tActs.replace('class="acts"','class="acts tacts"')}
  <section class="card chatc"><div class="chat" id="chat">${TU.msgs.map(bubble).join("")}${TU.busy?`<div class="bb ai"><div class="bt typing"><i></i><i></i><i></i></div></div>`:""}</div>
  ${TU.err?`<div class="pad"><p class="fb no" style="margin:0">${esc(TU.err)}</p>${TU.err===ERR.no_key?KEY_GUIDE:""}<div class="row"><button class="btn acc" id="tRetry">Thử lại</button></div></div>`:""}
  ${TU.hints.length?`<div class="chips pad hints">${TU.hints.map(x=>`<button class="chip" data-hint="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:""}
@@ -1720,7 +1917,7 @@ const ACC_ERR={bad:"Sai tên đăng nhập hoặc PIN.",locked:"Nhập sai nhi�
 const accErr=e=>ACC_ERR[e&&e.message]||(String(e&&e.message).startsWith("HTTP")||e instanceof TypeError?"Không kết nối được, ní kiểm tra mạng nhé.":ACC_ERR[String(e.message).trim()]||"Có lỗi: "+e.message);
 function devId(){try{let d=localStorage.getItem("avanki-en-dev");if(!d){d=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("");localStorage.setItem("avanki-en-dev",d)}return d}catch(e){return""}}
 function devName(){const u=navigator.userAgent||"";return /iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?(/Mobile/.test(u)?"Điện thoại Android":"Máy tính bảng Android"):/Windows/.test(u)?"Máy tính Windows":/Mac/.test(u)?"Máy Mac":"Máy tính"}
-const LEARN_KEYS=["p","xp","streak","last","day","done","hist","rd","mine"];
+const LEARN_KEYS=["p","xp","streak","last","day","done","hist","rd","mine","lvl","lvlAt"];
 function applyRemote(R){const f=fresh();LEARN_KEYS.forEach(k=>{S[k]=R&&R[k]!=null?R[k]:f[k]});mineSync();DICT=null;try{localStorage.setItem("avanki-en",JSON.stringify(S))}catch(e){}}
 function clearLocal(){const f=fresh();LEARN_KEYS.forEach(k=>S[k]=f[k]);mineSync();DICT=null;try{localStorage.setItem("avanki-en",JSON.stringify(S));localStorage.removeItem("avanki-en-tutor")}catch(e){}TU={sc:null,msgs:[],hints:[],busy:false,left:null,err:null}}
 let accTab="login",accBusy=false;
@@ -1768,23 +1965,68 @@ function vSync(){
 
 // pages
 const head=(sm,t,sub,acts)=>`<div class="hd"><div>${sm?`<small>${sm}</small>`:""}<h1>${t}</h1><p>${sub}</p></div>${acts?`<div class="acts">${acts}</div>`:""}</div>`;
-const GROUPS=[["work","Công việc",["base","daily","office","meet","claim","irr","work","jobs"]],["life","Đời sống",["routine","family","feel","weather","time"]],["out","Ra ngoài",["shop","food","trans","travel"]],["hf","Sức khỏe & tài chính",["hosp","health","bank"]],["mine","Của tôi",["mine"]]];
+// ===== Lộ trình 5 cấp =====
+const LV=[["Vỡ lòng","dưới A1","Chữ cái, phát âm, số đếm, chào hỏi, câu thật ngắn"],["Sơ cấp","A1","To be, hiện tại đơn, gia đình, mua sắm, giờ giấc"],["Nghiệp dư","A2","Quá khứ, động từ bất quy tắc, đi lại, ăn uống, sức khỏe"],["Trung cấp","B1","Hiện tại hoàn thành, câu điều kiện, công sở, ngân hàng"],["Khá","B2","Bị động, câu gián tiếp, họp hành, email và hồ sơ bồi thường"]];
+const DLV={hello:0,num:0,things:0,base:1,daily:1,routine:1,family:1,time:1,shop:1,food:2,trans:2,travel:2,feel:2,weather:2,health:2,hosp:2,irr:2,office:3,jobs:3,work:3,bank:3,meet:4,claim:4};
+const LLV={v1:0,v2:0,v3:0,v4:0,v5:0,g1:1,g2:1,g3:1,g7:1,g8:1,g9:1,g4:2,g5:2,g10:2,g11:2,g13:2,g6:3,g14:3,g12:4,g15:4};
+const RLV={n1:0,n2:0,r7:1,r9:1,r3:2,r10:2,r4:3,r8:3,r2:3,r5:3,r1:4,r6:4};
+const lv=()=>S.lvl!=null?S.lvl:Math.min(3,Math.max(1,S.tlv||1));
+const lvName=(l=lv())=>LV[l][0];
+const lvDecks=(l=lv())=>Object.keys(DLV).filter(k=>DLV[k]===l&&DECKS[k]);
+// Ưu tiên cấp hiện tại, rồi các cấp thấp hơn (từ gần tới xa), rồi các cấp cao hơn
+const lvOrder=()=>{const l=lv(),o=[l];for(let i=l-1;i>=0;i--)o.push(i);for(let i=l+1;i<LV.length;i++)o.push(i);return o};
+function lvProg(l=lv()){const cs=ALL.filter(c=>DLV[c.deck]===l),ls=LESSONS.filter(x=>LLV[x.id]===l),rs=READINGS.filter(x=>RLV[x.id]===l);
+ const parts=[[cs.filter(c=>S.p[c.id]).length,cs.length],[ls.filter(x=>S.done[x.id]!=null).length,ls.length],[rs.filter(x=>(S.rd||{})[x.id]!=null).length,rs.length]].filter(p=>p[1]);
+ const pct=parts.length?Math.round(parts.reduce((s,p)=>s+p[0]/p[1],0)/parts.length*100):0;
+ return{pct,cards:[parts[0]?.[0]||0,cs.length],les:[ls.filter(x=>S.done[x.id]!=null).length,ls.length],rd:[rs.filter(x=>(S.rd||{})[x.id]!=null).length,rs.length]}}
+function setLv(l){S.lvl=l;S.lvlAt=Date.now();S.grp="lv";S.deck="lv";save()}
+const lvBadge=l=>l==null?"":`<span class="bd lvb lv${l}">${esc(LV[l][0])}</span>`;
+function vLvCard(){const l=lv(),P=lvProg(l),up=P.pct>=80&&l<4;
+ if(S.lvl==null)return`<section class="card span4 lvc"><div class="lvi"><div><div class="lab">Lộ trình học</div><h2>Ní đang ở trình độ nào?</h2><p class="sub">Làm bài kiểm tra xếp lớp 15 câu (khoảng 3 phút), app sẽ gợi ý cấp phù hợp và sắp bài theo cấp đó.</p></div>
+  <div class="acts"><button class="btn acc" data-go="place">Làm bài xếp lớp</button><button class="btn" data-go="settings">Tự chọn cấp</button></div></div></section>`;
+ return`<section class="card span4 lvc"><div class="lvi"><div><div class="lab">Lộ trình · cấp ${l+1}/5</div><h2>${esc(LV[l][0])} <small>${esc(LV[l][1])}</small></h2><p class="sub">${esc(LV[l][2])}</p></div>
+  <div class="lvp"><div class="lvsteps">${LV.map((x,i)=>`<i class="${i<l?"d":i===l?"c":""}" title="${esc(x[0])}"></i>`).join("")}</div>
+  <div class="bar2"><i style="width:${P.pct}%;background:var(--acc)"></i></div><p class="sub">${P.pct}% cấp này · ${P.cards[0]}/${P.cards[1]} từ · ${P.les[0]}/${P.les[1]} bài học · ${P.rd[0]}/${P.rd[1]} bài đọc</p></div>
+  <div class="acts">${up?`<button class="btn acc" data-lvup="1">Lên cấp ${esc(LV[l+1][0])} →</button>`:""}<button class="btn" data-go="settings">Đổi cấp</button></div></div></section>`}
+// Bài kiểm tra xếp lớp
+let pt=null;
+function ptStart(){pt={i:0,a:[],q:PLACE.map(x=>x)};S.page="place";render();scrollTo(0,0)}
+function ptResult(){const sc=LV.map((_,l)=>PLACE.filter((x,i)=>x[0]===l&&pt.a[i]===x[3]).length);let r=4;for(let l=0;l<5;l++)if(sc[l]<2){r=l;break}return{sc,r}}
+function vPlace(){if(!pt)pt={i:0,a:[]};
+ if(pt.i>=PLACE.length){const{sc,r}=ptResult();
+  return head("","Kết quả xếp lớp",`Ní đúng <b>${pt.a.filter((a,i)=>a===PLACE[i][3]).length}</b>/${PLACE.length} câu`)+
+  `<div class="stage"><div class="fc"><div class="lab">App gợi ý</div><div class="lt">${esc(LV[r][0])} <small class="note">${esc(LV[r][1])}</small></div><p class="note">${esc(LV[r][2])}</p>
+  <div class="ptl">${LV.map((x,l)=>`<div class="${l===r?"c":""}"><span>${esc(x[0])}</span><div class="bar2"><i style="width:${sc[l]/3*100}%;background:${sc[l]>=2?"var(--good)":"var(--warn)"}"></i></div><b>${sc[l]}/3</b></div>`).join("")}</div>
+  <div class="row" style="margin-top:18px"><button class="btn acc" data-ptset="${r}">Học cấp ${esc(LV[r][0])}</button><button class="btn" data-ptagain="1">Làm lại</button></div>
+  <p class="note" style="margin-bottom:0">Muốn cấp khác thì chọn bên dưới. Ní đổi lại lúc nào cũng được trong Cài đặt.</p>
+  <div class="chips" style="margin-top:8px">${LV.map((x,l)=>`<button class="chip" data-ptset="${l}">${esc(x[0])}</button>`).join("")}</div></div></div>`}
+ const x=PLACE[pt.i];
+ return head("","Kiểm tra xếp lớp","Chọn đáp án đúng. Không chắc thì chọn \"Chưa biết\", đừng đoán bừa nhé.")+
+ `<div class="stage"><div class="fc"><div class="tag"><span>Câu ${pt.i+1}/${PLACE.length}</span><button class="btn" data-ptquit="1" style="min-height:32px;padding:4px 12px">Thoát</button></div>
+ <div class="bar2" style="margin:6px 0 16px"><i style="width:${pt.i/PLACE.length*100}%;background:var(--acc)"></i></div>
+ <div class="lt" style="font-size:22px">${esc(x[1])}</div>
+ <div class="opts" style="margin-top:14px">${x[2].map((o,oi)=>`<button class="opt" data-pta="${oi}">${esc(o)}</button>`).join("")}<button class="opt" data-pta="-1" style="opacity:.75">Chưa biết</button></div></div></div>`}
+
+const GROUPS=[["start","Khởi đầu",["hello","num","things"]],["work","Công việc",["base","daily","office","meet","claim","irr","work","jobs"]],["life","Đời sống",["routine","family","feel","weather","time"]],["out","Ra ngoài",["shop","food","trans","travel"]],["hf","Sức khỏe & tài chính",["hosp","health","bank"]],["mine","Của tôi",["mine"]]];
 const grpOf=k=>(GROUPS.find(g=>g[2].includes(k))||GROUPS[0])[0];
-const curGrp=()=>S.grp||(S.deck!=="all"?grpOf(S.deck):"work");
-const grpDecks=()=>GROUPS.find(g=>g[0]===curGrp())[2];
-const deckChips=()=>`<div class="chips gr">${GROUPS.map(([k,n])=>`<button class="chip gchip" data-gr="${k}" aria-pressed="${k===curGrp()}">${n}</button>`).join("")}</div>
- <div class="chips" style="margin-top:8px">${[["all","Tất cả"],...grpDecks().map(k=>[k,DECKS[k].name])].map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${S.deck===k}">${esc(n)}</button>`).join("")}</div>`;
+const grpKs=k=>k==="lv"?lvDecks():(GROUPS.find(g=>g[0]===k)||GROUPS[0])[2];
+const curGrp=()=>S.grp||(S.deck!=="all"&&S.deck!=="lv"?grpOf(S.deck):"lv");
+const grpDecks=()=>grpKs(curGrp());
+const deckChips=()=>`<div class="chips gr"><button class="chip gchip" data-gr="lv" aria-pressed="${curGrp()==="lv"}">Cấp ${esc(lvName())}</button>${GROUPS.map(([k,n])=>`<button class="chip gchip" data-gr="${k}" aria-pressed="${k===curGrp()}">${n}</button>`).join("")}</div>
+ <div class="chips" style="margin-top:8px">${[...(curGrp()==="lv"?[["lv","Cả cấp"]]:[]),["all","Tất cả"],...grpDecks().map(k=>[k,DECKS[k].name])].map(([k,n])=>`<button class="chip" data-d="${k}" aria-pressed="${S.deck===k}">${esc(n)}</button>`).join("")}</div>`;
 let tf="all";
 function tasks(){const T=[],now=Date.now();
+ if(S.lvl==null)T.push({f:"lesson",dc:"l",bc:"lvb",badge:"Xếp lớp",title:"Làm bài kiểm tra xếp lớp",sub:"15 câu, khoảng 3 phút · app gợi ý cấp phù hợp",min:3,go:"place"});
+ else if(S.lvl<4&&lvProg().pct>=80)T.push({f:"lesson",dc:"l",bc:"lvb",badge:"Lên cấp",title:`Lên cấp ${LV[S.lvl+1][0]}`,sub:`Ní đã xong ${lvProg().pct}% cấp ${LV[S.lvl][0]}`,min:1,go:"lvup"});
  for(const k in DECKS){const cs=ALL.filter(c=>c.deck===k),due=cs.filter(isDue).length;
   if(due)T.push({f:"card",dc:"",bc:"k-"+k,badge:DECKS[k].name,title:`Ôn ${due} thẻ đến hạn`,sub:`${DECKS[k].name} · ${cs.length} thẻ`,min:Math.max(1,Math.round(due*.4)),go:"practice:srs:"+k})}
  touch();const left=newLeft();
- if(left>0){const k=Object.keys(DECKS).find(k=>ALL.some(c=>c.deck===k&&!S.p[c.id]));
+ if(left>0){let k;for(const l of lvOrder()){k=lvDecks(l).find(k=>ALL.some(c=>c.deck===k&&!S.p[c.id]));if(k)break}
   if(k){const un=ALL.filter(c=>c.deck===k&&!S.p[c.id]).length,n=Math.min(left,un);
    T.push({f:"card",dc:"n",bc:"k-"+k,badge:DECKS[k].name,title:`Học ${n} thẻ mới`,sub:`${DECKS[k].name} · còn ${un} thẻ chưa học`,min:Math.max(1,Math.round(n*.6)),go:"practice:srs:"+k})}}
- const nl=LESSONS.find(l=>S.done[l.id]==null);
- if(nl)T.push({f:"lesson",dc:"l",bc:"k-lesson",badge:"Bài học",title:nl.t,sub:`Bài ${LESSONS.indexOf(nl)+1} · ${nl.s}`,min:nl.q?8:5,go:"lesson:"+nl.id});
- const nr=READINGS.find(r=>(S.rd||{})[r.id]==null);if(nr)T.push({f:"lesson",dc:"l",bc:"k-office",badge:"Đọc",title:nr.t,sub:`Bài đọc · ${nr.type} · ${nr.lines.length} câu`,min:6,go:"read:"+nr.id});
+ let nl=null;for(const l of lvOrder()){nl=LESSONS.find(x=>LLV[x.id]===l&&S.done[x.id]==null);if(nl)break}if(!nl)nl=LESSONS.find(l=>S.done[l.id]==null);
+ if(nl)T.push({f:"lesson",dc:"l",bc:"k-lesson",badge:"Bài học",title:nl.t,sub:`${LLV[nl.id]!=null?LV[LLV[nl.id]][0]+" · ":""}${nl.s}`,min:nl.q?8:5,go:"lesson:"+nl.id});
+ let nr=null;for(const l of lvOrder()){nr=READINGS.find(x=>RLV[x.id]===l&&(S.rd||{})[x.id]==null);if(nr)break}if(nr)T.push({f:"lesson",dc:"l",bc:"k-office",badge:"Đọc",title:nr.t,sub:`Bài đọc · ${nr.type} · ${nr.lines.length} câu`,min:6,go:"read:"+nr.id});
  if(SY&&SY.code)T.push({f:"speak",dc:"s",bc:"k-speak",badge:"Gia sư",title:"Trò chuyện với gia sư AI",sub:"Nhập vai theo tình huống, có sửa lỗi và gợi ý",min:10,go:"tutor"});
  T.push({f:"speak",dc:"s",bc:"k-speak",badge:"Nói",title:"Luyện nói 5 câu",sub:"Nghe mẫu rồi đọc to, app chấm điểm",min:5,go:"practice:speak:all"});
  return T}
@@ -1801,7 +2043,7 @@ function vToday(){const d=new Date(),T=tasks(),due=ALL.filter(isDue).length,cnt=
  const mx=Math.max(10,...days.map(x=>x.v)),wk=days.reduce((s,x)=>s+x.v,0);
  const ic=p=>`<span class="ico"><svg class="i" viewBox="0 0 24 24">${p}</svg></span>`;
  return head(date,greet(d.getHours())+(SY&&SY.display?", "+esc(SY.display):""),`Có <b>${due}</b> thẻ cần ôn và <b>${nLeft}</b> thẻ mới đang chờ ní`)+
- `<div class="bento">
+ `<div class="bento">${vLvCard()}
  <section class="card hero"><div class="lab">Thẻ cần ôn hôm nay ${ic('<path d="M4 7h16M4 12h10M4 17h7"/>')}</div>
   <div class="big"><span data-count="${due}">${due}</span><small> thẻ</small></div><div class="sub"><span class="up">+${nLeft} mới</span>mục tiêu hôm nay ${gn}/${S.goal} lượt</div>
   <div class="acts"><button class="btn acc" data-go="practice:srs:all">Ôn ngay</button><button class="btn" data-go="learn">+ Học bài mới</button></div>
@@ -1831,7 +2073,7 @@ const SKILLS=[
  ["read","Đọc",'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/>',[["read","Bài đọc"]],[]],
  ["write","Viết",'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',[["order","Sắp xếp câu"],["trans","Dịch Việt → Anh"]],[]]];
 const MODE_SKILL={srs:"vocab",quiz:"vocab",lessons:"grammar",fill:"grammar",conj:"grammar",listen:"listen",speak:"speak",dict:"listen",lcomp:"listen",shadow:"speak",read:"read",order:"write",trans:"write"};
-const SKILL_SUB={vocab:"Ôn thẻ theo lịch và trắc nghiệm nghĩa",grammar:"Bài học có công thức, ví dụ, bài tập; điền từ; chia động từ",listen:"Luyện tai với giọng đọc tiếng Anh",speak:"Đọc to, app nghe và chấm điểm",read:"10 bài đọc: email, thông báo, hội thoại · chạm từ để xem nghĩa",write:"Sắp xếp từ thành câu và dịch câu sang tiếng Anh"};
+const SKILL_SUB={vocab:"Ôn thẻ theo lịch và trắc nghiệm nghĩa",grammar:"Bài học có công thức, ví dụ, bài tập; điền từ; chia động từ",listen:"Luyện tai với giọng đọc tiếng Anh",speak:"Đọc to, app nghe và chấm điểm",read:"Bài đọc theo cấp: email, thông báo, hội thoại · chạm từ để xem nghĩa",write:"Sắp xếp từ thành câu và dịch câu sang tiếng Anh"};
 const skillOf=()=>SKILLS.find(s=>s[0]===S.skill)||SKILLS[0];
 function setSkill(k){S.skill=k;S.skm=S.skm||{};const sk=skillOf();if(sk[3].length)S.mode=S.skm[k]&&sk[3].some(m=>m[0]===S.skm[k])?S.skm[k]:sk[3][0][0];les=null;flipped=false}
 function vLearn(){const sk=skillOf(),m=S.mode,ld=LESSONS.filter(l=>S.done[l.id]!=null).length;
@@ -1854,7 +2096,7 @@ const FOCUS_MODES=["srs","quiz","listen","fill","conj","dict","lcomp","order","t
 let noFocus=false,sheetOpen=false,lastY=0;
 const mq760=matchMedia("(max-width:760px)");
 const isFocus=()=>mq760.matches&&S.page==="learn"&&FOCUS_MODES.includes(S.mode)&&!noFocus;
-function fbar(sk){const mn=(sk[3].find(x=>x[0]===S.mode)||["",""])[1],dn=S.mode==="conj"?"Bất quy tắc":S.deck==="all"?"Tất cả bộ":(DECKS[S.deck]||{name:""}).name,gn=Math.min(S.day.n,S.goal);
+function fbar(sk){const mn=(sk[3].find(x=>x[0]===S.mode)||["",""])[1],dn=S.mode==="conj"?"Bất quy tắc":S.deck==="all"?"Tất cả bộ":S.deck==="lv"?"Cả cấp "+lvName():(DECKS[S.deck]||{name:""}).name,gn=Math.min(S.day.n,S.goal);
  return`<div class="fbar"><button class="ib" data-fexit="1" aria-label="Hiện lại các lựa chọn">✕</button><button class="fsum" id="fOpen"><b>${esc(sk[1])} · ${esc(mn)}</b><span>${esc(dn)} · đổi ▾</span></button><div class="fprog" title="Mục tiêu hôm nay"><div><i style="width:${gn/S.goal*100}%"></i></div><span>${gn}/${S.goal}</span></div></div>`}
 new MutationObserver(()=>{if(!document.body.classList.contains("focus"))return;const fb=document.getElementById("fb"),x=document.getElementById("fbx");
  if(fb&&x&&fb.childNodes.length){x.replaceChildren(...fb.childNodes);x.dataset.st=x.querySelector(".fb.no")?"no":x.querySelector(".fb.ok")?"ok":"";x.hidden=false;x.classList.remove("in");void x.offsetWidth;x.classList.add("in")}}).observe(document.getElementById("main"),{childList:true,subtree:true});
@@ -1875,6 +2117,7 @@ const seg=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>`<button class="chip
 let deferred=null;
 function vSettings(){return head("","Cài đặt","Tài khoản, giao diện, việc học và sao lưu tiến độ")+
  `<div class="sg">${vSync()}<section class="card"><div class="ch"><h2>Giao diện và việc học</h2></div>
+ <div class="set"><b>Trình độ</b>${seg("lvl",LV.map((x,i)=>[i,x[0]]))}<p class="note" style="margin:8px 0 0">${S.lvl!=null?`${esc(LV[S.lvl][1])} · ${esc(LV[S.lvl][2])}`:"Chưa chọn cấp. Làm bài xếp lớp để app gợi ý."}</p><div class="row" style="margin-top:10px"><button class="btn" data-go="place">Làm bài kiểm tra xếp lớp</button></div></div>
  <div class="set"><b>Giao diện</b>${seg("theme",[["auto","Tự động theo máy"],["light","Sáng"],["dark","Tối"]])}</div>
  <div class="set"><b>Mục tiêu mỗi ngày</b>${seg("goal",[[10,"10 lượt"],[20,"20 lượt"],[30,"30 lượt"]])}</div>
  <div class="set"><b>Thẻ mới mỗi ngày</b>${seg("newPer",[[10,"10 thẻ"],[15,"15 thẻ"],[20,"20 thẻ"]])}</div>
@@ -1894,13 +2137,15 @@ function render(){
  const hr=new Date().getHours();$("#hi").textContent=(hr<11?"Chào buổi sáng":hr<13?"Chào buổi trưa":hr<18?"Chào buổi chiều":"Chào buổi tối")+(SY&&SY.display?", "+SY.display:"");
  if(listening&&rec){rec._dead=true;try{rec.abort()}catch(e){}listening=false}
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.page===S.page));
- const p=S.page;$("#main").innerHTML=p==="learn"?vLearn():p==="tutor"?vTutor():p==="vocab"?vVocab():p==="settings"?vSettings():vToday();
+ const p=S.page;$("#main").innerHTML=p==="learn"?vLearn():p==="tutor"?vTutor():p==="vocab"?vVocab():p==="settings"?vSettings():p==="place"?vPlace():vToday();
  if(p==="learn"&&S.mode==="listen")setTimeout(()=>say(cur.en),250);
  if(p==="learn"&&(S.mode==="dict"||S.mode==="lcomp"))setTimeout(()=>say(cur.ex),300);
  if(p==="learn"&&S.mode==="order")ordDraw();
  if(p==="learn"&&(S.mode==="fill"||S.mode==="conj"||S.mode==="trans"))$("#fi")?.focus({preventScroll:true});
  afterRender(entering)}
 function go(s){const a=s.split(":");
+ if(a[0]==="place")return ptStart();
+ if(a[0]==="lvup"){if(lv()<4){setLv(lv()+1);toast("Chúc mừng! Ní đã lên cấp "+lvName());setTimeout(()=>confetti(innerWidth/2,innerHeight*.35,200),200)}S.page="today";render();return scrollTo(0,0)}
  if(a[0]==="lesson")return openLes(a[1]);
  if(a[0]==="read")return openRd(a[1]);
  if(a[0]==="practice"){noFocus=false;sheetOpen=false;S.page="learn";S.mode=a[1];S.skill=MODE_SKILL[a[1]]||"vocab";S.skm=S.skm||{};S.skm[S.skill]=a[1];if(a[2])S.deck=a[2]}else if(a[0]==="learn"){S.page="learn";S.skill="grammar";S.mode="lessons";les=null}else S.page=a[0]
@@ -1935,11 +2180,16 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
  if(ds.say!==undefined)return say(ds.say,!!ds.slow);
  if(ds.go)return go(ds.go);
  if(ds.d){noFocus=false;sheetOpen=false;S.deck=ds.d;flipped=false;save();if(S.page==="vocab"){document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.deck));$("#vt").innerHTML=vTable();return}return render()}
- if(ds.gr){S.grp=ds.gr;const ks=GROUPS.find(g=>g[0]===ds.gr)[2];if(S.deck!=="all"&&!ks.includes(S.deck))S.deck=ks[0];flipped=false;save();return render()}
+ if(ds.gr){S.grp=ds.gr;const ks=grpKs(ds.gr);if(ds.gr==="lv")S.deck="lv";else if(S.deck!=="all"&&!ks.includes(S.deck))S.deck=ks[0];flipped=false;save();return render()}
  if(ds.sk){noFocus=false;sheetOpen=false;setSkill(ds.sk);save();lastPage=null;return render()}
  if(ds.m){noFocus=false;sheetOpen=false;S.skm=S.skm||{};S.skm[S.skill||MODE_SKILL[ds.m]]=ds.m;if(MODE_SKILL[ds.m])S.skill=MODE_SKILL[ds.m];if(ds.m==="lessons")les=null;S.mode=ds.m;flipped=false;save();return render()}
  if(ds.f){tf=ds.f;return render()}
- if(ds.set){const[k,v]=ds.set.split(":");S[k]=isNaN(+v)?v:+v;save();if(k==="theme")applyTheme();return render()}
+ if(ds.lvup)return go("lvup");
+ if(ds.pta!=null){pt.a[pt.i]=+ds.pta;pt.i++;render();return scrollTo(0,0)}
+ if(ds.ptagain)return ptStart();
+ if(ds.ptquit){pt=null;S.page="today";render();return scrollTo(0,0)}
+ if(ds.ptset!=null){setLv(+ds.ptset);pt=null;S.page="today";toast("Đã chọn cấp "+lvName());render();return scrollTo(0,0)}
+ if(ds.set){const[k,v]=ds.set.split(":");if(k==="lvl"){setLv(+v);toast("Đã chuyển sang cấp "+LV[+v][0]);const y=scrollY;render();return scrollTo(0,y)}S[k]=isNaN(+v)?v:+v;save();if(k==="theme")applyTheme();return render()}
  if(ds.les)return openLes(ds.les);
  if(ds.back){les=null;lastPage=null;render();return scrollTo(0,0)}
  if(ds.nav)return openLes(LESSONS[+ds.nav].id);
