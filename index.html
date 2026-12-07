@@ -2075,13 +2075,13 @@ function topicRow(){if(mq760.matches)return picker("tp");
 const PE="cubic-bezier(.2,.8,.2,1)";
 function pickRender(){const y=scrollY;render();scrollTo(0,y)}
 function pickOpenAnim(x0){const g=document.querySelector(".spick.open");if(!g)return;const cs=[...g.children],b0=cs[0].offsetLeft;
- if(x0!=null)cs[0].animate([{transform:`translateX(${x0-cs[0].getBoundingClientRect().left}px)`},{transform:"none"}],{duration:260,easing:PE});
- cs.slice(1).forEach((c,i)=>c.animate([{opacity:0,transform:`translateX(${b0-c.offsetLeft}px)`},{opacity:1,transform:"none"}],{duration:320,delay:30+i*40,easing:PE,fill:"backwards"}))}
+ if(x0!=null)cs[0].animate([{transform:`translateX(${x0-cs[0].getBoundingClientRect().left}px)`},{transform:"none"}],{duration:420,easing:PE});
+ cs.slice(1).forEach((c,i)=>c.animate([{opacity:0,transform:`translateX(${b0-c.offsetLeft}px)`},{opacity:1,transform:"none"}],{duration:520,delay:60+i*70,easing:PE,fill:"backwards"}))}
 function pickCollapse(btn,done){const g=btn.closest(".spick"),cs=[...g.children],b0=cs[0].offsetLeft;cs.forEach(c=>c.classList.toggle("on",c===btn));
  g.scrollTo?.({left:0,behavior:"smooth"});
- setTimeout(()=>{cs.forEach((c,i)=>{const dx=b0-c.offsetLeft;if(c===btn)c.animate([{transform:"none"},{transform:`translateX(${dx}px)`}],{duration:280,easing:PE,fill:"forwards"});
-  else c.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${dx}px) scale(.9)`}],{duration:240,delay:(cs.length-i)*20,easing:PE,fill:"forwards"})});
-  setTimeout(done,300+cs.length*20)},btn===cs[0]?0:130)}
+ setTimeout(()=>{cs.forEach((c,i)=>{const dx=b0-c.offsetLeft;if(c===btn)c.animate([{transform:"none"},{transform:`translateX(${dx}px)`}],{duration:460,easing:PE,fill:"forwards"});
+  else c.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${dx}px) scale(.9)`}],{duration:400,delay:(cs.length-i)*35,easing:PE,fill:"forwards"})});
+  setTimeout(done,480+cs.length*35)},btn===cs[0]?0:200)}
 function pickApply(k,v){openPick=null;
  if(k==="tp"){S.deck=v;flipped=false}
  else if(k==="md"){if(v==="__sk"){openPick="sk";return"open"}S.skm=S.skm||{};S.skm[S.skill]=v;S.mode=v;flipped=false}
