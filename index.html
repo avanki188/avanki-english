@@ -2201,7 +2201,7 @@ function vLearn(){const sk=skillOf(),m=S.mode,ld=LESSONS.filter(l=>S.done[l.id]!
 const FOCUS_MODES=["srs","quiz","listen","fill","conj","dict","lcomp","order","trans","speak"];
 let noFocus=false,sheetOpen=false,lastY=0;
 const mq760=matchMedia("(max-width:760px)"),mqW=matchMedia("(min-width:1001px)");
-const isFocus=()=>mq760.matches&&S.page==="learn"&&FOCUS_MODES.includes(S.mode)&&!noFocus;
+const isFocus=()=>mq760.matches&&S.page==="learn"&&FOCUS_MODES.includes(S.mode);
 function fbar(sk){const gn=Math.min(S.day.n,S.goal),hint=!S.fhDone&&(S.fhN||0)<=3;
  return`<div class="fbar${openPick?" pk":""}${hint?" hint":""}"><div class="fbr"><button class="ib" data-fexit="1" aria-label="Thoát chế độ tập trung">✕</button>${openPick==="sk"?picker("sk"):picker("md")}${S.mode==="conj"?"":picker("tp")}${lvTag(1)}</div>
  <div class="fpr"><div><i style="width:${gn/S.goal*100}%"></i></div><span>${gn}/${S.goal}</span></div>${hint&&!openPick?`<div class="fhint">Chạm vào thẻ để đổi bài · ✕ để thoát</div>`:""}</div>`}
