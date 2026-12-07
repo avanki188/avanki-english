@@ -331,6 +331,13 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 }
 @keyframes pkp{0%,100%{box-shadow:0 0 0 0 rgba(20,150,120,0)}50%{box-shadow:0 0 0 5px rgba(20,150,120,.28)}}
 .fbar{display:none}
+.rows3{display:grid;gap:2px;margin:-6px 0 6px}
+.r3{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:6px;min-height:42px}
+.r3l{font-size:12px;font-weight:700;color:var(--mute)}
+.r3 .spick .ch .i{width:16px;height:16px}
+.r3p{margin-top:6px}
+@media(max-width:760px){body.focus .lhead{display:block!important}body.focus .fbar{display:none!important}body.focus .stage{margin-top:4px}
+ .lhead .hd p:empty{display:none}.lhead .hd{margin-bottom:12px}}
 @media(max-width:760px){
  .bar{transition:transform .3s ease}body.hidebar .bar{transform:translateY(-140%)}
  body.focus .lhead,body.focus .keys{display:none}body.focus main{padding-bottom:300px}
@@ -2064,16 +2071,20 @@ const lvTag=(sm)=>`<button class="lvtag${sm?" sm":""}" data-lvtag="1" title="Đ�
 function topicOpts(){const ks=lvDecks(),o=[["lv","Tất cả"],...ks.map(k=>[k,DECKS[k].name])];if((DECKS.mine?.cards||[]).length)o.push(["mine","Của tôi"]);
  if(!o.some(x=>x[0]===S.deck)&&S.deck!=="conj")o.push([S.deck,(S.deck==="all"?"Tất cả bộ":DECKS[S.deck]?.name||S.deck)+(DLV[S.deck]!=null?" · "+LV[DLV[S.deck]][0]:"")]);return o}
 function pickOpts(k){const sk=skillOf();
- if(k==="tp")return{lab:"Chủ đề",cur:S.deck,o:topicOpts()};
- if(k==="md")return{lab:"",cur:S.mode,o:[...sk[3],["__sk","Kỹ năng khác"]]};
- return{lab:"Kỹ năng",cur:sk[0],o:SKILLS.filter(x=>x[3].length).map(x=>[x[0],x[1]])}}
+ if(k==="tp")return{lab:"",cur:S.deck,o:topicOpts()};
+ if(k==="md")return{lab:"",cur:S.mode,o:sk[3]};
+ return{lab:"",cur:sk[0],o:SKILLS.filter(x=>x[3].length).map(x=>[x[0],x[1],x[2]])}}
 function picker(k){const P=pickOpts(k),cur=P.o.find(x=>x[0]===P.cur)||P.o[0],lab=P.lab?`<small>${P.lab}</small>`:"";
- if(openPick!==k)return`<div class="spick" data-pk="${k}"><button class="ch spc" data-pko="${k}">${lab}${esc(cur[1])}</button></div>`;
- return`<div class="spick open" data-pk="${k}"><button class="ch on" data-pkc="${k}">${lab}${esc(cur[1])}</button>${P.o.filter(x=>x!==cur).map(x=>`<button class="ch" data-pkv="${k}|${esc(x[0])}">${esc(x[1])}</button>`).join("")}</div>`}
+ const tx=x=>(x[2]?`<svg class="i" viewBox="0 0 24 24">${x[2]}</svg>`:"")+esc(x[1]);
+ if(openPick!==k)return`<div class="spick" data-pk="${k}"><button class="ch spc" data-pko="${k}">${lab}${tx(cur)}</button></div>`;
+ return`<div class="spick open" data-pk="${k}"><button class="ch on" data-pkc="${k}">${lab}${tx(cur)}</button>${P.o.filter(x=>x!==cur).map(x=>`<button class="ch" data-pkv="${k}|${esc(x[0])}">${tx(x)}</button>`).join("")}</div>`}
+function rows3(){const sk=skillOf(),m=S.mode,tpOn=sk[3].length&&!["lessons","read","shadow","conj"].includes(m),gn=Math.min(S.day.n,S.goal);
+ return`<div class="rows3"><div class="r3"><span class="r3l">Kỹ năng</span>${picker("sk")}</div>${sk[3].length?`<div class="r3"><span class="r3l">Cách luyện</span>${picker("md")}</div>`:""}${tpOn?`<div class="r3"><span class="r3l">Chủ đề</span>${picker("tp")}</div>`:""}${FOCUS_MODES.includes(m)?`<div class="fpr r3p" title="Mục tiêu hôm nay"><div><i style="width:${gn/S.goal*100}%"></i></div><span>${gn}/${S.goal}</span></div>`:""}</div>`}
 function topicRow(){if(mq760.matches)return picker("tp");
  return`<div class="chips tprow"><span class="tpl">Chủ đề</span>${topicOpts().map(([k,n])=>`<button class="chip" data-d="${esc(k)}" aria-pressed="${S.deck===k}">${esc(n)}</button>`).join("")}</div>`}
 const PE="cubic-bezier(.2,.8,.2,1)";
 function pickRender(){const y=scrollY;render();scrollTo(0,y)}
+function pickRows(){const el=document.querySelector(".rows3");if(el)el.outerHTML=rows3();else pickRender()}
 function pickOpenAnim(x0){const g=document.querySelector(".spick.open");if(!g)return;const cs=[...g.children],b0=cs[0].offsetLeft;
  if(x0!=null)cs[0].animate([{transform:`translateX(${x0-cs[0].getBoundingClientRect().left}px)`},{transform:"none"}],{duration:572,easing:PE});
  cs.slice(1).forEach((c,i)=>c.animate([{opacity:0,transform:`translateX(${b0-c.offsetLeft}px)`},{opacity:1,transform:"none"}],{duration:704,delay:66+i*88,easing:PE,fill:"backwards"}))}
@@ -2084,7 +2095,7 @@ function pickCollapse(btn,done){const g=btn.closest(".spick"),cs=[...g.children]
   setTimeout(done,660+cs.length*44)},btn===cs[0]?0:286)}
 function pickApply(k,v){openPick=null;
  if(k==="tp"){S.deck=v;flipped=false}
- else if(k==="md"){if(v==="__sk"){openPick="sk";return"open"}S.skm=S.skm||{};S.skm[S.skill]=v;S.mode=v;flipped=false}
+ else if(k==="md"){S.skm=S.skm||{};S.skm[S.skill]=v;S.mode=v;flipped=false;if(v==="lessons")les=null;noFocus=false}
  else if(k==="sk"){setSkill(v);noFocus=false}
  save();return"close"}
 let tf="all";
@@ -2152,14 +2163,15 @@ function setSkill(k){S.skill=k;S.skm=S.skm||{};const sk=skillOf();if(sk[3].lengt
 function vLearn(){const sk=skillOf(),m=S.mode,ld=LESSONS.filter(l=>S.done[l.id]!=null).length;
  const tabs=`<div class="sk" role="tablist">${SKILLS.map(([k,n,ic,ms])=>`<button role="tab" data-sk="${k}" aria-selected="${k===sk[0]}"><svg class="i" viewBox="0 0 24 24">${ic}</svg>${n}${ms.length?"":`<span class="soon">Sắp có</span>`}</button>`).join("")}</div>`;
  const sub=sk[0]==="grammar"?`${SKILL_SUB.grammar} · <b>${ld}</b>/${LESSONS.length} bài đã xong`:SKILL_SUB[sk[0]];
- let h=head("",`<span>Học</span>${lvTag()}`,sub)+tabs;const tabs0=tabs;
+ const mob=mq760.matches;
+ let h=mob?head("",`<span>Học</span>${lvTag()}`,"")+rows3():head("",`<span>Học</span>${lvTag()}`,sub)+tabs;const tabs0=tabs;
  if(!sk[3].length)return h+`<div class="stage"><div class="fc"><div class="empty"><h2>Phần ${esc(sk[1])} sắp có</h2><p class="note">Sẽ có: ${sk[4].map(esc).join(" · ")}.</p><p class="note">Trong lúc chờ, ní luyện các tab khác nhé.</p></div></div></div>`;
- h+=`<div class="chips">${sk[3].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}${sk[4].map(n=>`<button class="chip" disabled>${esc(n)} · sắp có</button>`).join("")}</div>`;
+ if(!mob)h+=`<div class="chips">${sk[3].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}${sk[4].map(n=>`<button class="chip" disabled>${esc(n)} · sắp có</button>`).join("")}</div>`;
  if(m==="lessons")return h+`<div style="margin-top:16px">${vLesson()}</div>`;
  if(m==="read")return h+vRead();
  if(m==="shadow")return h+vShadow();
  const mc=`<div class="chips">${sk[3].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}</div>`;
- const dc=m==="conj"?"":`<div style="margin-top:10px">${topicRow()}</div>`;
+ const dc=m==="conj"||mob?"":`<div style="margin-top:10px">${topicRow()}</div>`;
  const wrap=st=>`<div class="lhead">${h}${dc}</div>${fbar(sk)}${sheetOpen?`<button class="shbg" data-sclose="1" aria-label="Đóng"></button><div class="sheet"><div class="grab"></div><b class="shh">Đổi cách luyện</b>${tabs}${mc}${dc}<button class="btn acc" data-sclose="1" style="width:100%;margin-top:14px">Xong</button></div>`:""}<div class="stage">${st}</div><div id="fbx" class="fbx" hidden></div>`;
  {const P=pool(),need=["quiz","listen","lcomp"].includes(m)?4:["srs","fill","speak"].includes(m)?1:0;
   if(P.length<need)return wrap(`<div class="fc"><div class="empty"><h2>${P.length?"Bộ này cần ít nhất 4 từ":"Bộ này chưa có từ nào"}</h2><p class="note">${S.deck==="mine"?"Thêm từ ở trang Tra từ → nhóm Của tôi, hoặc lưu từ trong phần Tổng kết của gia sư.":"Chọn bộ khác để luyện nhé."}</p></div></div>`)}
@@ -2232,13 +2244,13 @@ $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.pa
 $("#main").addEventListener("input",e=>{if(e.target.classList.contains("bi"))return bwDraw();if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
 $("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
 $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl),box=wd.closest(".bt,.re");return showWord(wd.textContent,r&&r.gloss,box?box.textContent.replace(/▶/g,"").trim():"",box?box.dataset.vi||"":"")}
- if(openPick&&!e.target.closest(".spick")){openPick=null;pickRender();return}
+ if(openPick&&!e.target.closest(".spick")){openPick=null;pickRows();return}
  const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
  if(ds.ta!==undefined){if(answered)return;ordA.splice(+ds.ta,1);return ordDraw()}
  if(ds.tb!==undefined){if(answered)return;ordA.push(+ds.tb);return ordDraw()}
  if(ds.lvtag){openPick=null;S.page="settings";render();const e=$("#setLvl");if(e)e.scrollIntoView({block:"center"});else scrollTo(0,0);return}
- if(ds.pko){const x0=t.getBoundingClientRect().left;openPick=ds.pko;S.fhDone=1;pickRender();return pickOpenAnim(x0)}
- if(ds.pkc){return pickCollapse(t,()=>{openPick=null;pickRender()})}
+ if(ds.pko){const x0=t.getBoundingClientRect().left;openPick=ds.pko;S.fhDone=1;pickRows();return pickOpenAnim(x0)}
+ if(ds.pkc){return pickCollapse(t,()=>{openPick=null;pickRows()})}
  if(ds.pkv){const[k,...vv]=ds.pkv.split("|"),v=vv.join("|");if(k==="md"&&v==="__sk"){openPick="sk";pickRender();return pickOpenAnim()}
   return pickCollapse(t,()=>{pickApply(k,v);pickRender()})}
  if(ds.fexit){openPick=null;noFocus=true;sheetOpen=false;render();return scrollTo(0,0)}
