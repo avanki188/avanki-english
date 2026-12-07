@@ -331,6 +331,9 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 }
 @keyframes pkp{0%,100%{box-shadow:0 0 0 0 rgba(20,150,120,0)}50%{box-shadow:0 0 0 5px rgba(20,150,120,.28)}}
 .fbar{display:none}
+@media(max-width:760px){.fc.ans #ff .btn{display:none}.fc.ans #fb{margin-top:8px}.fc.ans #fb .fb{margin:0 0 4px}.fc.ans #fb .note{margin:2px 0}.fc.ans #fb .row{margin-top:8px}.fc.ans #fb .btn{min-height:44px}.kbn{font-size:12px;color:var(--mute)}
+ .fc.ans #ff.row{margin-bottom:0}
+ .fc.ans #fb{display:flex;flex-direction:column}.fc.ans #fb>*{order:3}.fc.ans #fb>.fb{order:0}.fc.ans #fb>.row:has(#next){order:1}.fc.ans #fb>.kbn{order:2;margin-bottom:8px}}
 .rows3{display:grid;gap:2px;margin:-6px 0 6px}
 .r3{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:6px;min-height:42px}
 .r3l{font-size:12px;font-weight:700;color:var(--mute)}
@@ -1451,14 +1454,15 @@ const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:"]/g,"").replace(/\s+/g," ").trim();
 // Chỗ trống điền từng chữ: gõ tới đâu thay dấu _ tới đó, phần còn lại vẫn giữ _
 const isL=c=>/[A-Za-z0-9]/.test(c);
+const TYPE_MODES=["fill","conj","dict","trans"];
 const blankIn=t=>`<span class="bw" data-t="${esc(t)}"><span class="bwd" aria-hidden="true"></span><input id="fi" class="bi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="${t.length+8}" aria-label="Điền vào chỗ trống (${t.length} ký tự)"></span>`;
 function bwDraw(){const i=$("#fi"),w=i&&i.closest(".bw");if(!w)return;const t=w.dataset.t,v=i.value,h=w.dataset.hint==="1";let o="";
- for(let k=0;k<Math.max(v.length,t.length);k++){if(k===v.length&&!i.readOnly)o+=`<i class="cr"></i>`;
+ for(let k=0;k<Math.max(v.length,t.length);k++){if(k===v.length&&!w.classList.contains("ok")&&!w.classList.contains("no"))o+=`<i class="cr"></i>`;
   if(k<v.length)o+=`<span class="f">${esc(v[k]===" "?" ":v[k])}</span>`;
   else{const c=t[k];o+=!isL(c)?`<span class="f">${c===" "?" ":esc(c)}</span>`:h&&(k===0||t[k-1]===" ")?`<span class="h">${esc(c)}</span>`:`<span class="e">_</span>`}}
- if(v.length>=t.length&&!i.readOnly)o+=`<i class="cr"></i>`;
+ if(v.length>=t.length&&!w.classList.contains("ok")&&!w.classList.contains("no"))o+=`<i class="cr"></i>`;
  w.querySelector(".bwd").innerHTML=o}
-function biDone(ok){const i=$("#fi");if(!i)return;i.readOnly=true;const w=i.closest(".bw");if(w)w.classList.add(ok?"ok":"no");bwDraw()}
+function biDone(ok){const i=$("#fi");if(!i)return;i.dataset.v=i.value;const w=i.closest(".bw");if(w)w.classList.add(ok?"ok":"no");bwDraw()}
 function vFill(){const P=pool().filter(c=>c.ex.toLowerCase().includes(c.en.toLowerCase().replace(/[.?!,]$/,""))&&norm(c.ex)!==norm(c.en));
  if(!P.length)return`<div class="fc"><div class="empty"><h2>Bộ này chưa có câu điền từ</h2></div></div>`;
  cur=P[Math.floor(Math.random()*P.length)];answered=false;const t=cur.en.replace(/[.?!,]$/,"");
@@ -2185,6 +2189,10 @@ function fbar(sk){const gn=Math.min(S.day.n,S.goal),hint=!S.fhDone&&(S.fhN||0)<=
  return`<div class="fbar${openPick?" pk":""}${hint?" hint":""}"><div class="fbr"><button class="ib" data-fexit="1" aria-label="Thoát chế độ tập trung">✕</button>${openPick==="sk"?picker("sk"):picker("md")}${S.mode==="conj"?"":picker("tp")}${lvTag(1)}</div>
  <div class="fpr"><div><i style="width:${gn/S.goal*100}%"></i></div><span>${gn}/${S.goal}</span></div>${hint&&!openPick?`<div class="fhint">Chạm vào thẻ để đổi bài · ✕ để thoát</div>`:""}</div>`}
 new MutationObserver(()=>{if(!document.body.classList.contains("focus"))return;const fb=document.getElementById("fb"),x=document.getElementById("fbx");
+ if(TYPE_MODES.includes(S.mode)){if(fb&&fb.childNodes.length&&!fb.dataset.inl){fb.dataset.inl=1;const fc=fb.closest(".fc");if(fc)fc.classList.add("ans");
+   if(!fb.querySelector(".kbn"))fb.insertAdjacentHTML("beforeend",`<p class="note kbn">Bấm ✓ trên bàn phím để qua câu tiếp</p>`);
+   requestAnimationFrame(()=>{const vv=window.visualViewport,r=fb.getBoundingClientRect(),h=vv?vv.height:innerHeight;if(r.bottom>h-8)scrollBy({top:r.bottom-h+16,behavior:"smooth"})})}
+  if(x)x.hidden=true;return}
  if(fb&&x&&fb.childNodes.length){x.replaceChildren(...fb.childNodes);x.dataset.st=x.querySelector(".fb.no")?"no":x.querySelector(".fb.ok")?"ok":"";x.hidden=false;x.classList.remove("in");void x.offsetWidth;x.classList.add("in")}}).observe(document.getElementById("main"),{childList:true,subtree:true});
 addEventListener("scroll",()=>{const y=scrollY;if(!mq760.matches){document.body.classList.remove("hidebar");lastY=y;return}
  if(y>lastY+6&&y>80)document.body.classList.add("hidebar");else if(y<lastY-6||y<40)document.body.classList.remove("hidebar");lastY=y},{passive:true});
@@ -2241,8 +2249,8 @@ $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 document.querySelector(".brand").addEventListener("click",()=>go("today"));
 $("#theme").addEventListener("click",()=>{S.theme=isDark()?"light":"dark";save();applyTheme();if(S.page==="settings")render()});
 $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.page="vocab";render()}else{$("#vt").innerHTML=vTable();const v=$("#vq");if(v)v.value=q}});
-$("#main").addEventListener("input",e=>{if(e.target.classList.contains("bi"))return bwDraw();if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
-$("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
+$("#main").addEventListener("input",e=>{if(e.target.classList.contains("bi")){if(answered&&e.target.dataset.v!=null)e.target.value=e.target.dataset.v;return bwDraw()}if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
+$("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;if(answered&&TYPE_MODES.includes(m)){render();return cardIn()}m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
 $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl),box=wd.closest(".bt,.re");return showWord(wd.textContent,r&&r.gloss,box?box.textContent.replace(/▶/g,"").trim():"",box?box.dataset.vi||"":"")}
  if(openPick&&!e.target.closest(".spick")){openPick=null;pickRows();return}
  const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
