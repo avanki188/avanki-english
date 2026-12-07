@@ -331,6 +331,16 @@ main.enter .bar2 i{animation:wgrow .9s cubic-bezier(.22,1,.36,1) both .45s;trans
 }
 @keyframes pkp{0%,100%{box-shadow:0 0 0 0 rgba(20,150,120,0)}50%{box-shadow:0 0 0 5px rgba(20,150,120,.28)}}
 .fbar{display:none}
+@media(min-width:1001px){.stage.s2{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:18px;align-items:start}
+ .side{position:sticky;top:104px;padding:22px;border-radius:var(--r,28px);background:var(--glass);border:1px solid var(--gb);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);min-height:240px}
+ .side .lab{font-size:12px;font-weight:700;color:var(--mute);text-transform:none;margin-top:14px}.side .lab:first-child{margin-top:0}
+ .sdl{margin:6px 0 0;line-height:1.5}.sdk{margin:6px 0 0;line-height:2;font-size:14px}.sdn{margin:16px 0 0}
+ kbd{display:inline-block;min-width:22px;padding:1px 7px;border-radius:7px;border:1px solid var(--gb);background:var(--glass2);font:inherit;font-size:12px;font-weight:700;text-align:center;line-height:1.6}
+ .side.res[data-st=ok]{border-color:var(--good);box-shadow:0 0 0 3px light-dark(rgba(30,150,90,.12),rgba(60,200,140,.14))}.side.res[data-st=no]{border-color:#d0563b;box-shadow:0 0 0 3px rgba(208,86,59,.12)}
+ .side .fb{margin-top:0;font-size:17px}.side .row{margin-top:14px}.side #next{width:100%;min-height:48px}
+ .side.in{animation:sdin .35s ease}@keyframes sdin{from{opacity:.3;transform:translateX(10px)}to{opacity:1;transform:none}}
+ .stage.s2 .fc.ans #ff .btn{display:none}.stage.s2 .opts{grid-template-columns:1fr 1fr;counter-reset:o}
+ .stage.s2 .opt{position:relative;padding-left:44px}.stage.s2 .opt::before{counter-increment:o;content:counter(o);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:6px;border:1px solid var(--gb);font-size:11px;font-weight:700;display:grid;place-items:center;color:var(--mute)}}
 @media(max-width:760px){.fc.ans #ff .btn{display:none}.fc.ans #fb{margin-top:8px}.fc.ans #fb .fb{margin:0 0 4px}.fc.ans #fb .note{margin:2px 0}.fc.ans #fb .row{margin-top:8px}.fc.ans #fb .btn{min-height:44px}.kbn{font-size:12px;color:var(--mute)}
  .fc.ans #ff.row{margin-bottom:0}
  .fc.ans #fb{display:flex;flex-direction:column}.fc.ans #fb>*{order:3}.fc.ans #fb>.fb{order:0}.fc.ans #fb>.row:has(#next){order:1}.fc.ans #fb>.kbn{order:2;margin-bottom:8px}}
@@ -2082,6 +2092,13 @@ function picker(k){const P=pickOpts(k),cur=P.o.find(x=>x[0]===P.cur)||P.o[0],lab
  const tx=x=>(x[2]?`<svg class="i" viewBox="0 0 24 24">${x[2]}</svg>`:"")+esc(x[1]);
  if(openPick!==k)return`<div class="spick" data-pk="${k}"><button class="ch spc" data-pko="${k}">${lab}${tx(cur)}</button></div>`;
  return`<div class="spick open" data-pk="${k}"><button class="ch on" data-pkc="${k}">${lab}${tx(cur)}</button>${P.o.filter(x=>x!==cur).map(x=>`<button class="ch" data-pkv="${k}|${esc(x[0])}">${tx(x)}</button>`).join("")}</div>`}
+function sideInfo(){const sk=skillOf(),m=S.mode,mn=(sk[3].find(x=>x[0]===m)||["",""])[1],gn=Math.min(S.day.n,S.goal);
+ const tn=m==="conj"?"Bất quy tắc":(topicOpts().find(x=>x[0]===S.deck)||["","Tất cả"])[1];
+ const K=k=>`<kbd>${k}</kbd>`;
+ const keys=["quiz","listen","lcomp"].includes(m)?`${K("1")}–${K("4")} chọn đáp án<br>${K("Enter")} câu tiếp`:m==="srs"?`${K("Space")} lật thẻ<br>${K("1")}–${K("4")} chấm mức nhớ`:TYPE_MODES.includes(m)?`${K("Enter")} kiểm tra<br>${K("Enter")} lần nữa: câu tiếp`:m==="order"?`${K("Enter")} câu tiếp`:"";
+ return`<div class="sdi"><div class="lab">Hôm nay</div><div class="bar2" style="margin:8px 0 6px"><i style="width:${gn/S.goal*100}%;background:var(--acc)"></i></div><p class="sub">${gn}/${S.goal} câu · mục tiêu ngày</p>
+ <div class="lab">Đang luyện</div><p class="sdl"><b>${esc(sk[1])} · ${esc(mn)}</b><br>${esc(tn)} · cấp ${esc(lvName())}</p>
+ ${keys?`<div class="lab">Phím tắt</div><p class="sdk">${keys}</p>`:""}<p class="note sdn">Trả lời xong, kết quả sẽ hiện ở khung này.</p></div>`}
 function rows3(){const sk=skillOf(),m=S.mode,tpOn=sk[3].length&&!["lessons","read","shadow","conj"].includes(m),gn=Math.min(S.day.n,S.goal);
  return`<div class="rows3"><div class="r3"><span class="r3l">Kỹ năng</span>${picker("sk")}</div>${sk[3].length?`<div class="r3"><span class="r3l">Cách luyện</span>${picker("md")}</div>`:""}${tpOn?`<div class="r3"><span class="r3l">Chủ đề</span>${picker("tp")}</div>`:""}${FOCUS_MODES.includes(m)?`<div class="fpr r3p" title="Mục tiêu hôm nay"><div><i style="width:${gn/S.goal*100}%"></i></div><span>${gn}/${S.goal}</span></div>`:""}</div>`}
 function topicRow(){if(mq760.matches)return picker("tp");
@@ -2176,19 +2193,19 @@ function vLearn(){const sk=skillOf(),m=S.mode,ld=LESSONS.filter(l=>S.done[l.id]!
  if(m==="shadow")return h+vShadow();
  const mc=`<div class="chips">${sk[3].map(([k,n])=>`<button class="chip" data-m="${k}" aria-pressed="${m===k}">${n}</button>`).join("")}</div>`;
  const dc=m==="conj"||mob?"":`<div style="margin-top:10px">${topicRow()}</div>`;
- const wrap=st=>`<div class="lhead">${h}${dc}</div>${fbar(sk)}${sheetOpen?`<button class="shbg" data-sclose="1" aria-label="Đóng"></button><div class="sheet"><div class="grab"></div><b class="shh">Đổi cách luyện</b>${tabs}${mc}${dc}<button class="btn acc" data-sclose="1" style="width:100%;margin-top:14px">Xong</button></div>`:""}<div class="stage">${st}</div><div id="fbx" class="fbx" hidden></div>`;
+ const wrap=st=>`<div class="lhead">${h}${dc}</div>${fbar(sk)}${sheetOpen?`<button class="shbg" data-sclose="1" aria-label="Đóng"></button><div class="sheet"><div class="grab"></div><b class="shh">Đổi cách luyện</b>${tabs}${mc}${dc}<button class="btn acc" data-sclose="1" style="width:100%;margin-top:14px">Xong</button></div>`:""}<div class="stage${mqW.matches&&FOCUS_MODES.includes(m)?" s2":""}">${st}${mqW.matches&&FOCUS_MODES.includes(m)?`<aside class="side" id="side">${sideInfo()}</aside>`:""}</div><div id="fbx" class="fbx" hidden></div>`;
  {const P=pool(),need=["quiz","listen","lcomp"].includes(m)?4:["srs","fill","speak"].includes(m)?1:0;
   if(P.length<need)return wrap(`<div class="fc"><div class="empty"><h2>${P.length?"Bộ này cần ít nhất 4 từ":"Bộ này chưa có từ nào"}</h2><p class="note">${S.deck==="mine"?"Thêm từ ở trang Tra từ → nhóm Của tôi, hoặc lưu từ trong phần Tổng kết của gia sư.":"Chọn bộ khác để luyện nhé."}</p></div></div>`)}
  return wrap(m==="srs"?vSrs():m==="quiz"?vQuiz(false):m==="listen"?vQuiz(true):m==="fill"?vFill():m==="conj"?vConj():m==="dict"?vDict():m==="lcomp"?vLcomp():m==="order"?vOrder():m==="trans"?vTrans():vSpeak())}
 // ===== Chế độ tập trung trên điện thoại =====
 const FOCUS_MODES=["srs","quiz","listen","fill","conj","dict","lcomp","order","trans","speak"];
 let noFocus=false,sheetOpen=false,lastY=0;
-const mq760=matchMedia("(max-width:760px)");
+const mq760=matchMedia("(max-width:760px)"),mqW=matchMedia("(min-width:1001px)");
 const isFocus=()=>mq760.matches&&S.page==="learn"&&FOCUS_MODES.includes(S.mode)&&!noFocus;
 function fbar(sk){const gn=Math.min(S.day.n,S.goal),hint=!S.fhDone&&(S.fhN||0)<=3;
  return`<div class="fbar${openPick?" pk":""}${hint?" hint":""}"><div class="fbr"><button class="ib" data-fexit="1" aria-label="Thoát chế độ tập trung">✕</button>${openPick==="sk"?picker("sk"):picker("md")}${S.mode==="conj"?"":picker("tp")}${lvTag(1)}</div>
  <div class="fpr"><div><i style="width:${gn/S.goal*100}%"></i></div><span>${gn}/${S.goal}</span></div>${hint&&!openPick?`<div class="fhint">Chạm vào thẻ để đổi bài · ✕ để thoát</div>`:""}</div>`}
-new MutationObserver(()=>{if(!document.body.classList.contains("focus"))return;const fb=document.getElementById("fb"),x=document.getElementById("fbx");
+new MutationObserver(()=>{if(!document.body.classList.contains("focus")){const side=document.getElementById("side"),f=document.getElementById("fb");if(side&&f&&f.childNodes.length){f.closest(".fc")?.classList.add("ans");side.replaceChildren(...f.childNodes);if(TYPE_MODES.includes(S.mode))side.insertAdjacentHTML("beforeend",`<p class="note" style="margin:10px 0 0">Bấm <kbd>Enter</kbd> để qua câu tiếp</p>`);side.dataset.st=side.querySelector(".fb.no")?"no":side.querySelector(".fb.ok")?"ok":"";side.classList.add("res");side.classList.remove("in");void side.offsetWidth;side.classList.add("in")}return}const fb=document.getElementById("fb"),x=document.getElementById("fbx");
  if(TYPE_MODES.includes(S.mode)){if(fb&&fb.childNodes.length&&!fb.dataset.inl){fb.dataset.inl=1;const fc=fb.closest(".fc");if(fc)fc.classList.add("ans");
    if(!fb.querySelector(".kbn"))fb.insertAdjacentHTML("beforeend",`<p class="note kbn">Bấm ✓ trên bàn phím để qua câu tiếp</p>`);
    requestAnimationFrame(()=>{const vv=window.visualViewport,r=fb.getBoundingClientRect(),h=vv?vv.height:innerHeight;if(r.bottom>h-8)scrollBy({top:r.bottom-h+16,behavior:"smooth"})})}
@@ -2196,7 +2213,7 @@ new MutationObserver(()=>{if(!document.body.classList.contains("focus"))return;c
  if(fb&&x&&fb.childNodes.length){x.replaceChildren(...fb.childNodes);x.dataset.st=x.querySelector(".fb.no")?"no":x.querySelector(".fb.ok")?"ok":"";x.hidden=false;x.classList.remove("in");void x.offsetWidth;x.classList.add("in")}}).observe(document.getElementById("main"),{childList:true,subtree:true});
 addEventListener("scroll",()=>{const y=scrollY;if(!mq760.matches){document.body.classList.remove("hidebar");lastY=y;return}
  if(y>lastY+6&&y>80)document.body.classList.add("hidebar");else if(y<lastY-6||y<40)document.body.classList.remove("hidebar");lastY=y},{passive:true});
-try{mq760.addEventListener("change",()=>render())}catch(e){}
+try{mq760.addEventListener("change",()=>render());mqW.addEventListener("change",()=>render())}catch(e){}
 let q="";
 function vTable(){const P=pool().filter(c=>!q||norm(c.en+" "+c.vi+" "+c.ex).includes(norm(q))),nm=["Chưa học","Đang học","Đã thuộc"];
  if(!P.length)return`<div class="emp"><b>Không tìm thấy từ nào</b>Thử gõ từ khác hoặc chọn "Tất cả".</div>`;
@@ -2329,7 +2346,11 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
   case"bLoad":try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk").value.trim()))));if(!o.p)throw 0;S=Object.assign(fresh(),o);S.page="settings";save();applyTheme();render();toast("Khôi phục xong")}catch(e){toast("Mã không hợp lệ")}return;
   case"bReset":if(t.dataset.armed){const th=S.theme;S=fresh();S.theme=th;S.page="settings";save();render();toast("Đã xóa tiến độ")}else{t.dataset.armed="1";t.textContent="Bấm lần nữa để xóa";setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent="Học lại từ đầu"}},3000)}return;
   case"bInstall":if(deferred){deferred.prompt();deferred.userChoice.finally(()=>{deferred=null;if(S.page==="settings")render()})}return}});
-document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||S.page!=="learn"||S.mode!=="srs"||!cur)return;
+document.addEventListener("keydown",e=>{if(!/INPUT|TEXTAREA/.test(e.target.tagName)&&S.page==="learn"&&S.mode!=="srs"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  if(e.key==="Enter"&&!e.target.closest("button")){const n=document.getElementById("next");if(n){e.preventDefault();return n.click()}}
+  if(["quiz","listen","lcomp"].includes(S.mode)&&"1234".includes(e.key)&&e.key.length===1){const o=document.querySelectorAll(".stage .opts .opt")[+e.key-1];if(o&&!answered){e.preventDefault();return o.click()}}
+  return}
+ if(/INPUT|TEXTAREA/.test(e.target.tagName)||S.page!=="learn"||S.mode!=="srs"||!cur)return;
  if((e.key===" "||e.key==="Enter")&&!flipped&&!e.target.closest("button")){e.preventDefault();animFlip()}
  else if(flipped&&e.key.length===1&&"1234".includes(e.key))animGrade(+e.key-1,document.querySelector('[data-g="'+(e.key-1)+'"]'))});
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(S.page==="settings")render()});
