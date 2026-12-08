@@ -149,7 +149,8 @@ main{max-width:1240px;margin:0 auto;padding:0 max(2.5vw,12px) 120px}
 .bw{position:relative;display:inline-block;border-bottom:3px solid var(--acc);padding:0 .15em;margin:0 .12em;cursor:text;white-space:nowrap;letter-spacing:.06em;transition:border-color .2s,background .2s;border-radius:6px 6px 0 0}
 .bw:focus-within{background:light-dark(rgba(20,150,120,.08),rgba(60,200,170,.1))}
 .bw .bi{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;background:transparent;color:transparent;caret-color:transparent;cursor:text}
-.bwd .e{color:var(--mute);opacity:.75;margin:0 .07em}.bwd .h{color:var(--acc);opacity:.6}
+.bwd .e{color:var(--mute);opacity:.75}.bwd .h{color:var(--acc);opacity:.6}
+.bw{letter-spacing:0!important}.bwd .f,.bwd .e,.bwd .h{display:inline-block;width:.74em;text-align:center;white-space:nowrap}.bwd .s{display:inline-block;text-align:center;min-width:.3em}.bw.ja .bwd .f,.bw.ja .bwd .e,.bw.ja .bwd .h{width:1.06em}
 .bwd .cr{display:none;width:2px;height:1.05em;background:var(--acc);vertical-align:-.15em;margin:0 -1px;animation:crb 1s steps(1) infinite}
 .bw:focus-within .cr{display:inline-block}@keyframes crb{50%{opacity:0}}
 .bw.ok{border-color:var(--good)}.bw.ok .f{color:var(--good)}.bw.no{border-color:#d0563b}.bw.no .f{color:#d0563b;text-decoration:line-through}
@@ -1947,17 +1948,27 @@ const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:"]/g,"").re
 // Chỗ trống điền từng chữ: gõ tới đâu thay dấu _ tới đó, phần còn lại vẫn giữ _
 const isL=c=>/[A-Za-z0-9\u3041-\u3096\u30a1-\u30fa\u3400-\u9fffー]/.test(c);
 const TYPE_MODES=["fill","conj","dict","trans"];
-const blankIn=t=>`<span class="bw" data-t="${esc(t)}"><span class="bwd" aria-hidden="true"></span><input id="fi" class="bi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="${LANG==="ja"?t.length*4+8:t.length}" aria-label="Điền vào chỗ trống (${t.length} ký tự)"></span>`;
+const blankIn=t=>`<span class="bw${LANG==="ja"?" ja":""}" data-t="${esc(t)}"><span class="bwd" aria-hidden="true"></span><input id="fi" class="bi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="${LANG==="ja"?t.length*4+8:t.length*2+8}" aria-label="Điền vào chỗ trống (${t.length} ký tự)"></span>`;
 function bwDraw(){const i=$("#fi"),w=i&&i.closest(".bw");if(!w)return;const t=w.dataset.t,h=w.dataset.hint==="1",done=w.classList.contains("ok")||w.classList.contains("no");
- const raw=LANG==="ja"?(isKata(t)?toKata(ro2kana(i.value)):ro2kana(i.value)):i.value,ch=[...raw].filter(isL);let o="",j=0,cr=false;
+ const iv=unTelex(i.value).v,raw=LANG==="ja"?(isKata(t)?toKata(ro2kana(iv)):ro2kana(iv)):iv,ch=[...raw].filter(isL).slice(0,LANG==="ja"?99:[...t].filter(isL).length);let o="",j=0,cr=false;
  const caret=()=>{if(!cr&&!done){o+=`<i class="cr"></i>`;cr=true}};
- for(let k=0;k<t.length;k++){const c=t[k];if(!isL(c)){o+=`<span class="f">${c===" "?" ":esc(c)}</span>`;continue}
+ for(let k=0;k<t.length;k++){const c=t[k];if(!isL(c)){o+=`<span class="s">${c===" "?" ":esc(c)}</span>`;continue}
   if(j<ch.length)o+=`<span class="f">${esc(ch[j++])}</span>`;else{caret();o+=h&&(k===0||t[k-1]===" ")?`<span class="h">${esc(c)}</span>`:`<span class="e">_</span>`}}
  if(j<ch.length)o+=`<span class="f">${esc(ch.slice(j).join(""))}</span>`;
  caret();w.querySelector(".bwd").innerHTML=o}
+// Bàn phím Telex: đổi ngược chữ có dấu về phím đã gõ (ê→ee, đ→dd, é→es…)
+const TLX_TONE={"\u0301":"s","\u0300":"f","\u0309":"r","\u0303":"x","\u0323":"j"};
+function unTelex(str){let o="",hit=false;for(const c of String(str)){if(c==="đ"||c==="Đ"){o+=c==="đ"?"dd":"DD";hit=true;continue}
+ const d=c.normalize("NFD");if(d.length===1||!/[a-zA-Z]/.test(d[0])){o+=c;continue}hit=true;let b=d[0],mod="",tone="";
+ for(const m of d.slice(1)){if(m==="\u0302")mod=b;else if(m==="\u0306"||m==="\u031b")mod="w";else if(TLX_TONE[m])tone=TLX_TONE[m]}
+ o+=b+mod+tone}return{v:o,hit}}
+let biComp=false;
+function telexTip(){if(S.tlxTip)return;S.tlxTip=1;save();toast("Mẹo: đổi bàn phím sang English 🌐 cho chuẩn")}
 function bwShake(w){try{w.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(-3px)"},{transform:"translateX(0)"}],{duration:260});navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 // Giới hạn đúng số ô; tiếng Anh tự điền khoảng trắng và dấu nháy, tiếng Nhật đếm theo số chữ kana
 function biInput(i){const w=i.closest(".bw");if(!w)return;if(answered&&i.dataset.v!=null){i.value=i.dataset.v;return bwDraw()}
+ if(biComp)return bwDraw();
+ {const u=unTelex(i.value);if(u.hit){i.value=u.v;telexTip()}}
  const t=w.dataset.t,slots=[...t].filter(isL).length;
  if(LANG==="ja"){const cv=ro2kana(i.value),pend=(cv.match(/[A-Za-z']+$/)||[""])[0].length,kn=[...cv.replace(/[A-Za-z']+$/,"")].filter(isL).length;if(kn>slots||(kn===slots&&pend>0)){i.value=i.dataset.pv||"";bwShake(w)}i.dataset.pv=i.value;return bwDraw()}
  const L=[...i.value].filter(isL);if(L.length>slots){L.length=slots;bwShake(w)}
@@ -1971,7 +1982,7 @@ function vFill(){const P=LANG==="ja"?pool().filter(c=>c.rd&&!/\//.test(c.rd)&&c.
  return`<div class="fc"><div class="tag"><span><span class="bd k-${cur.deck}">${esc(DECKS[cur.deck].name)}</span> Điền từ còn thiếu</span></div>
  <form id="ff" class="ffi"><div class="blank">${s.replace("\u0000",blankIn(tb))}</div><p class="note">${esc(cur.exv)}</p>${LANG==="ja"?`<p class="note jtip">Gõ romaji cũng được, ví dụ: taberu → たべる</p>`:""}<p class="note hintx" id="hintx" hidden></p>
  <div class="row"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="hint">Gợi ý</button></div></form><div id="fb"></div></div>`}
-function checkFill(){if(answered)return;const t=LANG==="ja"?cur.en.replace(/^〜/,"")+(cur.rd!==cur.en?"（"+cur.rd.replace(/^〜/,"")+"）":""):cur.en.replace(/[.?!,]$/,""),v=$("#fi").value;if(!v.trim())return;
+function checkFill(){if(answered)return;const t=LANG==="ja"?cur.en.replace(/^〜/,"")+(cur.rd!==cur.en?"（"+cur.rd.replace(/^〜/,"")+"）":""):cur.en.replace(/[.?!,]$/,""),v=unTelex($("#fi").value).v;if(!v.trim())return;
  answered=true;const ok=LANG==="ja"?jMatch(v,cur.rd.replace(/^〜/,"")):norm(v)===norm(t);act(ok?8:1);fxFill(ok);biDone(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
  $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(t)}</p><p class="note">${esc(cur.en)} = ${esc(cur.vi)}</p><div class="row"><button class="btn acc" id="next">Câu tiếp</button></div>`}
 
@@ -2002,7 +2013,7 @@ function vConj(){const P=ALL.filter(c=>c.deck==="irr");cur=P[Math.floor(Math.ran
  <form id="ff" class="ffi"><div class="blank">${s.replace("\u0000",blankIn(hit))}</div><p class="note">${esc(cur.exv)}</p><p class="note hintx" id="hintx" hidden></p>
  <div class="row"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="chint">Gợi ý</button></div></form><div id="fb"></div></div>
  <p class="keys">Mẹo: V2 dùng cho quá khứ đơn (yesterday, last week…), V3 đi sau have/has hoặc was/were/been.</p>`}
-function checkConj(){if(answered)return;const v=$("#fi").value;if(!v.trim())return;answered=true;
+function checkConj(){if(answered)return;const v=unTelex($("#fi").value).v;if(!v.trim())return;answered=true;
  const alts=(cur.f===2?cur.v2:cur.v3).split("/"),ok=alts.some(a=>norm(a)===norm(v));act(ok?8:1);fxFill(ok);biDone(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
  $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(alts.join(" hoặc "))}</p>
  <div class="ex"><p class="e">${esc(cur.v1)} – ${esc(cur.v2)} – ${esc(cur.v3)} <span class="bd k-irr">${esc(cur.ipa)}</span></p><p class="v">${esc(cur.vi)}</p><div class="spk">${spk(cur.en,"Nghe 3 dạng")}</div></div>
@@ -2801,6 +2812,8 @@ $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 document.querySelector(".brand").addEventListener("click",()=>go("today"));
 $("#theme").addEventListener("click",()=>{S.theme=isDark()?"light":"dark";save();applyTheme();if(S.page==="settings")render()});
 $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.page="vocab";render()}else{$("#vt").innerHTML=vTable();const v=$("#vq");if(v)v.value=q}});
+$("#main").addEventListener("compositionstart",e=>{if(e.target.classList&&e.target.classList.contains("bi"))biComp=true});
+$("#main").addEventListener("compositionend",e=>{if(e.target.classList&&e.target.classList.contains("bi")){biComp=false;setTimeout(()=>biInput(e.target),0)}});
 $("#main").addEventListener("input",e=>{if(e.target.classList.contains("bi"))return biInput(e.target);if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
 $("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;if(answered&&TYPE_MODES.includes(m)){render();return cardIn()}m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
 $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl),box=wd.closest(".bt,.re");return showWord(wd.textContent,r&&r.gloss,box?box.textContent.replace(/▶/g,"").trim():"",box?box.dataset.vi||"":"")}
