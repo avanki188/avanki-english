@@ -1947,13 +1947,22 @@ const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[.,!?;:"]/g,"").re
 // Chỗ trống điền từng chữ: gõ tới đâu thay dấu _ tới đó, phần còn lại vẫn giữ _
 const isL=c=>/[A-Za-z0-9\u3041-\u3096\u30a1-\u30fa\u3400-\u9fffー]/.test(c);
 const TYPE_MODES=["fill","conj","dict","trans"];
-const blankIn=t=>`<span class="bw" data-t="${esc(t)}"><span class="bwd" aria-hidden="true"></span><input id="fi" class="bi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="${LANG==="ja"?t.length*4+8:t.length+8}" aria-label="Điền vào chỗ trống (${t.length} ký tự)"></span>`;
-function bwDraw(){const i=$("#fi"),w=i&&i.closest(".bw");if(!w)return;const t=w.dataset.t,v=LANG==="ja"?(isKata(t)?toKata(ro2kana(i.value)):ro2kana(i.value)):i.value,h=w.dataset.hint==="1";let o="";
- for(let k=0;k<Math.max(v.length,t.length);k++){if(k===v.length&&!w.classList.contains("ok")&&!w.classList.contains("no"))o+=`<i class="cr"></i>`;
-  if(k<v.length)o+=`<span class="f">${esc(v[k]===" "?" ":v[k])}</span>`;
-  else{const c=t[k];o+=!isL(c)?`<span class="f">${c===" "?" ":esc(c)}</span>`:h&&(k===0||t[k-1]===" ")?`<span class="h">${esc(c)}</span>`:`<span class="e">_</span>`}}
- if(v.length>=t.length&&!w.classList.contains("ok")&&!w.classList.contains("no"))o+=`<i class="cr"></i>`;
- w.querySelector(".bwd").innerHTML=o}
+const blankIn=t=>`<span class="bw" data-t="${esc(t)}"><span class="bwd" aria-hidden="true"></span><input id="fi" class="bi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="${LANG==="ja"?t.length*4+8:t.length}" aria-label="Điền vào chỗ trống (${t.length} ký tự)"></span>`;
+function bwDraw(){const i=$("#fi"),w=i&&i.closest(".bw");if(!w)return;const t=w.dataset.t,h=w.dataset.hint==="1",done=w.classList.contains("ok")||w.classList.contains("no");
+ const raw=LANG==="ja"?(isKata(t)?toKata(ro2kana(i.value)):ro2kana(i.value)):i.value,ch=[...raw].filter(isL);let o="",j=0,cr=false;
+ const caret=()=>{if(!cr&&!done){o+=`<i class="cr"></i>`;cr=true}};
+ for(let k=0;k<t.length;k++){const c=t[k];if(!isL(c)){o+=`<span class="f">${c===" "?" ":esc(c)}</span>`;continue}
+  if(j<ch.length)o+=`<span class="f">${esc(ch[j++])}</span>`;else{caret();o+=h&&(k===0||t[k-1]===" ")?`<span class="h">${esc(c)}</span>`:`<span class="e">_</span>`}}
+ if(j<ch.length)o+=`<span class="f">${esc(ch.slice(j).join(""))}</span>`;
+ caret();w.querySelector(".bwd").innerHTML=o}
+function bwShake(w){try{w.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(-3px)"},{transform:"translateX(0)"}],{duration:260});navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
+// Giới hạn đúng số ô; tiếng Anh tự điền khoảng trắng và dấu nháy, tiếng Nhật đếm theo số chữ kana
+function biInput(i){const w=i.closest(".bw");if(!w)return;if(answered&&i.dataset.v!=null){i.value=i.dataset.v;return bwDraw()}
+ const t=w.dataset.t,slots=[...t].filter(isL).length;
+ if(LANG==="ja"){const cv=ro2kana(i.value),pend=(cv.match(/[A-Za-z']+$/)||[""])[0].length,kn=[...cv.replace(/[A-Za-z']+$/,"")].filter(isL).length;if(kn>slots||(kn===slots&&pend>0)){i.value=i.dataset.pv||"";bwShake(w)}i.dataset.pv=i.value;return bwDraw()}
+ const L=[...i.value].filter(isL);if(L.length>slots){L.length=slots;bwShake(w)}
+ let o="",j=0;for(const c of t){if(j>=L.length)break;o+=isL(c)?L[j++]:c}
+ if(i.value!==o)i.value=o;bwDraw()}
 function biDone(ok){const i=$("#fi");if(!i)return;i.dataset.v=i.value;const w=i.closest(".bw");if(w)w.classList.add(ok?"ok":"no");bwDraw()}
 function vFill(){const P=LANG==="ja"?pool().filter(c=>c.rd&&!/\//.test(c.rd)&&c.ex.includes(c.en.replace(/^〜/,""))&&c.ex.replace(/[\s。、！？]/g,"")!==c.en.replace(/[\s]/g,"")):pool().filter(c=>c.ex.toLowerCase().includes(c.en.toLowerCase().replace(/[.?!,]$/,""))&&norm(c.ex)!==norm(c.en));
  if(!P.length)return`<div class="fc"><div class="empty"><h2>Bộ này chưa có câu điền từ</h2></div></div>`;
@@ -2792,7 +2801,7 @@ $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 document.querySelector(".brand").addEventListener("click",()=>go("today"));
 $("#theme").addEventListener("click",()=>{S.theme=isDark()?"light":"dark";save();applyTheme();if(S.page==="settings")render()});
 $("#tq").addEventListener("input",e=>{q=e.target.value;if(S.page!=="vocab"){S.page="vocab";render()}else{$("#vt").innerHTML=vTable();const v=$("#vq");if(v)v.value=q}});
-$("#main").addEventListener("input",e=>{if(e.target.classList.contains("bi")){if(answered&&e.target.dataset.v!=null)e.target.value=e.target.dataset.v;return bwDraw()}if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
+$("#main").addEventListener("input",e=>{if(e.target.classList.contains("bi"))return biInput(e.target);if(e.target.id==="vq"){q=e.target.value;$("#tq").value=q;$("#vt").innerHTML=vTable()}});
 $("#main").addEventListener("submit",e=>{e.preventDefault();const fid=e.target.id;if(fid==="fLogin")return accLogin();if(fid==="fCreate")return accCreate();if(fid==="fAttach")return accAttach();if(fid==="fPin")return accPin();if(fid==="fName")return accRename();if(e.target.id==="mform"){const en=$("#mEn").value,vi=$("#mVi").value;if(!en.trim()||!vi.trim())return toast("Nhập cả từ và nghĩa nhé");const n=addMine([{en,vi,ex:$("#mEx").value}]);toast(n?"Đã thêm vào Từ của tôi":"Từ này đã có rồi");S.deck="mine";return render()}if(e.target.id==="tform")return tutSend($("#ti").value);const m=S.mode;if(answered&&TYPE_MODES.includes(m)){render();return cardIn()}m==="conj"?checkConj():m==="dict"?checkDict():m==="trans"?checkTrans():checkFill()});
 $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){const f=wd.closest("[data-gl]"),r=f&&READINGS.find(x=>x.id===f.dataset.gl),box=wd.closest(".bt,.re");return showWord(wd.textContent,r&&r.gloss,box?box.textContent.replace(/▶/g,"").trim():"",box?box.dataset.vi||"":"")}
  if(openPick&&!e.target.closest(".spick")){openPick=null;pickRows();return}
