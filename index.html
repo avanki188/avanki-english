@@ -1966,14 +1966,16 @@ let biComp=false;
 function telexTip(){if(S.tlxTip)return;S.tlxTip=1;save();toast("Mẹo: đổi bàn phím sang English 🌐 cho chuẩn")}
 function bwShake(w){try{w.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(-3px)"},{transform:"translateX(0)"}],{duration:260});navigator.vibrate&&navigator.vibrate(25)}catch(e){}}
 // Giới hạn đúng số ô; tiếng Anh tự điền khoảng trắng và dấu nháy, tiếng Nhật đếm theo số chữ kana
+// Không sửa nội dung ô gõ (để bộ gõ Telex/Unikey không bị rối); chỉ hiển thị và chấm theo chữ đã quy đổi
+function bwLetters(i){const t=i.closest(".bw").dataset.t,iv=unTelex(i.value).v;return[...(LANG==="ja"?(isKata(t)?toKata(ro2kana(iv)):ro2kana(iv)):iv)].filter(isL)}
+function bwValue(){const i=$("#fi"),w=i&&i.closest(".bw");if(!w)return i?i.value:"";const t=w.dataset.t,L=[...unTelex(i.value).v].filter(isL);let o="",j=0;for(const c of t){if(j>=L.length)break;o+=isL(c)?L[j++]:c}return o}
 function biInput(i){const w=i.closest(".bw");if(!w)return;if(answered&&i.dataset.v!=null){i.value=i.dataset.v;return bwDraw()}
  if(biComp)return bwDraw();
- {const u=unTelex(i.value);if(u.hit){i.value=u.v;telexTip()}}
+ if(unTelex(i.value).hit)telexTip();
  const t=w.dataset.t,slots=[...t].filter(isL).length;
- if(LANG==="ja"){const cv=ro2kana(i.value),pend=(cv.match(/[A-Za-z']+$/)||[""])[0].length,kn=[...cv.replace(/[A-Za-z']+$/,"")].filter(isL).length;if(kn>slots||(kn===slots&&pend>0)){i.value=i.dataset.pv||"";bwShake(w)}i.dataset.pv=i.value;return bwDraw()}
- const L=[...i.value].filter(isL);if(L.length>slots){L.length=slots;bwShake(w)}
- let o="",j=0;for(const c of t){if(j>=L.length)break;o+=isL(c)?L[j++]:c}
- if(i.value!==o)i.value=o;bwDraw()}
+ if(LANG==="ja"){const cv=ro2kana(unTelex(i.value).v),pend=(cv.match(/[A-Za-z']+$/)||[""])[0].length,kn=[...cv.replace(/[A-Za-z']+$/,"")].filter(isL).length;if(kn>slots||(kn===slots&&pend>0)){i.value=i.dataset.pv||"";bwShake(w)}i.dataset.pv=i.value;return bwDraw()}
+ if(bwLetters(i).length>slots){i.value=i.dataset.pv||"";bwShake(w)}
+ i.dataset.pv=i.value;bwDraw()}
 function biDone(ok){const i=$("#fi");if(!i)return;i.dataset.v=i.value;const w=i.closest(".bw");if(w)w.classList.add(ok?"ok":"no");bwDraw()}
 function vFill(){const P=LANG==="ja"?pool().filter(c=>c.rd&&!/\//.test(c.rd)&&c.ex.includes(c.en.replace(/^〜/,""))&&c.ex.replace(/[\s。、！？]/g,"")!==c.en.replace(/[\s]/g,"")):pool().filter(c=>c.ex.toLowerCase().includes(c.en.toLowerCase().replace(/[.?!,]$/,""))&&norm(c.ex)!==norm(c.en));
  if(!P.length)return`<div class="fc"><div class="empty"><h2>Bộ này chưa có câu điền từ</h2></div></div>`;
@@ -1982,7 +1984,7 @@ function vFill(){const P=LANG==="ja"?pool().filter(c=>c.rd&&!/\//.test(c.rd)&&c.
  return`<div class="fc"><div class="tag"><span><span class="bd k-${cur.deck}">${esc(DECKS[cur.deck].name)}</span> Điền từ còn thiếu</span></div>
  <form id="ff" class="ffi"><div class="blank">${s.replace("\u0000",blankIn(tb))}</div><p class="note">${esc(cur.exv)}</p>${LANG==="ja"?`<p class="note jtip">Gõ romaji cũng được, ví dụ: taberu → たべる</p>`:""}<p class="note hintx" id="hintx" hidden></p>
  <div class="row"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="hint">Gợi ý</button></div></form><div id="fb"></div></div>`}
-function checkFill(){if(answered)return;const t=LANG==="ja"?cur.en.replace(/^〜/,"")+(cur.rd!==cur.en?"（"+cur.rd.replace(/^〜/,"")+"）":""):cur.en.replace(/[.?!,]$/,""),v=unTelex($("#fi").value).v;if(!v.trim())return;
+function checkFill(){if(answered)return;const t=LANG==="ja"?cur.en.replace(/^〜/,"")+(cur.rd!==cur.en?"（"+cur.rd.replace(/^〜/,"")+"）":""):cur.en.replace(/[.?!,]$/,""),v=LANG==="ja"?unTelex($("#fi").value).v:bwValue();if(!v.trim())return;
  answered=true;const ok=LANG==="ja"?jMatch(v,cur.rd.replace(/^〜/,"")):norm(v)===norm(t);act(ok?8:1);fxFill(ok);biDone(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
  $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(t)}</p><p class="note">${esc(cur.en)} = ${esc(cur.vi)}</p><div class="row"><button class="btn acc" id="next">Câu tiếp</button></div>`}
 
@@ -2013,7 +2015,7 @@ function vConj(){const P=ALL.filter(c=>c.deck==="irr");cur=P[Math.floor(Math.ran
  <form id="ff" class="ffi"><div class="blank">${s.replace("\u0000",blankIn(hit))}</div><p class="note">${esc(cur.exv)}</p><p class="note hintx" id="hintx" hidden></p>
  <div class="row"><button class="btn acc">Kiểm tra</button><button type="button" class="btn" id="chint">Gợi ý</button></div></form><div id="fb"></div></div>
  <p class="keys">Mẹo: V2 dùng cho quá khứ đơn (yesterday, last week…), V3 đi sau have/has hoặc was/were/been.</p>`}
-function checkConj(){if(answered)return;const v=unTelex($("#fi").value).v;if(!v.trim())return;answered=true;
+function checkConj(){if(answered)return;const v=bwValue();if(!v.trim())return;answered=true;
  const alts=(cur.f===2?cur.v2:cur.v3).split("/"),ok=alts.some(a=>norm(a)===norm(v));act(ok?8:1);fxFill(ok);biDone(ok);say(cur.ex);if(!ok&&S.p[cur.id])S.p[cur.id].due=Date.now();
  $("#fb").innerHTML=`<p class="fb ${ok?"ok":"no"}">${ok?"Chuẩn luôn! +8 XP":"Đáp án đúng: "+esc(alts.join(" hoặc "))}</p>
  <div class="ex"><p class="e">${esc(cur.v1)} – ${esc(cur.v2)} – ${esc(cur.v3)} <span class="bd k-irr">${esc(cur.ipa)}</span></p><p class="v">${esc(cur.vi)}</p><div class="spk">${spk(cur.en,"Nghe 3 dạng")}</div></div>
