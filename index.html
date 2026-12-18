@@ -106,6 +106,8 @@ main{max-width:1240px;margin:0 auto;padding:0 max(2.5vw,12px) 120px}
 .it{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--line)}
 .it:last-child{border-bottom:0}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--warn)}.dot.l{background:#c28a2c}.dot.s{background:#2bb5bf}.dot.n{background:var(--acc)}
+html{--fz:1}:is(.vi,.lt,.ex .e,.ex .v,.ro,.ipa,.big,.said,.fc .u li,.fm>div,.qz>p,.mist p,.ordq,.opt,.tile,.rd .re,.rd .rv,.bb .bt,.fc .fb){zoom:var(--fz)}:is(.vi,.lt,.ex .e,.ex .v,.ro,.ipa,.big,.said,.fc .u li,.fm>div,.qz>p,.mist p,.ordq,.opt,.tile,.rd .re,.rd .rv,.bb .bt,.fc .fb) :is(.vi,.lt,.ex .e,.ex .v,.ro,.ipa,.big,.said,.fc .u li,.fm>div,.qz>p,.mist p,.ordq,.opt,.tile,.rd .re,.rd .rv,.bb .bt,.fc .fb){zoom:1}
+.fzs{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--gb);background:var(--glass2)}.fzs .e{margin:0;font-size:22px;font-weight:600;zoom:var(--fz)}.fzs .ro,.fzs .v{margin:2px 0 0}.fzs .v{color:var(--mute);font-size:15px;zoom:var(--fz)}
 .bd{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .k-base,.k-wenhou,.k-shuzi,.k-renjia,.k-chihe,.k-gouwu,.k-chuxing,.k-shijian,.k-huodong,.k-xingrong,.k-gongzuo,.k-hello,.k-num,.k-things,.k-aisatsu,.k-kazu,.k-hito,.k-tabemono,.k-mise,.k-basho,.k-jikan,.k-doushi,.k-keiyou,.k-shigoto{background:light-dark(rgba(70,95,170,.14),rgba(150,175,245,.16));color:light-dark(#34488a,#b4c5f5)}
 .k-daily,.k-routine,.k-family,.k-feel,.k-weather,.k-time,.k-jiaju,.k-tianqi,.k-jingli,.k-shenghuo3,.k-yinshi,.k-ganqing,.k-shehui{background:light-dark(rgba(30,140,90,.14),rgba(100,215,165,.15));color:light-dark(#11704a,#7fdcb0)}
@@ -4453,6 +4455,9 @@ function vVocab(){const mast=ALL.filter(c=>status(c.id)===2).length;
  `<div class="dg">${grpDecks().map(k=>[k,DECKS[k]]).map(([k,d])=>{const cs=ALL.filter(c=>c.deck===k),n=cs.length,m=cs.filter(c=>status(c.id)===2).length,l=cs.filter(c=>status(c.id)===1).length;
   return`<div class="card dc"><div><b>${esc(d.name)}</b><span class="note">${m}/${n}</span></div><div class="bar2"><i style="width:${m/(n||1)*100}%;background:var(--good)"></i><i style="width:${l/(n||1)*100}%;background:var(--warn)"></i></div></div>`}).join("")}</div>
  ${curGrp()==="mine"?vMineForm():""}<section class="card"><div class="ch" style="display:grid;gap:12px"><input class="inp" id="vq" value="${esc(q)}" placeholder="${LANG==="zh"?"Tìm chữ Hán, pinyin, Hán Việt hoặc nghĩa tiếng Việt":LANG==="ja"?"Tìm từ tiếng Nhật, romaji, nghĩa tiếng Việt hoặc câu ví":"Tìm từ tiếng Anh, nghĩa tiếng Việt hoặc câu ví"} dụ" autocomplete="off">${deckChips()}</div><div id="vt">${vTable()}</div></section>`}
+const FZK="avanki-fz";const fzNote=()=>(fzGet()==="auto"?"Tự động: điện thoại cỡ Vừa, iPad và máy tính bảng cỡ Lớn. ":"")+"Chỉ phóng to câu hỏi, đáp án, bài học và tin nhắn gia sư. Mỗi máy nhớ riêng.";const fzGet=()=>{try{return localStorage.getItem(FZK)||"auto"}catch(e){return"auto"}};
+const fzVal=v=>v==="auto"?(matchMedia("(min-width:700px) and (pointer:coarse)").matches?1.15:1):+v||1;
+function fzApply(){document.documentElement.style.setProperty("--fz",fzVal(fzGet()))}fzApply();addEventListener("resize",fzApply);
 const seg=(k,opts)=>`<div class="chips">${opts.map(([v,l])=>`<button class="chip" data-set="${k}:${v}" aria-pressed="${S[k]==v}">${l}</button>`).join("")}</div>`;
 let deferred=null;
 function vSettings(){return head("","Cài đặt","Tài khoản, giao diện, việc học và sao lưu tiến độ")+
@@ -4460,6 +4465,9 @@ function vSettings(){return head("","Cài đặt","Tài khoản, giao diện, vi
  <div class="set"><b>Ngôn ngữ đang học</b><div class="chips"><button class="chip" data-lang="en" aria-pressed="${LANG==="en"}">English</button><button class="chip" data-lang="ja" aria-pressed="${LANG==="ja"}">日本語 Tiếng Nhật</button><button class="chip" data-lang="zh" aria-pressed="${LANG==="zh"}">中文 Tiếng Trung</button></div><p class="note" style="margin:8px 0 0">Mỗi ngôn ngữ có tiến độ, cấp và từ của tôi riêng, dùng chung tài khoản.</p></div>
  ${LANG==="zh"?`<div class="set"><b>Pinyin (phiên âm)</b>${seg("ro",[[1,"Hiện"],[0,"Ẩn"]])}</div><div class="set"><b>Âm Hán Việt</b>${seg("hv",[[1,"Hiện"],[0,"Ẩn"]])}<p class="note" style="margin:8px 0 0">Ví dụ 银行 yínháng · NGÂN HÀNG. Rất có ích để đoán nghĩa từ.</p></div>`:""}${LANG==="ja"?`<div class="set"><b>Romaji (chữ Latin dưới chữ Nhật)</b>${seg("ro",[[1,"Hiện"],[0,"Ẩn"]])}<p class="note" style="margin:8px 0 0">Thuộc bảng chữ cái rồi thì tắt romaji để quen mặt chữ.</p></div>`:""}
  <div class="set" id="setLvl"><b>Trình độ</b>${seg("lvl",LV.map((x,i)=>[i,x[0]]))}<p class="note" style="margin:8px 0 0">${S.lvl!=null?`${esc(LV[S.lvl][1])} · ${esc(LV[S.lvl][2])}`:"Chưa chọn cấp. Làm bài xếp lớp để app gợi ý."}</p>${!PLACE.length?"":`<div class="row" style="margin-top:10px"><button class="btn" data-go="place">Làm bài kiểm tra xếp lớp</button></div>`}</div>
+ <div class="set"><b>Cỡ chữ</b><div class="chips">${[["auto","Tự động"],["1","Vừa"],["1.15","Lớn"],["1.3","Rất lớn"]].map(([v,l])=>`<button class="chip" data-fz="${v}" aria-pressed="${fzGet()===v}">${l}</button>`).join("")}</div>
+ <div class="fzs">${LANG==="zh"?`<p class="e">你好，我叫阿德。</p><span class="ro">Nǐ hǎo, wǒ jiào Ā Dé.</span>`:LANG==="ja"?`<p class="e">${rubyHTML("はじめまして、 ドゥック です。")}</p><span class="ro">hajimemashite, dukku desu.</span>`:`<p class="e">Could you send me the invoice, please?</p>`}<p class="v">${LANG==="en"?"Anh gửi giúp tôi hóa đơn được không?":"Xin chào, tôi tên là Đức."}</p></div>
+ <p class="note" id="fzn" style="margin:8px 0 0">${fzNote()}</p></div>
  <div class="set"><b>Giao diện</b>${seg("theme",[["auto","Tự động theo máy"],["light","Sáng"],["dark","Tối"]])}</div>
  <div class="set"><b>Mục tiêu mỗi ngày</b>${seg("goal",[[10,"10 lượt"],[20,"20 lượt"],[30,"30 lượt"]])}</div>
  <div class="set"><b>Thẻ mới mỗi ngày</b>${seg("newPer",[[10,"10 thẻ"],[15,"15 thẻ"],[20,"20 thẻ"]])}</div>
@@ -4506,6 +4514,7 @@ $("#main").addEventListener("click",e=>{const wd=e.target.closest(".wd");if(wd){
  const t=e.target.closest("button");if(!t)return;const ds=t.dataset;
  if(ds.ta!==undefined){if(answered)return;ordA.splice(+ds.ta,1);return ordDraw()}
  if(ds.tb!==undefined){if(answered)return;ordA.push(+ds.tb);return ordDraw()}
+ if(ds.fz){try{localStorage.setItem(FZK,ds.fz)}catch(e){}fzApply();document.querySelectorAll("[data-fz]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fz===ds.fz));const n=$("#fzn");if(n)n.textContent=fzNote();return}
  if(ds.lang){if(ds.lang===LANG)return;save();try{localStorage.setItem("avanki-lang",ds.lang)}catch(e){}return location.reload()}
  if(ds.kset){kanaSet=ds.kset;return pickRender()}
  if(ds.kqs){S.kqs=ds.kqs;save();return pickRender()}
